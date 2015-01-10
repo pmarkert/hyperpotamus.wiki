@@ -12,7 +12,5 @@ TODO - Document each response action (defaults, format, function, etc.)
 * set
 * status
 * text
-
-* or
-* not
-
+* logical - or
+* logical not
