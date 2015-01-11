@@ -12,9 +12,12 @@ Response actions can also be used to control the flow of the script processor an
 
 # Response Action Reference
 ### emit
-The emit action interpolates the given format string and raises an "emit" callback with the resulting value of the interpolation. If the emit callback is not defined in the callback options, then this action has no effect.
+The emit action interpolates the given format string and raises an "emit" callback with the resulting value of the interpolation. If the emit callback is not defined in the callback options, then this action has no effect. 
+
+NOTE: The [command-line interface](command-line-interface) will echo any emit statements to stdout (or redirect to a file if the --out parameter is specified). This can be useful if you want to build a .csv file or similar for data captured from a response.
 
     { emit : "Customer name is <% name %>" }
+    { emit : "<%& fields|| %>" } // Pipe-delimited format for the fields array values (see [array join format directive](interpolation#array-join)
 
 ### equals
 ### function
