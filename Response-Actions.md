@@ -16,8 +16,8 @@ The emit action interpolates the given format string and raises an "emit" callba
 
 NOTE: The [command-line interface](command-line-interface) will echo any emit statements to stdout (or redirect to a file if the --out parameter is specified). This can be useful if you want to build a .csv file or similar for data captured from a response.
 
-    { emit : "Customer name is <% name %>" }
-    { emit : "<%& fields|| %>" } // Pipe-delimited format for the fields array values (see [array join format directive](interpolation#array-join)
+* `{ emit : "Customer name is <% name %>" }`
+* `{ emit : "<%& fields|| %>" }` // Pipe-delimited value of fields array (see [array_join format specifier](interpolation))
 
 ### equals
 ### function
