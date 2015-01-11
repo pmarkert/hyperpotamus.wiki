@@ -15,18 +15,18 @@ Here are links to the relevant sections of the documentation
 ## Quickstart
 Let's create an example that will scrape the "word of the day" from the Merriam Webster dictionary site.
 
-1. Start by creating your [hyperpotamus script](wiki/scripts) and save it as `word_of_the_day.yml` 
-**NOTE**: Indentation is important
+Start by creating your [hyperpotamus script](wiki/scripts) and save it as `word_of_the_day.yml` 
 
     request: http://www.merriam-webster.com/word-of-the-day/
     response:
       jquery: .main_entry_word
       capture:
         todays_word : text
+**NOTE**: Indentation is important
 
 This script says that we want to go to the url <http://www.merriam-webster.com/word-of-the-day/> and use [a jquery action](wiki/response-actions#jquery) to look for an html element that has the id of "main_entry_word". Once we find that element on the page, we capture the text of the element into a [session](wiki/sessions) variable named "todays_word".
 
-2. Now run the script using the command-line tool
+Now run the script using the command-line tool
 
     hyperpotamus word_of_the_day.yml -e "<% todays_word %>"
 
