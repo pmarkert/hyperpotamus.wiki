@@ -4,11 +4,10 @@ Hyperpotamus allows you to write simple, human-readable scripts that automate se
 
 ## Index
 Here are links to the relevant sections of the documentation
-* [Scripts](wiki/scripts)
+* [Scripts/loading](wiki/scripts)
 * [Response actions](wiki/response-actions)
 * [Interpolation](wiki/interpolation)
 * [Sessions](wiki/sessions)
-* [Loading](wiki/loader)
 * [Command-line Client](wiki/cli)
 * [Normalization](wiki/normalization)
 * [Event Callbacks](wiki/callbacks)
