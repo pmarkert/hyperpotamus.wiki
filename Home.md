@@ -8,7 +8,7 @@ Here are links to the relevant sections of the documentation
 * [Response actions](wiki/response-actions)
 * Normalization
 * [Sessions](wiki/sessions)
-* Interpolation
+* [Interpolation](wiki/interpolation)
 * Command-line Client
 * Pluggable response action handlers
 * Event Callbacks
