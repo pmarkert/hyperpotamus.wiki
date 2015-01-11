@@ -5,5 +5,7 @@ Hyperpotamus allows you to write simple, human-readable scripts that automate se
 Here are links to the relevant sections of the documentation
 * [Scripts](wiki/scripts)
 * Normalization
+* Session
 * Interpolation
 * Command-line Client
+* Pluggable response action handlers
