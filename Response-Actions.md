@@ -1,5 +1,5 @@
 # Response Actions
-As mentioned in [Scripts](scripts), when a step is handled by the hyperpotamus processor, the first stage is issuing the request. Once the request has been sent and the response becomes available, "response actions" are used to take action based upon the response. The typical jobs of response actions fall into the following categories: 
+As mentioned in [Scripts](scripts), when a step is handled by the hyperpotamus processor, the first stage is issuing the request. Once the request has been sent and the response becomes available, "response actions" are used to take action based upon the response. Response actions are executed in the order that they appear for the given step. The typical jobs of response actions fall into the following categories: 
 
 ## Response validation
 Response actions can check that certain things were true about the response. This might be the HTTP status code, it might be the value or just the presence of a particular HTTP header, or it may be checking for some content within the body of the response.
@@ -12,6 +12,9 @@ Response actions can also be used to control the flow of the script processor an
 
 # Response Action Reference
 ### emit
+The emit action interpolates the given format string and raises an "emit" callback with the resulting value of the interpolation. If the emit callback is not defined in the callback options, then this action has no effect.
+
+    { emit : "Customer name is <% name %>" }
 
 ### equals
 ### function
