@@ -15,30 +15,29 @@ The request allows you to specify most relevant features of an HTTP request incl
 * standard HTTP headers (i.e. user-agent, encoding, language, etc.)
 * custom HTTP headers
 * cookies
-* request data
-  * form submission
-  * json payload
+* request data (form or json)
+
+###Example
+      request: {
+        url : "http://localhost/get_url?param=key"
+        headers : {
+           "user-agent": "Hyperpotamus 1.0"
+           "accept-language": "en-US"
+           "X-Custom-Header": "42"
+        }
+      }
 
 In addition to the standard options supported by the request module, you can add a "socks" option to your request to support tunneling.
 
     { socks : { socksHost : "localhost", socksPort : 5679 } }
 
 ## Response actions
-Response actions are processed in the order they appear and typically serve three purposes:
+Response actions are processed in the order they appear and typically serve one or more of the following purposes:
 * Response Validation
 * Data-Capture
 * Script Control
 
 There is a whole page about [response actions](wiki/response-actions), but in summary:
-
-### Response validation
-Response validation actions check that certain things were true about the response. This might be the HTTP status code, it might be the value or presence of a particular header, or some text within the body.
-
-### Data capture
-Data Capture actions extract data from the response. The data might come from HTTP headers or from the content of the response.
-
-### Script control
-Script control actions might set a specific session variable, iterate across an array, save a file, emit some text, or other miscellaneous actions.
 
 ## Specifying a script
 Scripts either can be loaded/deserialized from [YAML](http://www.yaml.org/) or JSON files, or alternatively, you can create Javascript objects. Hyperpotamus has some convenience methods to make it easier to handle the deserialization and processing in a single step, but you can separate the two when needed.
