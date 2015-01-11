@@ -1,1 +1,1 @@
-Hyperpotamus Documentation - [home](wiki/home)
+Hyperpotamus Documentation - [home](home)
