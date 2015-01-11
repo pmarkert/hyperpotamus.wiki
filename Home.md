@@ -7,7 +7,7 @@ Here are links to the relevant sections of the documentation
 * [Scripts](wiki/scripts)
 * [Response actions](wiki/response-actions)
 * Normalization
-* Session
+* [Sessions](wiki/sessions)
 * Interpolation
 * Command-line Client
 * Pluggable response action handlers
