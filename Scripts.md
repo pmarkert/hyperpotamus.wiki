@@ -37,7 +37,7 @@ Response actions are processed in the order they appear and typically serve one 
 * Data-Capture
 * Script Control
 
-There is a whole page about [response actions](wiki/response-actions), but in summary:
+There is a whole page about [response actions](wiki/Response-Actions), but in summary:
 
 ## Specifying a script
 Scripts either can be loaded/deserialized from [YAML](http://www.yaml.org/) or JSON files, or alternatively, you can create Javascript objects. Hyperpotamus has some convenience methods to make it easier to handle the deserialization and processing in a single step, but you can separate the two when needed.
