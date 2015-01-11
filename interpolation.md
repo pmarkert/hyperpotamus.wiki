@@ -1,5 +1,5 @@
 # Format string interpolation
-One interesting feature of hyperpotamus is the string formatting/interpolation engine. The goal is to allow an EJS-like syntax for string replacements of name/value pairs from the session. Key control directives can be added to modify the output (for example encoding/decoding values). Many of the options in a hyperpotamus script use interpolation to allow for dynamic processing and control.
+One interesting feature of hyperpotamus is the string formatting/interpolation engine. The goal is to allow a syntax for string replacements of name/value pairs from the session. Key control directives can be added to modify the output (for example encoding/decoding values). Many of the options in a hyperpotamus script use interpolation to allow for dynamic processing and control.
 
 ## Format
 **NOTE:** I am currently considering some modifications to this interpolation syntax to allow for more powerful constructs and a pluggable architecture. For now, however, here are the current options:
