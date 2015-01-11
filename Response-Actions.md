@@ -17,17 +17,100 @@ The emit action interpolates the given format string and raises an "emit" callba
 NOTE: The [command-line interface](command-line-interface) will echo any emit statements to stdout (or redirect to a file if the --out parameter is specified). This can be useful if you want to build a .csv file or similar for data captured from a response.
 
 * `{ emit : "Customer name is <% name %>" }`
-* `{ emit : "<%& fields|| %>" }` // Pipe-delimited value of fields array (see [array_join format specifier](interpolation#-array-join))
+* `{ emit : "<%& fields|| %>" }` // Pipe-delimited value of fields array (see the [array_join format specifier](interpolation#-array-join))
 
 ### equals
+The equals action ensures that all elements in an array (or all values in an object-map) evaluate to the same value (after interpolation).
+
+* `{ equals : [ "Phillip", "<% name %>" ] }` // Can have as many elements as you wish, but they must all be equal to "pass".
+* `{ equals : { expected : "Phillip", actual : "<% name %>" } }` // Equivalent, but with named fields for clarity (can have as many keys, but the interpolated values must all be equal)
+
 ### function
+The function action allows you to run a custom function. The custom function can capture data, run complex validations, or modify other aspects of the current transaction. The parameters to the custom function include:
+
+* action : A reference to the current action element
+* context : An object containing the http response, body, buffer, and session objects.
+* callback : A callback(error) handler to indicate completion of the function. 
+
+    {
+      custom_function : function(action, context, callback) {
+        if(!context.body) 
+          return callback("Body was blank or missing");
+        else
+          callback();
+      })
+    }
+
+There is a shortcut syntax for this action. You may pass the function directly as the element without the { custom_function: ... } wrapper and the [normalization](normalizer) will automatically add a wrapper. 
+
+**NOTE:** It is certainly possible to load custom functions from YAML files, however, the default behavior of hyperpotamus disallows this because of the unsafe nature of running untrusted scripts. The hyperpotamus loader exposes a second method to load allow for the loading of potentially unsafe YAML. To load YAML files that contain functions or true RegExp objects, you cannot call the default `hyperpotamus.yaml.file` or `hyperpotamus.yaml.text` convenience methods. Instead you must use the hyperpotamus [loader](loader) class directly and call the `load.unsafe_yaml.text(string)` or `load.unsafe_yaml.file(filename, callback)` methods to allow the script to be deserialized. The deserialized script can then be passed to the `hyperpotamus.process(script, session, callback)` method.
+
 ### headers
+The headers action allows you to validate content in HTTP response headers.
+
+    { headers : { user-agent : /Mozilla/, "accept-language" : "en-US" } }
+
 ### iterate
+The iterate action takes a array name session key (or an array of session key array names) and increments the "array.index" value, thereby advancing the "current index" on the array. 
+
+    { iterate : users, next : "login" }
+    { iterate : [ users, passwords ], next : "login" }
+
+As long as there are more elements in all of the arrays being iterated, the current indexes for each array will be incremented and processing will continue with the step named in the "next" property. If no "next" property exists, the current step will be repeated. Once any of the arrays have been exhausted, the "array.index" property for that array will be removed from the session, but processing will fall through to the next line in the script (sequentially). If there is no "array.index" property in the session, a new one will be created with the value of 0. (Well, actually a value of 1, after iteration, since a missing value indicates that the current index was previously 0 and is now to be incremented by 1).
+
+Iteration can be combined with the [array access format specifier](interpolation#-array-access) to loop in your script through all of the items in an array.
+
+    var session = { product_id : [ '123', '456' ] };
+    var script = { 
+       request: { url : http://www.somesite.com/product_description?product_id=<%@+ product_id %> },
+       response: { iterate: "product_id" }
+    };
+    hyperpotamus.process(script, session, ...) // Will cause both product pages to get visited.
+
+Notice the combined use of the array_access format specifier and the iterate action to execute the request once for each item in the array.
+
 ### jquery
+The jquery action will execute a JQuery selector against the page contents, and for each matching element, capture one or more session items. The keys of the "capture" property-map are used to indicate to which session key you are capturing. The value of the capture keys can be either "@attribute", "text", "innerHTML", and "outerHTML". "html" is an alias for "outerHTML". If the value is a single element in an array, then all matched values will be captured into an array. If the value is not enclosed in an array, then only the last matching item on the page is captured. 
+
+    { jquery: "table.main td:nth-of-type(2) a", capture: { href : [ "@href" ], text : [ "text" ], html : "outerHTML" };
+
+If this action were processed against a page that had three matches, the resulting href and text properties would have 3 elements, but the "html" element would only have the last matching element (because it is not surrounded with the '[ ]').
+
 ### regex
+See [named-regex](https://github.com/cho45/named-regexp.js) for an example. The regex action will either validate that a response matches a given pattern or, if the pattern contains named groups, will also capture values into the sessions with keys named after the groups. 
+
+    { regex : "/Welcome, (:<name>\w+)\." }
+
+NOTE: As a shortcut, a RegExp object can also be passed directly instead of an object. If the action is a literal string that starts and ends with "/" characters, it will also be interpreted as a regex.
+
+(TODO - discuss array/multi capture, "string-regex" and true-regex syntaxes. Might be a bug in multi-match captures for regex right now).
+
 ### save
+Causes the downloaded contents for the response to be saved to the file. NOTE: There is currently an unfinished "bug" such that the file path must include at least one level of folder in the path.
+
+    { save : "/output/<% name %>_<%: x %>.pdf" } Save to output/name_timestamp.pdf
+
 ### set
+Sets the value of a session key to another value. Each key will be assigned the specified value (after interpolation). TODO - This might also be used to manually set the current array index, but I don't think the "." syntax is working yet for these operations.
+
+   { set : { key1 : "<%= other_key %>", created_date : "<%: YYYY-MM-ddTHH:mm:ss %>" } }
+
 ### status
+Verifies that the HTTP status code matches the expected value. If no response actions are specified for a step, the default validation rule is:
+
+    { status : 200 }
+
 ### text
+Ensures that the specified text (after interpolation) shows up in the response.
+
+    { text : "Hello, <% name %>" }
+
 ### or
+Can be used to allow success and progress if any of the nested actions are successful.
+
+    { or : [ { status : 302 }, { status : 200 } ] };
+
 ### not
+Used to negate the validity of a nested action
+
+    { not : { status : 500 } }
