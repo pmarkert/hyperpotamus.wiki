@@ -1,5 +1,5 @@
 # Response Actions
-As mentioned in [Scripts](wiki/scripts), when a step is handled by the hyperpotamus processor, the first stage is issuing the request. Once the request has been sent and the response becomes available, "response actions" are used to take action based upon the response. The typical jobs of response actions fall into the following categories: 
+As mentioned in [Scripts](scripts), when a step is handled by the hyperpotamus processor, the first stage is issuing the request. Once the request has been sent and the response becomes available, "response actions" are used to take action based upon the response. The typical jobs of response actions fall into the following categories: 
 
 ## Response validation
 Response actions can check that certain things were true about the response. This might be the HTTP status code, it might be the value or just the presence of a particular HTTP header, or it may be checking for some content within the body of the response.
