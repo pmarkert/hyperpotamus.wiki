@@ -11,6 +11,8 @@ Here are links to the relevant sections of the documentation
 * [Command-line Client](wiki/cli)
 * [Normalization](wiki/normalization)
 * [Event Callbacks](wiki/callbacks)
+* Additional Examples
+** [USPS Zip Code Lookup](examples)
 
 ## Quickstart
 Let's create an example that will scrape the "word of the day" from the Merriam Webster dictionary site.
