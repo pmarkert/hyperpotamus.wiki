@@ -1,0 +1,1 @@
+Hyperpotamus includes a command-line utility to invoke scripts and show results.
