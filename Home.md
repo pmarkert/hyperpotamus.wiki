@@ -31,3 +31,5 @@ Now run the script using the [command-line tool](wiki/cli)
     hyperpotamus word_of_the_day.yml -e "<% todays_word %>"
 
 You should see today's word printed to the console.
+
+For a more in-depth example, please see [USPS scripting example](wiki/examples/usps)
