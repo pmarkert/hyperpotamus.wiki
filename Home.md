@@ -12,7 +12,7 @@ Here are links to the relevant sections of the documentation
 * [Normalization](wiki/normalization)
 * [Event Callbacks](wiki/callbacks)
 * Additional Examples
-  * [USPS Zip Code Lookup](examples)
+  * [USPS Zip Code Lookup](wiki/example-usps)
 
 ## Quickstart
 Let's create an example that will scrape the "word of the day" from the Merriam Webster dictionary site.
@@ -34,4 +34,4 @@ Now run the script using the [command-line tool](wiki/cli)
 
 You should see today's word printed to the console.
 
-For a more in-depth example, please see [USPS scripting example](wiki/scripting-examples)
+For a more in-depth example, please see [USPS scripting example](wiki/example-usps)
