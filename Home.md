@@ -32,4 +32,4 @@ Now run the script using the [command-line tool](wiki/cli)
 
 You should see today's word printed to the console.
 
-For a more in-depth example, please see [USPS scripting example](wiki/examples/usps)
+For a more in-depth example, please see [USPS scripting example](wiki/examples)
