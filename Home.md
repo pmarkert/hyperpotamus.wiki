@@ -23,10 +23,10 @@ Start by creating your [hyperpotamus script](wiki/scripts) and save it as `word_
     response:
       jquery: .main_entry_word
       capture:
-        todays_word : text
+        todays_word: text
 **NOTE**: Indentation is important
 
-This script says that we want to go to the url <http://www.merriam-webster.com/word-of-the-day/> and use [a jquery action](wiki/response-actions#jquery) to look for an html element that has the id of "main_entry_word". Once we find that element on the page, we capture the text of the element into a [session](wiki/sessions) variable named "todays_word".
+This script says that we want to go to the url <http://www.merriam-webster.com/word-of-the-day/> and use [a jquery action](wiki/response-actions#jquery) to look for an html element that has a class of "main_entry_word". Once we find that element on the page, we capture the text of the element into a [session](wiki/sessions) variable named "todays_word".
 
 Now run the script using the [command-line tool](wiki/cli)
 
