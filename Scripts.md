@@ -4,7 +4,7 @@ A hyperpotamus script contains one or more steps. Typically steps are processed 
 Each step in a hyperpotamus script allows you to specify the following properties:
 * **name**: [optional] can be used to target the step for jump operations (or as a simple documentation/comment)
 * **request**: [optional] the details of an HTTP/HTTPS request
-* **actions** (or **response**): [optional] one or more actions that will be applied to the response. `response` is an alias for `actions`.
+* **response**: [optional] describes one or more actions that will be applied to the response.
 
 Hyperpotamus runs all input scripts through a process called [normalization](normalization). The normalization process expands shortcuts in the script and wraps singular elements into an arrays when appropriate. 
 
@@ -60,15 +60,41 @@ One enhancement to the standard options supported by the request module, you can
         socksPort : 5679
 ```
 
-NOTE: I have not yet added support for socks5-https, but that should be a relatively straight-forward enhancement if anyone has a need for this, let me know with an issue request. Although I have not tried it myself, it seems like [Tor](https://www.torproject.org/) support should be achievable through that as well.
+NOTE: I have not yet added support for socks5-https-client, but that should be a relatively straight-forward enhancement if anyone has a need for this, let me know with an issue request. Although I have not tried it myself, it seems like [Tor](https://www.torproject.org/) support should be achievable through that as well.
 
-## Response actions
+## response
+### structure and shortcuts
+The response element currently only has a single property, which is an `actions` array. As a convenience/shortcut, if your step has an `actions` element, it will be properly normalized into a `response` element with an actions property. The `actions` property is an array of action elements, however, as another convenience/shortcut, if the element is a single element and not an array, it will be converted into an array with one element.
+
+These steps are all equivalent to each other:
+```yaml
+# Fully normalized
+- request: ---
+  response:
+    actions:
+      - action
+# Single action instead of an array    
+- request: ---
+  response:
+    actions:
+      action
+# Eliding the response parent
+- request: ---
+  actions:
+   - action
+# Eliding the response and single element
+- request: ---
+   actions:
+     action
+```
 Response actions are processed in the order they appear and typically serve one or more of the following purposes:
 * Response Validation
 * Data-Capture
 * Script Control
 
-There is a whole page about [response actions](Response-Actions), but in summary:
+Typically if an action succeeds, processing continues with the following action (unless the action specifically requests a jump operation). If the action succeeds, then an error is raised and reported. Each response action supports two standard properties: `on_success` and `on_failure`. These properties specify the name of the next step to be executed in the event of success/failure for the action, overriding the default continue/abort behavior. The special keyword "END" can also be specified to cause script execution to immediately complete.
+
+For detailed information see [response actions](Response-Actions):
 
 ## Specifying a script
 Scripts either can be loaded/deserialized from [YAML](http://www.yaml.org/) or JSON files, or alternatively, you can create Javascript objects. Hyperpotamus has some convenience methods to make it easier to handle the deserialization and processing in a single step, but you can separate the two when needed.
