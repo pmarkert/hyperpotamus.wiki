@@ -2,13 +2,18 @@
 A hyperpotamus script contains one or more "steps". Typically steps are processed sequentially from the top of your script to the bottom, however, [response actions](#response-actions) can cause the processor to jump to another spot in the script, or to the end of the script, if desired. 
 
 Each step in a hyperpotamus script allows you to specify the following properties:
-* name: [optional] name for the step which can be used to target the step for jump operations
-* request: [optional] the details of a single HTTP/HTTPS request
-* response (or actions): [optional] one or more "actions" that will be applied to the response.
+* name: [optional] can be used to target the step for jump operations (or as a simple documentation/comment)
+* request: [optional] the details of an HTTP/HTTPS request
+* actions (or response): [optional] one or more "actions" that will be applied to the response. "response" is an alias for "actions".
 
 Hyperpotamus runs all input scripts through a process called [normalization](normalization). The normalization process expands shortcuts in the script and wraps singular elements into an arrays when appropriate. 
 
 The root element of a normalized hyperpotamus script has an array property called "steps".
+```yaml
+steps:
+  - <step 1>
+  - <step 2>
+```
 
 ## Request
 Hyperpotamus depends on and makes use of the excellent [request](https://github.com/request/request) module. In fact, with only a few exceptions, the step's request is passed directly to that module, so pretty much any options that you can do with the "request" module, hyperpotamus will support. 
