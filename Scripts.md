@@ -1,27 +1,42 @@
 # Scripts
-A hyperpotamus script contains one or more "steps". Typically steps are processed sequentially from the top of your script to the bottom, however, [response actions](#response-actions) can cause the processor to jump to another spot in the script, or to the end of the script, if desired. 
+A hyperpotamus script contains one or more steps. Typically steps are processed sequentially from the top of your script to the bottom, however, [response actions](#response-actions) can cause the processor to jump to another spot in the script, or to the end of the script, if desired. 
 
 Each step in a hyperpotamus script allows you to specify the following properties:
-* name: [optional] can be used to target the step for jump operations (or as a simple documentation/comment)
-* request: [optional] the details of an HTTP/HTTPS request
-* actions (or response): [optional] one or more "actions" that will be applied to the response. "response" is an alias for "actions".
+* **name**: [optional] can be used to target the step for jump operations (or as a simple documentation/comment)
+* **request**: [optional] the details of an HTTP/HTTPS request
+* **actions** (or **response**): [optional] one or more actions that will be applied to the response. `response` is an alias for `actions`.
 
 Hyperpotamus runs all input scripts through a process called [normalization](normalization). The normalization process expands shortcuts in the script and wraps singular elements into an arrays when appropriate. 
 
-The root element of a normalized hyperpotamus script has an array property called "steps".
+The root element of a normalized hyperpotamus script has an array property called `steps`.
 ```yaml
 steps:
   - {step 1}
   - {step 2}
 ```
 
-## Request
-Hyperpotamus depends on and makes use of the excellent [request](https://github.com/request/request) module. In fact, with only a few exceptions, the step's request is passed directly to that module, so pretty much any options that you can do with the "request" module, hyperpotamus will support. 
+# Steps
+## name
+The optional `name` property can be used to target the step for jump operations. Jump operations include `on_success` and `on_failure` properties of action elements, `iterate` actions and custom plugins. Although comments can easily be embedded in YAML scripts (but not JSON), giving your steps a name may make it easier for readers to understand the purpose of the step in your script. Certain error reporting may also reference the name of the step in the error message, making it easier to diagnose the cause of the failure.
 
-The request allows you to specify most relevant features of an HTTP request including:
-* the url (including querystring)
-* the HTTP method
-* authentication credentials
+NOTE: Step names are *not required* to be unique, however, if you intend to use the step-name as the target of a jump operation, the first step matching the name will be used.
+
+## request
+Hyperpotamus depends on and makes use of the excellent [request](https://github.com/request/request) module. In fact, with only a few enhancements (mentioned below), the step's request element is passed directly to that module. This means that any of the options that you can pass into the "request" module, should be supported.
+
+I'm going to provide a small summary of the key properties for a request here, but I encourage you to dig deeper into the documentation for the [request](https://github.com/request/request) module for anything fancier.
+
+All of the properties of the request element will be passed through the [interpolation](interpolation) process. This means that any of the properties or child properties of your request can include hyperpotamus <% %> macros to enable dynamic replacement.
+
+The most relevant features of an HTTP request include:
+* **url**: The url to be requested, including the query-string
+* **method**: The HTTP method used for the request. (default is "GET")
+* **auth**: Authentication credentials to be used for the request. By default credentials will be sent on the initial request. If you wish to force the normal try/401 Unauthorized/re-try sequence, you can add the flag "sendImmediately: false".
+```yaml
+    auth:
+      username: <% username %>
+      password: <% password %>
+```
 * standard HTTP headers (i.e. user-agent, encoding, language, etc.)
 * custom HTTP headers
 * cookies
