@@ -58,6 +58,7 @@ One enhancement to the standard options supported by the request module, you can
       socks:
         socksHost : localhost
         socksPort : 5679
+```
 
 NOTE: I have not yet added support for socks5-https, but that should be a relatively straight-forward enhancement if anyone is interested. Although I have not tried it myself, it seems like Tor support should be achievable through that library as well.
 
