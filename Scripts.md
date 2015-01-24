@@ -52,7 +52,7 @@ request:
 ```
 
 ### Socks Proxies
-One enhancement to the standard options supported by the request module, you can add a "socks" property to your request to support tunneling through a SOCKS proxy. This is accomplished through use of the (socks5-http-client)[https://www.npmjs.com/package/socks5-http-client]. 
+One enhancement to the standard options supported by the request module, you can add a "socks" property to your request to support tunneling through a SOCKS proxy. This is accomplished through use of the [socks5-http-client](https://www.npmjs.com/package/socks5-http-client). 
 
 ```yaml
       socks:
@@ -60,7 +60,7 @@ One enhancement to the standard options supported by the request module, you can
         socksPort : 5679
 ```
 
-NOTE: I have not yet added support for socks5-https, but that should be a relatively straight-forward enhancement if anyone is interested. Although I have not tried it myself, it seems like Tor support should be achievable through that library as well.
+NOTE: I have not yet added support for socks5-https, but that should be a relatively straight-forward enhancement if anyone has a need for this, let me know with an issue request. Although I have not tried it myself, it seems like [Tor](https://www.torproject.org/) support should be achievable through that as well.
 
 ## Response actions
 Response actions are processed in the order they appear and typically serve one or more of the following purposes:
