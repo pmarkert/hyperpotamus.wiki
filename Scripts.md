@@ -37,24 +37,29 @@ The most relevant features of an HTTP request include:
       username: <% username %>
       password: <% password %>
 ```
-* standard HTTP headers (i.e. user-agent, encoding, language, etc.)
-* custom HTTP headers
-* cookies
-* request data (form or json)
+* HTTP headers including standard headers like user-agent, encoding, language as well as custom headers.
+* HTTP cookies
+* Request data (url-encoded forms or json)
 
-###Example
-      request: {
-        url : "http://localhost/get_url?param=key"
-        headers : {
-           "user-agent": "Hyperpotamus 1.0"
-           "accept-language": "en-US"
-           "X-Custom-Header": "42"
-        }
-      }
+### Example
+```yaml
+request:
+ url: "http://localhost/get_url?param=key"
+ headers: 
+   user-agent: Hyperpotamus 1.0
+   accept-language: en-US
+   X-Custom-Header: 42
+```
 
-In addition to the standard options supported by the request module, you can add a "socks" option to your request to support tunneling.
+### Socks Proxies
+One enhancement to the standard options supported by the request module, you can add a "socks" property to your request to support tunneling through a SOCKS proxy. This is accomplished through use of the (socks5-http-client)[https://www.npmjs.com/package/socks5-http-client]. 
 
-    { socks : { socksHost : "localhost", socksPort : 5679 } }
+```yaml
+      socks:
+        socksHost : localhost
+        socksPort : 5679
+
+NOTE: I have not yet added support for socks5-https, but that should be a relatively straight-forward enhancement if anyone is interested. Although I have not tried it myself, it seems like Tor support should be achievable through that library as well.
 
 ## Response actions
 Response actions are processed in the order they appear and typically serve one or more of the following purposes:
