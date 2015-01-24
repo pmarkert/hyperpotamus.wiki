@@ -11,8 +11,8 @@ Hyperpotamus runs all input scripts through a process called [normalization](nor
 The root element of a normalized hyperpotamus script has an array property called "steps".
 ```yaml
 steps:
-  - <step 1>
-  - <step 2>
+  - {step 1}
+  - {step 2}
 ```
 
 ## Request
