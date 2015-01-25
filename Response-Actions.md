@@ -1,11 +1,15 @@
 # Response Actions
-As mentioned in [scripts](scripts), when a step is handled by the hyperpotamus processor, the first stage is issuing the request. Once the request has been sent and the response becomes available, "response actions" are used to take action based upon the response. Response actions are executed in the order that they appear for the given step. The typical jobs of response actions fall into the following categories: 
+Response actions are processing items that are executed after the request-phase of a step. Actions can be used to validate the response, capture data from the response, manipulate session variables, or control script execution. Response actions are typically executed in the order that they appear for the given step. If a step succeeds, then processing continues on to the next action, or to the next step if it was the last action in the step. If a step fails, then processing an error is raised and processing stops. There are two properties that can be set on any action that will modify this behavior. `on_success` can specify the name of a step to jump to if the action was successful. Similarly, `on_failure` can be used to specify the name of a step to jump to if the action failed. 
+
+The typical jobs of response actions fall into the following categories:
 
 ## Response validation
-Response actions can check that certain things were true about the response. This might be the HTTP status code, it might be the value or just the presence of a particular HTTP header, or it may be checking for some content within the body of the response.
+Response actions can check that certain expectations about the response were met. This might be the HTTP status code, it might be the presence or a specific value of an HTTP header, or it may be checking the content within the body of the response.
 
 ## Data capture
 Response actions can be used to capture data from the response. Captured data is added to the current [session](sessions) for use in later requests and actions. Captured data might come from one or more of the HTTP headers or it from the content body of the response.
+
+## Session variable manipulation
 
 ## Script control
 Response actions can also be used to control the flow of the script processor and/or modifying variables within the [session](sessions). Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
