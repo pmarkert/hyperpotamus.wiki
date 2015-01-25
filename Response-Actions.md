@@ -17,9 +17,18 @@ Response actions can also be used to control the flow of the script processor. E
 
 # Response Action Reference
 ### and
+Used to logically combine an array of actions with a common success/failure delegation or nested with other boolean operators.
+
+```yaml
+- and:
+  - action1
+  - action2
+  ...
+  - actionN
+```
 
 ### compare/equals
-The equals action ensures that all elements in an array (or all values in an object-map) evaluate to the same value (after interpolation).
+The compare action ensures that all elements in an array (or all values in an object-map) compare to each other in a certain way. to the same value (after interpolation).
 
 * `{ equals : [ "Phillip", "<% name %>" ] }` // Can have as many elements as you wish, but they must all be equal to "pass".
 * `{ equals : { expected : "Phillip", actual : "<% name %>" } }` // Equivalent, but with named fields for clarity (can have as many keys, but the interpolated values must all be equal)
