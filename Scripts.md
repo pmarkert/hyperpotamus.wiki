@@ -51,7 +51,7 @@ request:
    X-Custom-Header: 42
 ```
 
-### Socks Proxies
+### Socks Proxy
 One enhancement to the standard options supported by the request module, you can add a "socks" property to your request to support tunneling through a SOCKS proxy. This is accomplished through use of the [socks5-http-client](https://www.npmjs.com/package/socks5-http-client). 
 
 ```yaml
