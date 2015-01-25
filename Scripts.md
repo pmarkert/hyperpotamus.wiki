@@ -94,7 +94,4 @@ Response actions are processed in the order they appear and typically serve one 
 
 Typically if an action succeeds, processing continues with the following action (unless the action specifically requests a jump operation). If the action succeeds, then an error is raised and reported. Each response action supports two standard properties: `on_success` and `on_failure`. These properties specify the name of the next step to be executed in the event of success/failure for the action, overriding the default continue/abort behavior. The special keyword "END" can also be specified to cause script execution to immediately complete.
 
-For detailed information see [response actions](Response-Actions):
-
-## Specifying a script
-Scripts either can be loaded/deserialized from [YAML](http://www.yaml.org/) or JSON files, or alternatively, you can create Javascript objects. Hyperpotamus has some convenience methods to make it easier to handle the deserialization and processing in a single step, but you can separate the two when needed.
+See the wiki-page about for more information about the specific [response actions](Response-Actions) that are included with hyperpotamus.
