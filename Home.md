@@ -8,7 +8,7 @@ Here are links to the relevant sections of the documentation
 * [Response actions](wiki/response-actions)
 * [Interpolation](wiki/interpolation)
 * [Sessions](wiki/sessions)
-* [Command-line Client](wiki/cli)
+* [Command-line Interface](wiki/command line interface)
 * [Normalization](wiki/normalization)
 * [Event Callbacks](wiki/callbacks)
 * Additional Examples
