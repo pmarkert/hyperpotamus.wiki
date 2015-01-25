@@ -24,7 +24,7 @@ NOTE: Step names are *not required* to be unique, however, if you intend to use 
 ## request
 The request element is optional for any given step, however, note that some actions require a valid response and will break if executed during a step that did not have a request/response. Nevertheless, request-less steps can be useful for initializing variables, resetting state, printing items out in a loop, etc.
 
-Hyperpotamus depends on and makes use of the excellent [request](https://github.com/request/request) module. In fact, with only a few enhancements (mentioned below), the step's request element is passed directly to that module. This means that any of the options that you can pass into the "request" module, should be supported.
+Hyperpotamus depends on and makes use of the excellent [request](https://github.com/request/request) module to send HTTP requests. In fact, with only a few enhancements (mentioned below), the step's request element is passed directly to that module as the "options" parameter. This means that any of the options that you can pass into the "request" module, should be supported.
 
 I'm going to provide a small summary of the key properties for a request here, but I encourage you to dig deeper into the documentation for the [request](https://github.com/request/request) module for anything fancier.
 
