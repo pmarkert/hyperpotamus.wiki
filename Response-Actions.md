@@ -10,11 +10,24 @@ Response actions can check that certain expectations about the response were met
 Response actions can be used to capture data from the response. Captured data is added to the current [session](sessions) for use in later requests and actions. Captured data might come from one or more of the HTTP headers or it from the content body of the response.
 
 ## Session variable manipulation
+Response actions can be used to calculate, modify, or set variables within the [session](sessions).
 
 ## Script control
-Response actions can also be used to control the flow of the script processor and/or modifying variables within the [session](sessions). Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
+Response actions can also be used to control the flow of the script processor. Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
 
 # Response Action Reference
+### and
+
+### compare/equals
+The equals action ensures that all elements in an array (or all values in an object-map) evaluate to the same value (after interpolation).
+
+* `{ equals : [ "Phillip", "<% name %>" ] }` // Can have as many elements as you wish, but they must all be equal to "pass".
+* `{ equals : { expected : "Phillip", actual : "<% name %>" } }` // Equivalent, but with named fields for clarity (can have as many keys, but the interpolated values must all be equal)
+
+### debugger
+
+### delay
+
 ### emit
 The emit action interpolates the given format string and raises an "emit" callback with the resulting value of the interpolation. If the emit callback is not defined in the callback options, then this action has no effect. 
 
@@ -22,12 +35,6 @@ NOTE: The [command-line interface](command-line-interface) will echo any emit st
 
 * `{ emit : "Customer name is <% name %>" }`
 * `{ emit : "<%& fields|| %>" }` // Pipe-delimited value of fields array (see the [array_join format specifier](interpolation#-array-join))
-
-### equals
-The equals action ensures that all elements in an array (or all values in an object-map) evaluate to the same value (after interpolation).
-
-* `{ equals : [ "Phillip", "<% name %>" ] }` // Can have as many elements as you wish, but they must all be equal to "pass".
-* `{ equals : { expected : "Phillip", actual : "<% name %>" } }` // Equivalent, but with named fields for clarity (can have as many keys, but the interpolated values must all be equal)
 
 ### function
 The function action allows you to run a custom function. The custom function can capture data, run complex validations, or modify other aspects of the current transaction. The parameters to the custom function include:
@@ -80,6 +87,20 @@ The jquery action will execute a JQuery selector against the page contents, and 
 
 If this action were processed against a page that had three matches, the resulting href and text properties would have 3 elements, but the "html" element would only have the last matching element (because it is not surrounded with the '[ ]').
 
+### json
+
+### md5
+
+### not
+Used to negate the validity of a nested action
+
+    { not : { status : 500 } }
+
+### or
+Can be used to allow success and progress if any of the nested actions are successful.
+
+    { or : [ { status : 302 }, { status : 200 } ] };
+
 ### regex
 See [named-regex](https://github.com/cho45/named-regexp.js) for an example. The regex action will either validate that a response matches a given pattern or, if the pattern contains named groups, will also capture values into the sessions with keys named after the groups. 
 
@@ -109,12 +130,4 @@ Ensures that the specified text (after interpolation) shows up in the response.
 
     { text : "Hello, <% name %>" }
 
-### or
-Can be used to allow success and progress if any of the nested actions are successful.
-
-    { or : [ { status : 302 }, { status : 200 } ] };
-
-### not
-Used to negate the validity of a nested action
-
-    { not : { status : 500 } }
+### xpath
