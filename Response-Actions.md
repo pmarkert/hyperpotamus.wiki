@@ -118,26 +118,76 @@ NOTE: a literal boolean "false" value for an action will be normalized (converte
 ```
 
 ### function
-The function action allows you to run a custom function. The custom function can capture data, run complex validations, or modify other aspects of the current transaction. The parameters to the custom function include:
+The function action allows you to specify a custom javascript function to be executed. The custom function can capture data, run complex validations, or modify other aspects of the current script flow. 
 
-* action : A reference to the current action element
-* context : An object containing the http response, body, buffer, and session objects.
-* callback : A callback(error) handler to indicate completion of the function. 
+The action can either be a direct javascript function value, or must have a `function` property which is a javascript function. Javascript functions can be specified in YAML using the !!js/function syntax. 
 
-    {
-      custom_function : function(action, context, callback) {
-        if(!context.body) 
-          return callback("Body was blank or missing");
-        else
-          callback();
-      })
+NOTE: JSON is incapable of representing literal functions, so in this case, YAML must be used.
+
+The first parameter passed to your function is always the hyperpotamus context. The hyperpotamus context exposes information about the current request, response, session, and some other utility methods. (TODO - document the context object and available features.)
+
+If the function has a single parameter, then it will be invoked synchronously. If the function returns void/null, the hyperpotamus engine will consider your invocation successful. Otherwise, any returned object will be considered an error which will be displayed to the user along with other diagnostic information.
+
+If the function takes a second parameter, then your function is executed asynchronously. The additional parameter is the callback function that you need to invoke to signify completion of your function. In typical "node.js tradition", the first parameter to the callback is an error object. Leave it null to indicate successful execution. 
+
+Ideally error objects returned from custom functions should include a .message property for display to the user. Your error object may also specify a `goto` property which is either the name of the next request to execute or one of the special jump_keys (SELF, END, NEXT). As a special case if a string value is returned as the error, it will be treated as the message.
+
+The javascript context `this` for the custom function will be bound to the action script element itself, so any additional properties on the action can be accessed from inside the function. This is a useful way to pass interpolated values or other "configuration" to your function.
+
+External modules can be imported and used by your function using the optional `imports` property. `imports` should either be a string, array of strings, or an object with string property values. Each of the string values will be passed to a node.js `require` statement and the corresponding value in the `imports` property will be replaced with the imported module. 
+
+```
+-  !!js/function >
+   function(context) {
+     if(context.response.status > 200)
+       return "Unexpected status code";
+   }
+```
+```
+- value_to_hash: <% session_value %>
+  imports:
+    crypto: crypto
+  function: !!js/function >
+    function(context, callback) {
+      var md5 = this.imports.crypto.createHash("MD5"); // from the imports property above
+      md5.update(this.value_to_hash); // the 'this' context is bound to the action element itself.
+      context.session["hash"] = md5.digest("hex");
+      callback();
     }
+}
+```
 
-There is a shortcut syntax for this action. You may pass the function directly as the element without the { custom_function: ... } wrapper and the [normalization](normalizer) will automatically add a wrapper. 
+NOTE: A common pitfall that I find when defining javascript functions in YAML is that tab-indentation is technically not allowed. I have put some workarounds in hyperpotamus to replace initial tabs with spaces, but YMMV. If you are getting strange errors from the YAML parser, this may be your problem.
 
-**NOTE:** It is certainly possible to load custom functions from YAML files, however, the default behavior of hyperpotamus disallows this because of the unsafe nature of running untrusted scripts. The hyperpotamus loader exposes a second method to load allow for the loading of potentially unsafe YAML. To load YAML files that contain functions or true RegExp objects, you cannot call the default `hyperpotamus.yaml.file` or `hyperpotamus.yaml.text` convenience methods. Instead you must use the hyperpotamus [loader](loader) class directly and call the `load.unsafe_yaml.text(string)` or `load.unsafe_yaml.file(filename, callback)` methods to allow the script to be deserialized. The deserialized script can then be passed to the `hyperpotamus.process(script, session, callback)` method.
+**NOTE:** The function action is considered "unsafe" and so hyperpotamus must be set to allow unsafe actions. 
 
 ### goto
+Causes the script execution to jump to the specified named step or one of the special jump targets. Any step in a hyperpotamus script can be named (using a `name` property). Names can help document what the steps in your script are doing, but more importantly, they also serve as the labels for `goto` actions to target. Additionally the following special jump targets can also be the target of a `goto`:
+
+* SELF - Repeats the current step in the script
+* NEXT - The following step in the script (skips past any remaining actions in the current step)
+* END - Stop processing the script and exit
+
+`goto` can be used explicitly like so:
+```
+- actions: 
+   goto: named_request
+
+- actions:
+   fail: "This should never get executed"
+
+- name: named_request
+  actions: noop
+```
+but it is also used as part of `iterate`, `on_success`, `on_failure` options. Any action can have an on_success or on_failure property. This property can be a single action or an array of actions that are processed if the parent action succeeds or fails. As a shortcut, if the `on_success` or `on_failure` property values are a string, then this will be normalized to a goto statement with the string value as the target.
+```
+- fail: Fail for some reason 
+  on_failure: END
+# is equivalent to 
+- fail: Fail for some reason
+  on_failure:
+   goto: END
+```
 
 ### headers
 The headers action allows you to validate content in HTTP response headers.
@@ -145,11 +195,34 @@ The headers action allows you to validate content in HTTP response headers.
     { headers : { user-agent : /Mozilla/, "accept-language" : "en-US" } }
 
 ### if
+The `if` action allows for a specific action to be executed and if the action succeeds, the `then` actions will be executed. If the action fails, the optional `else` actions will be executed. 
 
+The `if` action to be tested can be a simple action which test for success or failure or it can be a boolean combination of other actions using `and`, `or`, or `not`. 
+```
+- if:
+   compare: [ <% username %>, "phillip" ]
+  then:
+   emit: "Welcome back!"
+  else:
+   - emit: "Not authorized."
+   - goto: END
+```
+The above is actually equivalent (but perhaps a little bit clearer) to 
+```
+- compare: [ <% username %>, "phillip" ]
+  on_success:
+   emit: "Welcome back!"
+  on_failure:
+   - emit: "Not authorized."
+   - goto: END
+```
 ### increment
+The increment action allows numerical values to be added (or subtracted) from a variable. 
+
+This action is currently incomplete and should not be used. Use a javascript function to 
 
 ### iterate
-The iterate action takes a array name session key (or an array of session key array names) and increments the "array.index" value, thereby advancing the "current index" on the array. 
+The iterate action takes the name of an array (or an array of array name) and increments the "array.index" value, thereby advancing the "current index" on the array. 
 
     { iterate : users, next : "login" }
     { iterate : [ users, passwords ], next : "login" }
@@ -158,14 +231,18 @@ As long as there are more elements in all of the arrays being iterated, the curr
 
 Iteration can be combined with the [array access format specifier](interpolation#-array-access) to loop in your script through all of the items in an array.
 
-    var session = { product_id : [ '123', '456' ] };
-    var script = { 
-       request: { url : http://www.somesite.com/product_description?product_id=<%@+ product_id %> },
-       response: { iterate: "product_id" }
-    };
-    hyperpotamus.process(script, session, ...) // Will cause both product pages to get visited.
+```
+- actions:
+   set:
+    product_id: [ '123', '456' ]
 
-Notice the combined use of the array_access format specifier and the iterate action to execute the request once for each item in the array.
+- request: 
+   url : http://www.somesite.com/product_description?product_id=<%@+ product_id %>
+  response: 
+   iterate: "product_id"
+```
+
+Notice the combined use of the array_access format specifier and the iterate action to execute the request once for each item in the array. The default `next` value for an iterate statement is `SELF`.
 
 ### jquery
 The jquery action will execute a JQuery selector against the page contents, and for each matching element, capture one or more session items. The keys of the "capture" property-map are used to indicate to which session key you are capturing. The value of the capture keys can be either "@attribute", "text", "innerHTML", and "outerHTML". "html" is an alias for "outerHTML". If the value is a single element in an array, then all matched values will be captured into an array. If the value is not enclosed in an array, then only the last matching item on the page is captured. 
