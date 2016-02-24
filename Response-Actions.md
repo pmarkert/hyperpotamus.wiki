@@ -365,6 +365,14 @@ Adding an interval. (Use negative numbers to subtract)
 ```
 
 ### noop
+This action doesn't do anything. Seriously. :) Occasionally that becomes useful. Sometimes it is useful just as a placeholder, sometimes it is useful when combining with other logical operators. An action of literal `true` is equivalent to a `noop`.
+
+```
+- true
+# is equivalent to
+- noop: "anything" # or anything that is not "falsy" in javascript
+```
+
 
 ### not
 Used to negate the validity of a nested action
