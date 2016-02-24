@@ -194,9 +194,33 @@ but it is also used as part of `iterate`, `on_success`, `on_failure` options. An
 ```
 
 ### headers
-The headers action allows you to validate content in HTTP response headers.
+The headers action allows you to validate or capture content in HTTP response headers.
 
-    { headers : { user-agent : /Mozilla/, "accept-language" : "en-US" } }
+To match a regex (or capture named groups from a regex)
+```
+- headers:
+   header-name1: !!js/regexp /regex to match or (:<named_capture>capture)/igm
+# is equivalent to
+   header-name1: 
+     pattern: "regex to match or (:<named_capture>capture)"
+     options: igm # ignore-case, global-match, multi-line
+```
+
+To capture the full header value into a variable
+```
+- headers:
+   header-name1: variable_name
+# is equivalent to
+   header-name1: 
+     capture: variable_name
+```
+
+To make sure the header value matches some exact text
+```
+- headers:
+   header-name1: 
+     text: Matching text
+```
 
 ### if
 The `if` action allows for a specific action to be executed and if the action succeeds, the `then` actions will be executed. If the action fails, the optional `else` actions will be executed. 
@@ -226,14 +250,22 @@ The increment action allows numerical values to be added (or subtracted) from a 
 This action is currently incomplete and should not be used. Use a javascript function to 
 
 ### iterate
-The iterate action takes the name of an array (or an array of array name) and increments the "array.index" value, thereby advancing the "current index" on the array. 
+The iterate action takes the name of an array variable (or an array of array variable names) and increments the current tracking index for each of the arrays. If all of the arrays were successfully iterated (meaning they had at least one more element in them), then the `next` value is used as the target of a `goto` statement. If any of the arrays were exhausted (or empty), then processing will continue with the next action/step in the script. 
 
-    { iterate : users, next : "login" }
-    { iterate : [ users, passwords ], next : "login" }
+The default value for `next` is `SELF`, which will cause the current step to be repeated after advancing the array indices.
 
-As long as there are more elements in all of the arrays being iterated, the current indexes for each array will be incremented and processing will continue with the step named in the "next" property. If no "next" property exists, the current step will be repeated. Once any of the arrays have been exhausted, the "array.index" property for that array will be removed from the session, but processing will fall through to the next line in the script (sequentially). If there is no "array.index" property in the session, a new one will be created with the value of 0. (Well, actually a value of 1, after iteration, since a missing value indicates that the current index was previously 0 and is now to be incremented by 1).
+```
+- iterate: users
+```
 
-Iteration can be combined with the [array access format specifier](interpolation#-array-access) to loop in your script through all of the items in an array.
+```
+- iterate: [ users, passwords ]
+  next: step_to_repeat
+```
+
+NOTE: The current index of an array being iterated is kept in a session variable called [array_name].index. Before the array is iterated, this value most likely does not exist. A non-existant value for the `.index` property is treated as a 0-value (meaning the first element in the array). Each time the array is iterated, this value is incremented until the end of the array is reached. When the array has been exhausted (no more elements), the `.index` variable is removed from the session. At that point, another `iterate` action for the same array would start over at the beginning.
+
+Iteration of an array is particularly useful when combined with the [array access format specifier](interpolation#-array-access) to print out the "current" item in an array.
 
 ```
 - actions:
@@ -246,7 +278,7 @@ Iteration can be combined with the [array access format specifier](interpolation
    iterate: "product_id"
 ```
 
-Notice the combined use of the array_access format specifier and the iterate action to execute the request once for each item in the array. The default `next` value for an iterate statement is `SELF`.
+This would execute the second step once for each of the `product_id` values.
 
 ### jquery
 The jquery action will execute a JQuery selector against the page contents, and for each matching element, capture one or more session items. The keys of the "capture" property-map are used to indicate to which session key you are capturing. The value of the capture keys can be either "@attribute", "text", "innerHTML", and "outerHTML". "html" is an alias for "outerHTML". If the value is a single element in an array, then all matched values will be captured into an array. If the value is not enclosed in an array, then only the last matching item on the page is captured. 
@@ -256,10 +288,74 @@ The jquery action will execute a JQuery selector against the page contents, and 
 If this action were processed against a page that had three matches, the resulting href and text properties would have 3 elements, but the "html" element would only have the last matching element (because it is not surrounded with the '[ ]').
 
 ### json
+The `json` action can be used to capture or check for the existence of an element in a JSON response. The `json` action uses [JSONPath](http://goessner.net/articles/JsonPath/) to identify the target elements in the JSON.
+```
+To capture values or arrays of values, the json property should be a key/value collection. If the value is wrapped in array markers "[,]", then all instances of the value will be captured. Otherwise, only the first instance will be captured. Multiple key/value mappings can be captured in a single `json` action instance.
+```
+- json:
+   keys: [ "$.nodes.*.key" ] # Captures an array of "key" properties
+   first_key: "$.nodes.*.key" # Captures only the first "key"
+```
+Or alternatively, a single expression can be passed as an assertion or test.
+```
+- json: "$.nodes.success[?(@=true)]"
+```
 
-### md5
+By default, if the value does not exist in the JSON, an error is thrown. The key can be prefixed with a "?" to make the capture value optional and return blank if the value could not be found.
+
+### md5 
+Calculates the md5 checksum of the right-hand side value. Can also be combined with the `body` action to checksum an entire response body.
+```
+- md5: <% document_id %>_<% document_name %>
+```
+```
+- body: captured_body
+- md5: <% captured_body %>
+```
 
 ### moment
+The `moment` action supports parsing, formatting, adding (or subtracting) intervals from dates.
+
+Set a variable to the current date.
+```
+  moment:
+    # Single key to set
+    now: key
+
+    # Single key to set w/utc
+    utc_now: key
+
+    # Array of keys to set
+    now: [ key1, key2 ] # or utc_now:
+```
+
+Formatting and parsing a date - Use the same syntax as the `:` Date format specifier.
+```
+  moment:
+    # String
+    parse: # or utc_parse
+      key: '2015-10-01'
+
+    # String w/specific format
+    parse: # or utc_parse
+      key:
+        value: '2015-10-01'
+        format: 'YYYY-MM-DD'
+
+    # Number (unix timestamp seconds)
+    parse:
+      key: 1444748531
+```
+Adding an interval.
+```
+  moment:
+    add:
+      key:
+        date: # key, or defaults to now
+        interval: days # or "D"
+        count: 3
+```
+Use negative numbers to subtract.
 
 ### noop
 
