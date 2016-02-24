@@ -28,12 +28,49 @@ Used to logically combine an array of actions with a common success/failure dele
 ```
 
 ### body
+Captures the textual body of an HTTP response into the specified variable name. Can be used to capture the body text for output or manipulation via script.
+```yaml
+- body: variable_name
+```
 
 ### compare/equals
-The compare action ensures that all elements in an array (or all values in an object-map) compare to each other in a certain way. to the same value (after interpolation).
+Compares elements in an array based upon the specified operator. The default operator is "=".  `equals` is an alias for `compare` but forces the operator to "=".
 
-* `{ equals : [ "Phillip", "<% name %>" ] }` // Can have as many elements as you wish, but they must all be equal to "pass".
-* `{ equals : { expected : "Phillip", actual : "<% name %>" } }` // Equivalent, but with named fields for clarity (can have as many keys, but the interpolated values must all be equal)
+Each element in the array is compared to the previous element, if any comparison fails, then the action fails.
+
+Valid operators are
+* =, ==, === (all are equivalent)
+* <
+* >
+* <=
+* >=
+* <>, !=, !==
+
+Examples:
+
+```
+- equals: [ item1, item2 ]
+```
+
+```
+- compare: [ item1, ... itemn ]
+  operator: ">="
+```
+
+```
+# Can have as many elements as you wish.
+- equals: 
+   - "Phillip"
+   - <% name %>
+   - <% confirm_name %>
+```
+
+```
+# Equivalent, but with named fields for clarity
+equals: 
+  expected: "Phillip"
+  actual : <% name %>
+```
 
 ### defaults
 
