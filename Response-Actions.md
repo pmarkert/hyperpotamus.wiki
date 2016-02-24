@@ -289,14 +289,17 @@ If this action were processed against a page that had three matches, the resulti
 
 ### json
 The `json` action can be used to capture or check for the existence of an element in a JSON response. The `json` action uses [JSONPath](http://goessner.net/articles/JsonPath/) to identify the target elements in the JSON.
-```
+
 To capture values or arrays of values, the json property should be a key/value collection. If the value is wrapped in array markers "[,]", then all instances of the value will be captured. Otherwise, only the first instance will be captured. Multiple key/value mappings can be captured in a single `json` action instance.
+
 ```
 - json:
    keys: [ "$.nodes.*.key" ] # Captures an array of "key" properties
    first_key: "$.nodes.*.key" # Captures only the first "key"
 ```
+
 Or alternatively, a single expression can be passed as an assertion or test.
+
 ```
 - json: "$.nodes.success[?(@=true)]"
 ```
@@ -304,10 +307,12 @@ Or alternatively, a single expression can be passed as an assertion or test.
 By default, if the value does not exist in the JSON, an error is thrown. The key can be prefixed with a "?" to make the capture value optional and return blank if the value could not be found.
 
 ### md5 
+
 Calculates the md5 checksum of the right-hand side value. Can also be combined with the `body` action to checksum an entire response body.
 ```
 - md5: <% document_id %>_<% document_name %>
 ```
+
 ```
 - body: captured_body
 - md5: <% captured_body %>
@@ -317,6 +322,7 @@ Calculates the md5 checksum of the right-hand side value. Can also be combined w
 The `moment` action supports parsing, formatting, adding (or subtracting) intervals from dates.
 
 Set a variable to the current date.
+
 ```
   moment:
     # Single key to set
@@ -330,6 +336,7 @@ Set a variable to the current date.
 ```
 
 Formatting and parsing a date - Use the same syntax as the `:` Date format specifier.
+
 ```
   moment:
     # String
@@ -346,7 +353,8 @@ Formatting and parsing a date - Use the same syntax as the `:` Date format speci
     parse:
       key: 1444748531
 ```
-Adding an interval.
+
+Adding an interval. (Use negative numbers to subtract)
 ```
   moment:
     add:
@@ -355,7 +363,6 @@ Adding an interval.
         interval: days # or "D"
         count: 3
 ```
-Use negative numbers to subtract.
 
 ### noop
 
