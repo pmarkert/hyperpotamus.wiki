@@ -1,5 +1,9 @@
-# Response Actions
-Response actions are processing items that are executed after the request-phase of a step. Actions can be used to validate the response, capture data from the response, manipulate session variables, or control script execution. Response actions are typically executed in the order that they appear for the given step. If a step succeeds, then processing continues on to the next action, or to the next step if it was the last action in the step. If a step fails, then processing an error is raised and processing stops. There are two properties that can be set on any action that will modify this behavior. `on_success` can specify the name of a step to jump to if the action was successful. Similarly, `on_failure` can be used to specify the name of a step to jump to if the action failed. 
+# Actions
+Actions are processing commands that are executed after the request-phase of a step. Actions can be used to validate a response, capture data from a response, manipulate session variables, or control script execution. 
+
+Actions are executed in the order that they appear for the given step. If an action succeeds, then processing continues on to the next action. If the action fails, then processing is halted and an error is raised. If there are no more actions within the current step, then processing moves on to the next step in the script. 
+
+There are two properties that can be set on any action that will modify this behavior. `on_success` and `on_failure` can specify an action or array of actions to be processed if the action was successful or failed. If the value of the `on_success` or `on_failure` property is a simple string, then it is treated as the target of a `goto` action (see below).
 
 The typical jobs of response actions fall into the following categories:
 
