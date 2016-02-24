@@ -27,13 +27,15 @@ Used to logically combine an array of actions with a common success/failure dele
   - actionN
 ```
 
+### body
+
 ### compare/equals
 The compare action ensures that all elements in an array (or all values in an object-map) compare to each other in a certain way. to the same value (after interpolation).
 
 * `{ equals : [ "Phillip", "<% name %>" ] }` // Can have as many elements as you wish, but they must all be equal to "pass".
 * `{ equals : { expected : "Phillip", actual : "<% name %>" } }` // Equivalent, but with named fields for clarity (can have as many keys, but the interpolated values must all be equal)
 
-### debugger
+### defaults
 
 ### delay
 
@@ -44,6 +46,8 @@ NOTE: The [command-line interface](command-line-interface) will echo any emit st
 
 * `{ emit : "Customer name is <% name %>" }`
 * `{ emit : "<%& fields|| %>" }` // Pipe-delimited value of fields array (see the [array_join format specifier](interpolation#-array-join))
+
+### fail
 
 ### function
 The function action allows you to run a custom function. The custom function can capture data, run complex validations, or modify other aspects of the current transaction. The parameters to the custom function include:
@@ -65,10 +69,16 @@ There is a shortcut syntax for this action. You may pass the function directly a
 
 **NOTE:** It is certainly possible to load custom functions from YAML files, however, the default behavior of hyperpotamus disallows this because of the unsafe nature of running untrusted scripts. The hyperpotamus loader exposes a second method to load allow for the loading of potentially unsafe YAML. To load YAML files that contain functions or true RegExp objects, you cannot call the default `hyperpotamus.yaml.file` or `hyperpotamus.yaml.text` convenience methods. Instead you must use the hyperpotamus [loader](loader) class directly and call the `load.unsafe_yaml.text(string)` or `load.unsafe_yaml.file(filename, callback)` methods to allow the script to be deserialized. The deserialized script can then be passed to the `hyperpotamus.process(script, session, callback)` method.
 
+### goto
+
 ### headers
 The headers action allows you to validate content in HTTP response headers.
 
     { headers : { user-agent : /Mozilla/, "accept-language" : "en-US" } }
+
+### if
+
+### increment
 
 ### iterate
 The iterate action takes a array name session key (or an array of session key array names) and increments the "array.index" value, thereby advancing the "current index" on the array. 
@@ -100,6 +110,10 @@ If this action were processed against a page that had three matches, the resulti
 
 ### md5
 
+### moment
+
+### noop
+
 ### not
 Used to negate the validity of a nested action
 
@@ -110,6 +124,8 @@ Can be used to allow success and progress if any of the nested actions are succe
 
     { or : [ { status : 302 }, { status : 200 } ] };
 
+### prompt
+
 ### regex
 See [named-regex](https://github.com/cho45/named-regexp.js) for an example. The regex action will either validate that a response matches a given pattern or, if the pattern contains named groups, will also capture values into the sessions with keys named after the groups. 
 
@@ -118,6 +134,8 @@ See [named-regex](https://github.com/cho45/named-regexp.js) for an example. The 
 NOTE: As a shortcut, a RegExp object can also be passed directly instead of an object. If the action is a literal string that starts and ends with "/" characters, it will also be interpreted as a regex.
 
 (TODO - discuss array/multi capture, "string-regex" and true-regex syntaxes. Might be a bug in multi-match captures for regex right now).
+
+### replace
 
 ### save
 Causes the downloaded contents for the response to be saved to the file. NOTE: There is currently an unfinished "bug" such that the file path must include at least one level of folder in the path.
@@ -133,6 +151,8 @@ Sets the value of a session key to another value. Each key will be assigned the 
 Verifies that the HTTP status code matches the expected value. If no response actions are specified for a step, the default validation rule is:
 
     { status : 200 }
+
+### tally
 
 ### text
 Ensures that the specified text (after interpolation) shows up in the response.
