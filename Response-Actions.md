@@ -72,19 +72,50 @@ equals:
   actual : <% name %>
 ```
 
+NOTE: While the object syntax works for comparison, all properties on the object will be comparison targets, the ordering of fields in javascript is not guaranteed. Because of this, the only operator that can reasonably be used with an object comparison syntax is the equality operator. hyperpotamus does not currently enforce this limitation.
+
 ### defaults
+Allows you to specify values to be assigned to one or more variables, if the variable does not already have an assigned value. This is particularly useful to set default values in your script that can be overridden by passing in a specific value.
+
+```
+- defaults:
+   var1: value1
+   var2: value2
+```
 
 ### delay
+Causes the script to sleep for the specified number of milliseconds. The value should be a number or a numeric string value. As always, the value will be interpolated, so dynamic values can be used. This can also be combined with the random interpolation operator to select a random length of time to delay (useful for simulating user think-times).
+
+```
+- delay: 300
+- delay: <% delay_value %> # delay_value
+- delay: <%$ 3000-5000 %> # Random delay between 3000 and 5000 milliseconds
+- delay: <%$ 400 %> # Random delay between 1-400 milliseconds
+```
 
 ### emit
-The emit action interpolates the given format string and raises an "emit" callback with the resulting value of the interpolation. If the emit callback is not defined in the callback options, then this action has no effect. 
+The emit action is like a print or echo statement. 
 
-NOTE: The [command-line interface](command-line-interface) will echo any emit statements to stdout (or redirect to a file if the --out parameter is specified). This can be useful if you want to build a .csv file or similar for data captured from a response.
+```
+- emit: Hello world!
+- emit: Hello <% name %>, today is <% day_of_week %>.
+- emit: <% name %>,<% date %>,<% count %>
+```
 
-* `{ emit : "Customer name is <% name %>" }`
-* `{ emit : "<%& fields|| %>" }` // Pipe-delimited value of fields array (see the [array_join format specifier](interpolation#-array-join))
+By default, the hyperpotamus command-line application echoes emit statements to stdout. If the --out command-line parameter is used to specify a filename, then the emit statements will be written to the specified file instead. 
+
+NOTE: Custom applications that use hyperpotamus as a library can listen for emit events on the processor and collect the data. There is actually a separate "channel" property on emit events that can be specified in the action. When the emit callback event is passed, the value of the channel is passed as an additional parameter. This can allow for separate output streams for different purposes (i.e. errors, messages, and report values).
 
 ### fail
+The fail action causes an error to be thrown with a specific message. This is most useful when combined with if/on_success/on_failure or other conditional branching statements.
+```
+- fail: Your request failed with error message: <% error %>
+```
+
+NOTE: a literal boolean "false" value for an action will be normalized (converted) into a fail action with a default message. This may be of limited use, but the hyperpotamus unit tests for the boolean operators make use of this for validation. 
+```
+- false # Will be converted to "- fail: Explicit false"
+```
 
 ### function
 The function action allows you to run a custom function. The custom function can capture data, run complex validations, or modify other aspects of the current transaction. The parameters to the custom function include:
