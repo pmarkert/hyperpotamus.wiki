@@ -1,1 +1,15 @@
 White-belt
+- Install, update, and execute hyperpotamus locally
+- Determine the current version
+- Write a basic script (including self-executable)
+- Use —help to get cli help
+- Find the wiki and be able to lookup content
+- Understand basic script structure
+- Understand request basics
+- Understand actions
+    - superficial overview
+    - .status
+    - .emit
+- Basic parameter replacement and --qs option in cli
+- Verbose output and logging levels
+- Quitting early (gracefully or forced)
