@@ -1,4 +1,3 @@
-Blue-Belt
 - prompt action
 - Arithmetic pipes
     - plus, minus, times, divided_by, fix, round, mod, number
