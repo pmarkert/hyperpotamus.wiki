@@ -1,6 +1,49 @@
 # Hyperpotamus Documentation
-## Intro
-Hyperpotamus allows you to write simple, human-readable scripts that automate sending parameterized http requests and then validating or capturing data from the responses. The script syntax allows for a lot of short-cuts and simplifications, but can also be expanded to include much more detail. 
+## Overview
+Hyperpotamus allows users to write simple, human-readable scripts using YAML or JSON to automate the processing of HTTP requests and then validating or capturing data from the responses. Hyperpotamus allows for dynamic variables to be used to parameterize request parameters. These dynamic values can be passed in by the user on the command-line, read from a .csv data-file, and/or captured from the responses of previous requests. Hyperpotamus includes excellent support for handling JSON/HTML/XML responses, however it can work with any text-based format. A plugin engine and the embedded javascript engine allows developers to easily extend the processing capabilities beyond what is included out-of-the-box.
+
+The script syntax for hyperpotamus aims to be very short and readable using YAML/JSON. As a result, hyperpotamus allows for a lot of shortcuts and simplifications. At the same time, it is possible to write very powerful scripts.
+
+```YAML
+# Example of a simple script
+http://www.somesite.com/simple_script
+```
+
+```YAML
+# Example of POSTing a username/password to a login form
+- request:
+    url: http://www.somesite.com/login
+    method: POST
+    form:
+      username: <% username %>
+      password: <% password %>
+```
+
+```YAML
+# Example of hitting a JSON API and using data from one response to make other API calls
+- request:
+    url: http://www.somesite.com/api/customers/<% customer_id | urlencode %>
+    json: true
+  response:
+    - json:
+        customer_name: "$.customer.name"
+        order_ids: [ "$.orders.*.id" ]
+    - print: The customer's name is <% customer_name %>
+
+# Captured an array of order_ids, so let's print out the status/delivery-date for each one    
+- request:
+    url: http://www.somesite.com/api/orders/<% order_ids | current | urlencode %>
+  response:
+    - json:
+        order_status: "$.status"
+        delivery_date: "$.delivery_date"
+    - print: Order #<% order_id | current %>, status=<% order_status %>, delivery_date=<% delivery_date %>
+    - iterate: order_ids
+```
+
+Have you ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Have you ever tried to create multi-step scripts that use data from the response of one request as input to another request? I can be done, but typically leads to very ugly and hard to maintain shell scripts. Hyperpotamus fits nicely as a replacement. 
+
+Have you ever needed to describe the parameters or options for an HTTP request (perhaps you were documenting an API)? Many times people will include sample requests or curl command-lines. Hyperpotamus is written in a nice human-readable format, excellent for documenting requests parameters.
 
 ## Documentation Index
 Here are links to the relevant sections of the documentation
