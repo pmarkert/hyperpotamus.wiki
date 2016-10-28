@@ -1,24 +1,24 @@
 Yellow Belt
-    - Understand script structure
-        - Steps
-            - Requests
-            - Actions/Response
-        - Overview of shortcuts and normalization
-    - Basic request properties
-        - .url
-        - .method
-        - form requests
-        - json requests
-    - Response validation
-        - status validation
+- Understand script structure
+    - Steps
+        - Requests
+        - Actions/Response
+    - Overview of shortcuts and normalization
+- Basic request properties
+    - .url
+    - .method
+    - form requests
+    - json requests
+- Response validation
+    - status validation
+    - text validation
+    - regex validation
+    - headers
         - text validation
         - regex validation
-        - headers
-            - text validation
-            - regex validation
-        - save action
-    - Understand and use basic session variables
-        - <% %> usage macro syntax
-        - --qs
-        - set action
-        - defaults action
+    - save action
+- Understand and use basic session variables
+    - <% %> usage macro syntax
+    - --qs
+    - set action
+    - defaults action
