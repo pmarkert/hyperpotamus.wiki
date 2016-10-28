@@ -1,12 +1,12 @@
 # Scripts
-A hyperpotamus script contains one or more steps. Typically steps are processed sequentially from the top of your script to the bottom, however, [response actions](#response-actions) can cause the processor to jump to another spot in the script, or to the end of the script, if desired. 
+A hyperpotamus script contains one or more steps. Steps are processed in order from the top to bottom, however, [actions](../actions) can cause the processor to skip ahead, loop back to a previous step, repeat the current step, or go to the end of the script.
 
 Each step in a hyperpotamus script allows you to specify the following properties:
-* **name**: [optional] can be used to target the step for jump operations (or as a simple documentation/comment)
-* **request**: [optional] the details of an HTTP/HTTPS request
-* **response**: [optional] describes one or more actions that will be applied to the response.
+* **name**: The name of the step, can be used to jump to this step from an action (*Pro-tip*: can also be used to  document the goal of your step and more easily identify the step in error messages.)
+* **request**: the details of an HTTP/HTTPS request to be sent
+* **actions/response**: one or more actions that will be processed after the request is processed and a response is received. (*Pro-tip*: In hyperpotamus scripts, `response` is an alias for `actions`, but looks a bit more natural when used to validate the response to a request. `actions` is typically used when there is no `request` for the step.)
 
-Hyperpotamus runs all input scripts through a process called [normalization](normalization). The normalization process expands shortcuts in the script and wraps singular elements into an arrays when appropriate. 
+Hyperpotamus runs all input scripts through a process called [normalization](normalization). The normalization process expands shortcuts in the script, applies aliases, adds default values for optional properties, and wraps singular elements into an arrays when appropriate. 
 
 The root element of a normalized hyperpotamus script has an array property called `steps`.
 ```yaml
