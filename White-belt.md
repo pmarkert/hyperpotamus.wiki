@@ -1,4 +1,3 @@
-White-belt
 - Install, update, and execute hyperpotamus locally
 - Determine the current version
 - Write a basic script (including self-executable)
