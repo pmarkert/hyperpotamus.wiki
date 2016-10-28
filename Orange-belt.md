@@ -1,5 +1,3 @@
-Orange-Belt
-
 - Intermediate request properties
     - auth
     - cookies
