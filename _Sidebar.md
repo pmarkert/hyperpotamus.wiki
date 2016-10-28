@@ -1,5 +1,4 @@
 Hyperpotamus Dojo
-
 * [White belt](White-belt)
 * [Yellow-belt](Yellow-belt)
 * [Orange-belt](Orange-belt)
