@@ -6,13 +6,27 @@ Each step in a hyperpotamus script allows you to specify the following propertie
 * **request**: the details of an HTTP/HTTPS request to be sent
 * **actions/response**: one or more actions that will be processed after the request is processed and a response is received. (*Pro-tip*: In hyperpotamus scripts, `response` is an alias for `actions`, but looks a bit more natural when used to validate the response to a request. `actions` is typically used when there is no `request` for the step.)
 
-Hyperpotamus runs all input scripts through a process called [normalization](normalization). The normalization process expands shortcuts in the script, applies aliases, adds default values for optional properties, and wraps singular elements into an arrays when appropriate. 
+## normalization
+Hyperpotamus runs all input scripts through a process called [normalization](normalization). The normalization process expands shortcuts in the script, renames elements according to any aliases, adds default values for optional properties, and converts singular elements into an array of one element as appropriate. For detailed information, see [normalization](normalization).
 
-The root element of a normalized hyperpotamus script has an array property called `steps`.
-```yaml
+A properly normalized script includes one top-level object that has a `.steps` property. It is very common for hyperpotamus scripts to be expressed simply as a top-level array (of steps). The normalization process takes care of re-arranging this when possible. 
+
+```YAML
+- actions:
+   - {action1}
+   - {action2}
+```
+will be normalized into the following:
+```YAML
+normalized: true
+defaults:
+  request: null
+  actions:
+    - status: 200
 steps:
-  - {step 1}
-  - {step 2}
+  - {action1}
+  ...
+  - {actionN}
 ```
 
 # Steps
