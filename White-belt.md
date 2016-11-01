@@ -5,10 +5,12 @@ To achieve the white-belt certification, you should be able to:
 - Use the --help cli option to view available information about options
 - Find the hyperpotamus documentation wiki and be able to lookup content
 - Understand the basic structure of a hyperpotamus script (including some simplified forms)
-- Understand request basics and be able to send simple requests
-- Understand what actions are
-    - Use the `status` action to validate an HTTP response code
-    - Use the `print` action to output text (and understand the `emit` alias)
+- Understand what actions are and be able to use the `print` action to output a message
+- Understand the `request` action
+    - be able to send simple requests
+    - understand what response actions are
+    - use the `status` action to validate an HTTP response code
+    - use the `text` action to check the content of a response
 - Pass variables/values in from the command-line
 - Understand and use basic parameter replacement `<% macros %>`
 - Utilize different logging levels to tune the amount of output
