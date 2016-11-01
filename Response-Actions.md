@@ -22,7 +22,6 @@ Response actions can check that certain expectations about an HTTP response were
 Response actions can be used to capture data from the response. Captured data is added to the current [session](sessions) for use in later requests and actions. Captured data might come from the HTTP headers or from the content body of the response.
 
 * body
-* save
 * regex (capture mode)
 * json (capture mode)
 * jquery (capture mode)
@@ -60,12 +59,21 @@ Actions can be used to control the flow of the script processor. Examples of con
 * fail
 * noop
 * goto
+* delay
+
+## Reporting and output
+Actions can deliver output to logfiles, the console (stdout), or data files.
+
+* print
+* log
+* csv
+* save
 
 # Response Action Reference
 ### and
-Used to logically combine an array of actions with a common success/failure delegation or nested with other boolean operators.
+Used to logically combine an array of actions with a common success/failure delegation or nested with other boolean operators. In order for the `and` action to succeed, all nested actions must succeed. Short-circuit evaluation is tracked, so as nested actions are processed sequentially, as soon as one action fails, subsequent actions will not processed.
 
-```yaml
+```YAML
 - and:
   - action1
   - action2
@@ -74,10 +82,15 @@ Used to logically combine an array of actions with a common success/failure dele
 ```
 
 ### body
-Captures the textual body of an HTTP response into the specified variable name. Can be used to capture the body text for output or manipulation via script.
-```yaml
-- body: variable_name
+Captures the body text of the HTTP response into the specified session using the provided key. Useful for saving the contents for later processing or manipulation. Since the `body` action operates against the response of an HTTP request, it is only valid when nested within a request's `response` property.
+
+```YAML
+- request:
+  # ...
+  response:
+    - body: session_key
 ```
+In this case, the response will be stored in the context session under the key, "session_key"
 
 ### compare/equals
 Compares elements in an array based upon the specified operator. The default operator is "=".  `equals` is an alias for `compare` but forces the operator to "=".
