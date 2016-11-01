@@ -55,4 +55,18 @@ The action(s) under the response property will be executed once the response is 
 For more information about these actions, see the corresponding documentation.
 
 ## Request defaults
-Before a request is made, if the session contains an object called "request_defaults", any properties on that object will be merged into the request object before it is processed. 
+Before a request is made, if the session contains an object called "request_defaults", any properties on that object will be merged into the request object before it is processed. This can be used to setup default settings such as a custom user-agent, an authentication header, or other options.
+
+```YAML
+- set:   request_defaults:
+    auth:
+     bearer: <% access_token %>
+    headers:
+     x-custom-header: special sauce 
+
+# From here on out, all requests will use the access token and custom header
+- request: http://somesite.com/books/<% book_isbn | urlencode %>
+```
+
+By default, hyperpotamus uses the user-agent string: 
+*`Hyperpotamus/[VERSION] (+http://github.com/pmarkert/hyperpotamus)`*. This value can be overridden, but please be responsible, that's all I'm going to say about it.
