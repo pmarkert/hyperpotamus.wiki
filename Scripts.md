@@ -57,6 +57,7 @@ Each action supports two standard properties: `on_success` and `on_failure`. The
 
 ```YAML
 - actions:
+   # This action will fail and jump to the 'report' step below
    - equals: [ true, false ]
      on_failure: report
 
@@ -65,7 +66,7 @@ Each action supports two standard properties: `on_success` and `on_failure`. The
 
 - name: report
   actions:
-   - print: true does not equal false
+   - print: Apparently, true does not equal false
 ```
 
 ## Jump keywords
