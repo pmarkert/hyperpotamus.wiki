@@ -38,7 +38,7 @@ To see the normalized form of any script, simply add the --normalize option to t
 The main purpose of a step is to represent a block or group of actions that can be named, repeated, referenced, skipped, or targeted as a group.
 
 ## `.name`
-The optional `.name` property can be used to target a step for jump operations. Jump operations include `goto` actions, `on_success` and `on_failure` properties for action elements, `iterate` actions, the --init and --start cli options and other custom plugins. 
+The optional `.name` property can be used to target a step for jump operations. Jump operations include `goto` actions, `on_success` and `on_failure` properties for action elements, `iterate` actions, the `--init` and `--start` cli options and other custom plugins. 
 
 Although comments can easily be embedded in YAML scripts (but not in JSON), giving your steps a name may make it easier for readers to understand the purpose of the step in your script. Certain error reporting may also reference the name of the step in the error message, making it easier to diagnose the cause of the failure.
 
@@ -53,9 +53,7 @@ Actions represent operations that hyperpotamus will perform. Actions typically s
 * Modifying session variables
 * Printing output/saving files
 
-If an action succeeds, processing continues with the following action, unless the action specifically indicates a jump operation. If the action fails then an error is raised and reported, unless an on_failure value is specified. 
-
-Each action supports two standard properties: `on_success` and `on_failure`. These properties specify either the name of the next step to be executed in the event of success/failure for the action, or another set of actions to be executed. If `on_success` or `on_failure` properties exist, they will override the default continue/abort flow of the script. 
+Each action supports two standard properties: `on_success` and `on_failure`. These properties either specify the name of the next step to be executed, or another set of actions to be executed. If the `on_success` or `on_failure` properties exist, they will override the default continue/abort flow of the script. If an action succeeds, does not explicitly indicate a jump operation and there is no `on_success` property, processing continues with the following action. If the action fails and there is no `on_failure` proeprty, then an error is raised and reported. 
 
 ```YAML
 - actions:
