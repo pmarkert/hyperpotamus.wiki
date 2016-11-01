@@ -69,4 +69,7 @@ Before a request is made, if the session contains an object called "request_defa
 ```
 
 By default, hyperpotamus uses the user-agent string: 
-*`Hyperpotamus/[VERSION] (+http://github.com/pmarkert/hyperpotamus)`*. This value can be overridden, but please be responsible, that's all I'm going to say about it.
+```
+Hyperpotamus/[VERSION] (+http://github.com/pmarkert/hyperpotamus)
+```
+This value can be overridden, but please be responsible, that's all I'm going to say about it.
