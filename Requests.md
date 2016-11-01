@@ -54,15 +54,24 @@ The action(s) under the response property will be executed once the response is 
 
 For more information about these actions, see the corresponding documentation.
 
-## Request defaults
-Before a request is made, if the session contains an object called "request_defaults", any properties on that object will be merged into the request object before it is processed. This can be used to setup default settings such as a custom user-agent, an authentication header, or other options.
+## Setting default request properties
+If the session context contains an object with the key "request_defaults", then any properties on that `request_defaults` object will be merged into the request object before it is processed. This can be very useful to setup default settings such as adding a custom user-agent, an authentication header, or other options. The request_defaults can be updated at any point in the script and will take effect for all subsequent requests.
 
 ```YAML
-- set:   request_defaults:
-    auth:
-     bearer: <% access_token %>
-    headers:
-     x-custom-header: special sauce 
+- request:
+   url: http://somesite.com/oauth_excahnge
+   json:
+    refresh_token: <% refresh_token %>
+  response:
+   - status: 200
+   - json:
+      access_token: "$.access_token"
+   - set:
+      request_defaults:
+       auth:
+        bearer: <% access_token %>
+       headers:
+        x-custom-header: special sauce 
 
 # From here on out, all requests will use the access token and custom header
 - request: http://somesite.com/books/<% book_isbn | urlencode %>
