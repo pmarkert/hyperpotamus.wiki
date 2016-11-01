@@ -37,7 +37,7 @@ Any `request` properties will be interpolated by hyperpotamus to replace any `<%
      author: <% author %>
 ```
 
-The `request` action uses the most excellent [request module](https://github.com/request/request). For full documentation on the parameters and values that can set on the request, see the [module documentation]((https://github.com/request/request).
+The `request` action uses the most excellent [request module](https://github.com/request/request). For full documentation on the parameters and values that can set on the request, see the [module documentation](https://github.com/request/request).
 
 ## Response actions
 The action(s) under the response property will be executed once the response is received. Many hyperpotamus actions are specifically designed to analyze the response. These response-specific actions include:
