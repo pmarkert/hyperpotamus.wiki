@@ -1,0 +1,58 @@
+One of the most powerful and commonly used actions in hyperpotamus is the `request` action. The `request` action describes an HTTP request to be sent (including the path, host, verb, body, method, and any headers) and then a series of one or more actions to be executed to analyze the response.
+
+The simplest form of the `request` action is:
+```YAML
+- request: http://somesite.com/path
+```
+which will execute a GET request with no special headers or parameters.
+
+A more complete form of the `request` action is:
+```YAML
+- request:
+    url: http://somesite.com/path
+    method: POST
+    headers:
+      header1: value1
+    form: # (or json:)
+      key1: value1
+      key2: value2
+  response:
+    - {action1}
+    # ...
+    - {actionN}
+```
+
+## Request properties
+Some of the most common things to set on a request include cookies, json/form data, querystring parameters, the request method/verb, authentication data, proxy information, timeout settings, and redirect handling options.
+
+Any `request` properties will be interpolated by hyperpotamus to replace any `<% macros %>` that are included. Using dynamic macros in the request properties is one of the most significant features of hyperpotamus. Any of the request properties may contain dynamic macro values.
+
+```YAML
+- request:
+   url: http://somesite.com/books/
+   method: PUT
+   json:
+     book_id: <% book_isbn %>
+     title: <% title %>
+     author: <% author %>
+```
+
+The `request` action uses the most excellent [request module](https://github.com/request/request). For full documentation on the parameters and values that can set on the request, see the [module documentation]((https://github.com/request/request).
+
+## Response actions
+The action(s) under the response property will be executed once the response is received. Many hyperpotamus actions are specifically designed to analyze the response. These response-specific actions include:
+
+* status
+* text
+* regex
+* json
+* jquery
+* xpath
+* body
+* headers
+* save
+
+For more information about these actions, see the corresponding documentation.
+
+## Request defaults
+Before a request is made, if the session contains an object called "request_defaults", any properties on that object will be merged into the request object before it is processed. 
