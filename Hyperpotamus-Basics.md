@@ -40,3 +40,8 @@ If you are running on MacOS or any *nix variant, you can make your scripts self-
 
 3. Now you can run your script with 
 `./my_script.yml [additional options]`
+
+# Logging
+When you run a script, you may not see any output, depending upon what the script does. To see information about what hyperpotamus is doing behind the scenes, you can add a `--verbose` flag to the command-line. Adding multiple `--verbose` flags (up to 3) will increase the amount of detail that shows up. `-v`, `-vv`, or `-vvv` are shortcuts to increase the logging level.
+
+Logging can be helpful when debugging your scripts and when trying to figure out what value a particular variable holds or why a specific action was processed.
