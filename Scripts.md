@@ -38,11 +38,13 @@ To see the normalized form of any script, simply add the --normalize option to t
 The main purpose of a step is to represent a block or group of actions that can be named, repeated, referenced, skipped, or targeted as a group.
 
 ## `.name`
-The optional `.name` property can be used to target a step for jump operations. Jump operations include `on_success` and `on_failure` properties of action elements, `iterate` actions and custom plugins. Although comments can easily be embedded in YAML scripts (but not JSON), giving your steps a name may make it easier for readers to understand the purpose of the step in your script. Certain error reporting may also reference the name of the step in the error message, making it easier to diagnose the cause of the failure.
+The optional `.name` property can be used to target a step for jump operations. Jump operations include `goto` actions, `on_success` and `on_failure` properties for action elements, `iterate` actions, the --init and --start cli options and other custom plugins. 
+
+Although comments can easily be embedded in YAML scripts (but not in JSON), giving your steps a name may make it easier for readers to understand the purpose of the step in your script. Certain error reporting may also reference the name of the step in the error message, making it easier to diagnose the cause of the failure.
 
 NOTE: While step names are not technically required to be unique, if you intend to use the step-name as the target of a jump operation, only the first step matching the name will be used. Having multiple steps with the same name should be avoided.
 
-## actions
+## `.actions`
 
 Actions represent operations that hyperpotamus will perform. Actions typically serve one or more of the following purposes:
 * Sending an HTTP request
