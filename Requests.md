@@ -82,3 +82,13 @@ By default, hyperpotamus uses the user-agent string:
 Hyperpotamus/[VERSION] (+http://github.com/pmarkert/hyperpotamus)
 ```
 This value can be overridden, but please be responsible, that's all I'm going to say about it.
+
+# Default Response Actions
+By default, if a `request` does not have a corresponding `response` property, then the default response actions will be applied. Typically this is just a check to see if the status code of the response (after following any redirects) was 200 OK. The default actions can be modified using the `default_actions` action like so:
+
+For example, to override the default actions to check to make sure the text "Error" does not appear in the response:
+- default_actions:
+   - not: 
+      text: Error
+
+The `default_actions` can be updated throughout the course of a script and will take effect for any requests after the action is processed, if there is no `response` property on the request.
