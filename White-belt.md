@@ -15,5 +15,5 @@ To achieve the white-belt certification, you should be able to:
 - Perform a graceful and forced stop
 
 Resources:
-* [Basics](basics)
+* [Hyperpotamus-Basics](basics)
 * [Scripts](scripts)
