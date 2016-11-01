@@ -94,8 +94,6 @@ This script says that we want to go to the url <http://www.merriam-webster.com/w
 
 Now run the script using the [command-line tool](wiki/command line interface)
 
-    hyperpotamus word_of_the_day.yml -e "<% todays_word %>"
+    hyperpotamus word_of_the_day.yml
 
 You should see today's word printed to the console.
-
-For a more in-depth example, please see [USPS scripting example](wiki/example-usps)
