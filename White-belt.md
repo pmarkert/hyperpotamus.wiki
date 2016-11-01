@@ -16,3 +16,4 @@ To achieve the white-belt certification, you should be able to:
 
 Resources:
 * [Basics](basics)
+* [Scripts](scripts)
