@@ -53,7 +53,7 @@ Actions represent operations that hyperpotamus will perform. Actions typically s
 * Modifying session variables
 * Printing output/saving files
 
-Each action supports two standard properties: `on_success` and `on_failure`. These properties either specify the name of the next step to be executed, or another set of actions to be executed. If the `on_success` or `on_failure` properties exist, they will override the default continue/abort flow of the script. If an action succeeds, does not explicitly indicate a jump operation and there is no `on_success` property, processing continues with the following action. If the action fails and there is no `on_failure` proeprty, then an error is raised and reported. 
+Each action supports two standard properties: `on_success` and `on_failure`. These properties either specify the name of the next step to be executed, or another set of actions to be executed. If the `on_success` or `on_failure` properties exist, they will override the default continue/abort flow of the script. If an action succeeds, does not explicitly indicate a jump operation and there is no `on_success` property, processing continues with the following action. If the action fails and there is no `on_failure` property, then an error is raised and reported. 
 
 ```YAML
 - actions:
@@ -69,8 +69,10 @@ Each action supports two standard properties: `on_success` and `on_failure`. The
    - print: Apparently, true does not equal false
 ```
 
+NOTE: if the `on_success` or `on_failure` is a simple string value, it will be normalized into a goto action to the named step. `on_success: next_item` will be normalized to `on_success: { goto: next_item }`.
+
 ## Jump keywords
-There are a few special keywords that can be used when jumping. 
+There are a few special keywords that can be used when executing a jump/goto command: 
 * END - stops processing any further actions.
 * NEXT - skips any remaining actions in the current step and jumps to the next step.
 * SELF - repeats the current step, starting back over at the first action.
