@@ -17,3 +17,4 @@ To achieve the white-belt certification, you should be able to:
 Resources:
 * [Hyperpotamus Basics](Hyperpotamus-basics)
 * [Scripts](scripts)
+* [Requests](requests)
