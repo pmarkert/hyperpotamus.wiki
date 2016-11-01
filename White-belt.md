@@ -13,3 +13,6 @@ To achieve the white-belt certification, you should be able to:
 - Understand and use basic parameter replacement `<% macros %>`
 - Utilize different logging levels to tune the amount of output
 - Perform a graceful and forced stop
+
+Resources:
+* [Basics](basics)
