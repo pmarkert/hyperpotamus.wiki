@@ -29,3 +29,14 @@ hyperpotamus my_script.yml
 ```
 
 There are a lot of command-line options that you can pass into the hyperpotamus cli. Run hyperpotamus with no arguments to display the help information.
+
+If you are running on MacOS or any *nix variant, you can make your scripts self-executable with the following steps:
+
+1. Add a [shebang](https://en.wikipedia.org/wiki/Shebang_(Unix)) directive on the first line of your script 
+` #!/usr/bin/env hyperpotamus`
+
+2. Mark your script as executable
+`chmod +x my_script.yml`
+
+3. Now you can run your script with 
+`./my_script.yml [additional options]`
