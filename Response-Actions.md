@@ -10,7 +10,7 @@ The typical jobs of response actions fall into the following categories:
 ## Response validation
 Response actions can check that certain expectations about an HTTP response were met. This might be the HTTP status code, the presence or a specific value of an HTTP header, or checking the content within the body of the response. Examples of response validation actions include:
 
-* [#status](status)
+* [status](#status)
 * text
 * regex (validation mode)
 * json (validation mode)
