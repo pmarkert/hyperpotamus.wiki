@@ -54,7 +54,7 @@ Actions can be used for logical and conditional tests
 ## Script control
 Actions can be used to control the flow of the script processor. Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
 
-* [if/then/else](#if/then/else)
+* [if/then/else](#ifthenelse)
 * [iterate](#iterate)
 * [fail](#fail)
 * [noop](#noop)
