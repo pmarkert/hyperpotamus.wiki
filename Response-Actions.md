@@ -138,13 +138,33 @@ Examples:
 ```
 
 ### defaults
-Allows you to specify values to be assigned to one or more variables, if the variable does not already have an assigned value. This is particularly useful to set default values in your script that can be overridden by passing in a specific value.
+### set
+### merge
+Allows values to be assigned to one or more variables. 
 
-```
+The difference between `defaults` and `set` is that with `defaults` the values only get assigned if the variable does not already have a previously assigned value. `defaults` is useful to set values in your script that can be overridden by passing in a specific values on the command-line or from a data-file. `set` will overwrite values regardless. Both of these are normalized into a `merge` action with no target specified (indicating the root session context is the merge target). 
+
+```YAML
 - defaults:
    var1: value1
    var2: value2
 ```
+
+```YAML
+- set:
+   var1: value1
+   var2: value2
+```
+
+`merge` can also be used to merge into a sub-tree of the context.
+```YAML
+- merge:
+   target: <%! subobject %> # or "subobject"
+   source: 
+    var1: value1
+    var2: value2
+   override: true # specifies whether to override or leave existing values
+``` 
 
 ### delay
 Causes the script to sleep for the specified number of milliseconds. The value should be a number or a numeric string value. As always, the value will be interpolated, so dynamic values can be used. This can also be combined with the random interpolation operator to select a random length of time to delay (useful for simulating user think-times).
