@@ -92,18 +92,25 @@ Captures the body text of the HTTP response into the specified session using the
 ```
 In this case, the response will be stored in the context session under the key, "session_key"
 
-### compare/equals
-Compares elements in an array based upon the specified operator. The default operator is "=".  `equals` is an alias for `compare` but forces the operator to "=".
+### compare
+### equal
+### equals
+### greater_than
+### greater_than_or_equal_to
+### less_than
+### less_than_or_equal_to
+### not_equal
+### not_equals
 
-Each element in the array is compared to the previous element, if any comparison fails, then the action fails.
+Compares each element in an array to the following element using the specified operator. 
 
-Valid operators are
-* =, ==, === (all are equivalent)
-* <
-* >
-* <=
-* >=
-* <>, !=, !==
+```YAML
+- compare:
+   array: [ item1, item2, ... itemN ]
+   operator: "=" # or <, >, <=, >=, !=
+```
+If no operator is specified, the default operator is "=".
+`equals`, `less_than`, `greater_than`, `less_than_or_equal_to`, `greater_than_or_equal_to`, and `not_equals` are all aliases for `compare`. During normalization, these aliases are re-written as a `compare` action with the appropriate operator.
 
 Examples:
 
@@ -123,15 +130,6 @@ Examples:
    - <% name %>
    - <% confirm_name %>
 ```
-
-```
-# Equivalent, but with named fields for clarity
-equals: 
-  expected: "Phillip"
-  actual : <% name %>
-```
-
-NOTE: While the object syntax works for comparison, all properties on the object will be comparison targets, the ordering of fields in javascript is not guaranteed. Because of this, the only operator that can reasonably be used with an object comparison syntax is the equality operator. hyperpotamus does not currently enforce this limitation.
 
 ### defaults
 Allows you to specify values to be assigned to one or more variables, if the variable does not already have an assigned value. This is particularly useful to set default values in your script that can be overridden by passing in a specific value.
