@@ -49,7 +49,7 @@ Actions can be used for logical and conditional tests
 * [or](#or)
 * [not](#not)
 * [in](#in)
-* [compare](#compare) ([equals](#equals), [greater_than](#greater_than), [greater_than_or_equal_to](#greater_than_or_equal_to), [less_than](#less_than), [less_than_or_equal_to](#less_than_or_equal_to), [not_equals](#not_equals), etc.)
+* [compare](#compare) (aliases: [equals](#equals), [greater_than](#greater_than), [greater_than_or_equal_to](#greater_than_or_equal_to), [less_than](#less_than), [less_than_or_equal_to](#less_than_or_equal_to), [not_equals](#not_equals))
 
 ## Script control
 Actions can be used to control the flow of the script processor. Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
