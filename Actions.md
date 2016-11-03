@@ -101,7 +101,7 @@ Captures the body(text) of the HTTP response into the session using the provided
 ```
 
 ### compare
-**Aliases: `equal`, `equals`, `greater_than`, `greater_than_or_equal_to`, `less_than`, `less_than_or_equal_to`, `not_equal`, `not_equals`**
+**Aliases:** `equal`, `equals`, `greater_than`, `greater_than_or_equal_to`, `less_than`, `less_than_or_equal_to`, `not_equal`, `not_equals`
 
 Compares each element in an array to the following element using the specified operator. 
 
