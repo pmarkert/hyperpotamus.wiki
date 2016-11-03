@@ -9,8 +9,8 @@ To achieve the white-belt certification, you should be able to:
 - Understand the `request` action
     - be able to send simple requests
     - understand what response actions are
-    - use the `status` action to validate an HTTP response code
-    - use the `text` action to check the content of a response
+    - use the `status` response action to validate an HTTP response code
+    - use the `text` response action to check the content of a response
 - Pass variables/values in from the command-line
 - Understand and use basic parameter replacement `<% macros %>`
 - Utilize different logging levels to tune the amount of output
