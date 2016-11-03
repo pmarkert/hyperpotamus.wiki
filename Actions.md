@@ -140,17 +140,18 @@ As `defaults` is an alias for `merge`, the above would be normalized to the foll
 ```
 
 ### delay
-Causes the script to sleep for the specified number of milliseconds. The value should be a number or a numeric string value. As with all actions, the value will be interpolated, so dynamic values may be used. 
+Causes the script to sleep for the specified number of milliseconds. The value should be a number or a numeric string value. 
+
+```YAML
+# Sleep for 300 milliseconds
+- delay: 300
+```
 
 NOTE: `delay` can be combined with the random interpolation pipe to select a random length of time to delay (useful for simulating user think-times).
 
 ```
-- set:
-   delay_value: 250
-- delay: 300
-- delay: <% delay_value %> # delay_value
-- delay: <% `3000-5000` | random %> # Random delay between 3000 and 5000 milliseconds
-- delay: <% `400` | random %> # Random delay between 1-400 milliseconds
+- delay: <% '3000-5000' | random %> # Random delay between 3000 and 5000 milliseconds
+- delay: <% '400' | random %> # Random delay between 1-400 milliseconds
 ```
 
 ### emit
