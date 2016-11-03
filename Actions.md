@@ -77,7 +77,7 @@ Actions can deliver output to logfiles, the console (stdout), or data files.
 
 # Response Action Reference
 ### and
-Used to logically combine an array of actions with a common `on_success`/`on_failure` or when nesting with other boolean operators. In order for the `and` action to succeed, all nested actions must succeed. Short-circuit evaluation is tracked and nested actions are processed sequentially, as soon as one action fails, subsequent actions will not be processed.
+Used to logically combine an array of actions with a common `on_success`/`on_failure` or for visual/logical clarity when nesting with other boolean operators. In order for the `and` action to succeed, all nested actions must succeed. Short-circuit evaluation is tracked and nested actions are processed sequentially, as soon as one action fails, subsequent actions will not be processed.
 
 ```YAML
 - and:
