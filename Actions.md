@@ -111,7 +111,8 @@ Compares each element in an array to the following element using the specified o
    operator: "=" # or <, >, <=, >=, !=
 ```
 If no operator is specified, the default operator is "=".
-`equals`, `less_than`, `greater_than`, `less_than_or_equal_to`, `greater_than_or_equal_to`, and `not_equals` are all aliases for `compare`. During normalization, these aliases are re-written as a `compare` action with the appropriate `.operator` value.
+
+As `equals`, `less_than`, `greater_than`, `less_than_or_equal_to`, `greater_than_or_equal_to`, and `not_equals` are all aliases for `compare`, during normalization, these are re-written as a `compare` action with the appropriate `.operator` value assigned.
 
 Examples:
 
