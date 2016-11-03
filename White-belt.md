@@ -2,7 +2,7 @@ To achieve the white-belt certification, you should be able to:
 - Install, update, and execute the hyperpotamus cli locally
 - Determine the currently installed version of hyperpotamus
 - Write a basic script and make the script self-executable
-- Use the --help cli option to view available information about options
+- Use the cli to view available information about options
 - Find the hyperpotamus documentation wiki and be able to lookup content
 - Understand the basic structure of a hyperpotamus script (including some simplified forms)
 - Understand what actions are and be able to use the `print` action to output a message
