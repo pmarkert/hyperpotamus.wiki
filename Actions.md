@@ -101,14 +101,7 @@ Captures the body(text) of the HTTP response into the session using the provided
 ```
 
 ### compare
-### equal
-### equals
-### greater_than
-### greater_than_or_equal_to
-### less_than
-### less_than_or_equal_to
-### not_equal
-### not_equals
+**Aliases: `equal`, `equals`, `greater_than`, `greater_than_or_equal_to`, `less_than`, `less_than_or_equal_to`, `not_equal`, `not_equals`**
 
 Compares each element in an array to the following element using the specified operator. 
 
@@ -118,7 +111,7 @@ Compares each element in an array to the following element using the specified o
    operator: "=" # or <, >, <=, >=, !=
 ```
 If no operator is specified, the default operator is "=".
-`equals`, `less_than`, `greater_than`, `less_than_or_equal_to`, `greater_than_or_equal_to`, and `not_equals` are all aliases for `compare`. During normalization, these aliases are re-written as a `compare` action with the appropriate operator.
+`equals`, `less_than`, `greater_than`, `less_than_or_equal_to`, `greater_than_or_equal_to`, and `not_equals` are all aliases for `compare`. During normalization, these aliases are re-written as a `compare` action with the appropriate `.operator` value.
 
 Examples:
 
@@ -176,18 +169,11 @@ NOTE: `delay` can be combined with the random interpolation pipe to select a ran
 ```
 
 ### emit
-### print
-The print action sends text content to the output stream. All output is sent to the default output stream unless a `.channel` is specified (see below). `emit` is an alias for `print`.
+Alias for [`print`](#print)
 
-```
-- print: Hello world!
-- emit: Hello <% name %>, today is <% day_of_week %>.
-- emit: <% name %>,<% date %>,<% count %>
-```
-
-By default, the hyperpotamus command-line application echoes emit statements to stdout. If the --out command-line parameter is used to specify a filename, then the emit statements will be written to the specified file instead. 
-
-NOTE: Custom applications that use hyperpotamus as a library can listen for emit events on the processor and collect the data. There is a separate "channel" property on emit events that can optionally be specified in the action. When the emit callback event is passed, the value of the channel is passed as an additional parameter. This can allow for separate output streams for different purposes (i.e. errors, messages, and report values).
+### equal
+### equals
+Alias for [`compare`](#compare) with `operator: =`
 
 ### fail
 The fail action causes an error to be thrown with a specific message. This is most useful when combined with if/on_success/on_failure or other conditional branching statements.
@@ -271,6 +257,11 @@ but it is also used as part of `iterate`, `on_success`, `on_failure` options. An
   on_failure:
    goto: END
 ```
+### greater_than
+Alias for [`compare`](#compare) with `operator: >`
+
+### greater_than_or_equal_to
+Alias for [`compare`](#compare) with `operator: >=`
 
 ### headers
 The headers action allows you to validate or capture content in HTTP response headers.
@@ -323,10 +314,6 @@ The above is actually equivalent (but perhaps a little bit clearer) to
    - emit: "Not authorized."
    - goto: END
 ```
-### increment
-The increment action allows numerical values to be added (or subtracted) from a variable. 
-
-This action is currently incomplete and should not be used. Use a javascript function to 
 
 ### iterate
 The iterate action takes the name of an array variable (or an array of array variable names) and increments the current tracking index for each of the arrays. If all of the arrays were successfully iterated (meaning they had at least one more element in them), then the `next` value is used as the target of a `goto` statement. If any of the arrays were exhausted (or empty), then processing will continue with the next action/step in the script. 
@@ -385,6 +372,12 @@ Or alternatively, a single expression can be passed as an assertion or test.
 
 By default, if the value does not exist in the JSON, an error is thrown. The key can be prefixed with a "?" to make the capture value optional and return blank if the value could not be found.
 
+### less_than
+Alias for [`compare`](#compare) with `operator: <`
+
+### less_than_or_equal_to
+Alias for [`compare`](#compare) with `operator: <=`
+
 ### md5 
 
 Calculates the md5 checksum of the right-hand side value. Can also be combined with the `body` action to checksum an entire response body.
@@ -440,6 +433,10 @@ Used to reverse the success/failure of a nested action(s).
     status: 500
 ```
 
+### not_equal
+### not_equals
+Alias for [`compare`](#compare) with `operator: !=`
+
 ### or
 Succeeds if any of the nested actions are successful. Short-circuit evaluation is tracked, so as the nested actions are processed in sequence, as soon as any action succeeds, the rest of the actions will not be processed.
 
@@ -448,6 +445,19 @@ Succeeds if any of the nested actions are successful. Short-circuit evaluation i
   - status: 302
   - text: redirect
 ```
+
+### print
+The print action sends text content to the output stream. All output is sent to the default output stream unless a `.channel` is specified (see below). `emit` is an alias for `print`.
+
+```
+- print: Hello world!
+- emit: Hello <% name %>, today is <% day_of_week %>.
+- emit: <% name %>,<% date %>,<% count %>
+```
+
+By default, the hyperpotamus command-line application echoes emit statements to stdout. If the --out command-line parameter is used to specify a filename, then the emit statements will be written to the specified file instead. 
+
+NOTE: Custom applications that use hyperpotamus as a library can listen for emit events on the processor and collect the data. There is a separate "channel" property on emit events that can optionally be specified in the action. When the emit callback event is passed, the value of the channel is passed as an additional parameter. This can allow for separate output streams for different purposes (i.e. errors, messages, and report values).
 
 ### prompt
 **safe: false**
