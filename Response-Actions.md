@@ -77,7 +77,7 @@ Actions can deliver output to logfiles, the console (stdout), or data files.
 
 # Response Action Reference
 ### and
-Used to logically combine an array of actions with a common success/failure delegation or nested with other boolean operators. In order for the `and` action to succeed, all nested actions must succeed. Short-circuit evaluation is tracked, so as nested actions are processed sequentially, as soon as one action fails, subsequent actions will not processed.
+Used to logically combine an array of actions with a common `on_success`/`on_failure` or when nesting with other boolean operators. In order for the `and` action to succeed, all nested actions must succeed. Short-circuit evaluation is tracked and nested actions are processed sequentially, as soon as one action fails, subsequent actions will not be processed.
 
 ```YAML
 - and:
@@ -88,15 +88,17 @@ Used to logically combine an array of actions with a common success/failure dele
 ```
 
 ### body
-Captures the body text of the HTTP response into the specified session using the provided key. Useful for saving the contents for later processing or manipulation. Since the `body` action operates against the response of an HTTP request, it is only valid when nested within a request's `response` property.
+Captures the body(text) of the HTTP response into the session using the provided session key. Useful for saving the contents for output or later processing/manipulation. Since the `body` action operates against the response of an HTTP request, it is only valid when nested within a request's `response` property.
 
 ```YAML
 - request:
   # ...
   response:
     - body: session_key
+
+# Now print out the body
+- print: <% session_key %> 
 ```
-In this case, the response will be stored in the context session under the key, "session_key"
 
 ### compare
 ### equal
@@ -121,41 +123,65 @@ If no operator is specified, the default operator is "=".
 Examples:
 
 ```
-- equals: [ item1, item2 ]
+- equals: [ item1, item2, item3 ]
+```
+will be normalized into
+```
+- compare: 
+   array: [ item1, item2, item3 ]
+   operator: ">="
 ```
 
 ```
-- compare: [ item1, ... itemn ]
-  operator: ">="
-```
-
-```
-# Can have as many elements as you wish.
-- equals: 
-   - "Phillip"
-   - <% name %>
-   - <% confirm_name %>
+- greater_than_or_equal_to: [ 3, 2, 1 ]
 ```
 
 ### defaults
 ### set
 ### merge
-Allows values to be assigned to one or more variables. 
+Assigns values to one or more session context variables, optionally overriding existing values.
 
-The difference between `defaults` and `set` is that with `defaults` the values only get assigned if the variable does not already have a previously assigned value. `defaults` is useful to set values in your script that can be overridden by passing in a specific values on the command-line or from a data-file. `set` will overwrite values regardless. Both of these are normalized into a `merge` action with no target specified (indicating the root session context is the merge target). 
+The `merge` action merges the properties of the `.data` object into the session context. Nested values and properties will be merged in recursively. The optional `.target` property may be a <%! direct_reference %> or the path to a sub-object within the session. If `.target` is not specified, then the `.data` object will be merged into the root of the session context. If the `.override` property is true, then values will overwrite existing variables.
+
+`defaults` and `set` are aliases for `merge` that set the `.override` flag accordingly. The difference between `defaults` and `set` is that with `defaults`, the `.override` property will be set ot false, so values will only get assigned if the variable does not already have a value. `defaults` is useful to set default values in your script that can be overridden by passing in a specific values on the command-line or from a data-file. `set` will overwrite the values regardless of whether or not they are already set. 
 
 ```YAML
 - defaults:
    var1: value1
    var2: value2
 ```
+will be normalized to
+```YAML
+- merge:
+    data:
+      var1: value1
+      var2: value2
+    override: false
+```
 
 ```YAML
 - set:
-   var1: value1
-   var2: value2
+   user:
+     name: John Smith
+     address: 
+       street: 123 Anywhere Rd.
+       city: Somewhere
+       state: GA
+       zipcode: 30313
 ```
-
+will be normalized to
+```YAML
+- merge:
+   data: 
+    user:
+     name: John Smith
+     address: 
+       street: 123 Anywhere Rd.
+       city: Somewhere
+       state: GA
+       zipcode: 30313
+   override: true
+```
 `merge` can also be used to merge into a sub-tree of the context.
 ```YAML
 - merge:
@@ -167,27 +193,32 @@ The difference between `defaults` and `set` is that with `defaults` the values o
 ``` 
 
 ### delay
-Causes the script to sleep for the specified number of milliseconds. The value should be a number or a numeric string value. As always, the value will be interpolated, so dynamic values can be used. This can also be combined with the random interpolation operator to select a random length of time to delay (useful for simulating user think-times).
+Causes the script to sleep for the specified number of milliseconds. The value should be a number or a numeric string value. As with all actions, the value will be interpolated, so dynamic values may be used. 
+
+NOTE: `delay` can be combined with the random interpolation pipe to select a random length of time to delay (useful for simulating user think-times).
 
 ```
+- set:
+   delay_value: 250
 - delay: 300
 - delay: <% delay_value %> # delay_value
-- delay: <%$ 3000-5000 %> # Random delay between 3000 and 5000 milliseconds
-- delay: <%$ 400 %> # Random delay between 1-400 milliseconds
+- delay: <% `3000-5000` | random %> # Random delay between 3000 and 5000 milliseconds
+- delay: <% `400` | random %> # Random delay between 1-400 milliseconds
 ```
 
 ### emit
-The emit action is like a print or echo statement. 
+### print
+The print action sends text content to the output stream. All output is sent to the default output stream unless a `.channel` is specified (see below). `emit` is an alias for `print`.
 
 ```
-- emit: Hello world!
+- print: Hello world!
 - emit: Hello <% name %>, today is <% day_of_week %>.
 - emit: <% name %>,<% date %>,<% count %>
 ```
 
 By default, the hyperpotamus command-line application echoes emit statements to stdout. If the --out command-line parameter is used to specify a filename, then the emit statements will be written to the specified file instead. 
 
-NOTE: Custom applications that use hyperpotamus as a library can listen for emit events on the processor and collect the data. There is actually a separate "channel" property on emit events that can be specified in the action. When the emit callback event is passed, the value of the channel is passed as an additional parameter. This can allow for separate output streams for different purposes (i.e. errors, messages, and report values).
+NOTE: Custom applications that use hyperpotamus as a library can listen for emit events on the processor and collect the data. There is a separate "channel" property on emit events that can optionally be specified in the action. When the emit callback event is passed, the value of the channel is passed as an additional parameter. This can allow for separate output streams for different purposes (i.e. errors, messages, and report values).
 
 ### fail
 The fail action causes an error to be thrown with a specific message. This is most useful when combined with if/on_success/on_failure or other conditional branching statements.
