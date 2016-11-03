@@ -451,6 +451,7 @@ Succeeds if any of the nested actions are successful. Short-circuit evaluation i
 
 ### prompt
 **safe: false**
+
 Prompts the user for input values to be added to the session. Blocks the script waiting for user-input.
 ```YAML
 - prompt:
