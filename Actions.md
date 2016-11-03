@@ -137,60 +137,7 @@ will be normalized into
 ```
 
 ### defaults
-### set
-### merge
-Assigns values to one or more session context variables, optionally overriding existing values.
-
-The `merge` action merges the properties of the `.data` object into the session context. Nested values and properties will be merged in recursively. The optional `.target` property may be a <%! direct_reference %> or the path to a sub-object within the session. If `.target` is not specified, then the `.data` object will be merged into the root of the session context. If the `.override` property is true, then values will overwrite existing variables.
-
-`defaults` and `set` are aliases for `merge` that set the `.override` flag accordingly. The difference between `defaults` and `set` is that with `defaults`, the `.override` property will be set ot false, so values will only get assigned if the variable does not already have a value. `defaults` is useful to set default values in your script that can be overridden by passing in a specific values on the command-line or from a data-file. `set` will overwrite the values regardless of whether or not they are already set. 
-
-```YAML
-- defaults:
-   var1: value1
-   var2: value2
-```
-will be normalized to
-```YAML
-- merge:
-    data:
-      var1: value1
-      var2: value2
-    override: false
-```
-
-```YAML
-- set:
-   user:
-     name: John Smith
-     address: 
-       street: 123 Anywhere Rd.
-       city: Somewhere
-       state: GA
-       zipcode: 30313
-```
-will be normalized to
-```YAML
-- merge:
-   data: 
-    user:
-     name: John Smith
-     address: 
-       street: 123 Anywhere Rd.
-       city: Somewhere
-       state: GA
-       zipcode: 30313
-   override: true
-```
-`merge` can also be used to merge into a sub-tree of the context.
-```YAML
-- merge:
-   target: <%! subobject %> # or "subobject"
-   source: 
-    var1: value1
-    var2: value2
-   override: true # specifies whether to override or leave existing values
-``` 
+See [`merge`](#merge)
 
 ### delay
 Causes the script to sleep for the specified number of milliseconds. The value should be a number or a numeric string value. As with all actions, the value will be interpolated, so dynamic values may be used. 
@@ -427,6 +374,62 @@ Calculates the md5 checksum of the right-hand side value. Can also be combined w
 - body: captured_body
 - md5: <% captured_body %>
 ```
+
+### merge
+**Aliases: `set`, `defaults`**
+
+Assigns values to one or more session context variables, optionally overriding existing values.
+
+The `merge` action merges the properties of the `.data` object into the session context. Nested values and properties will be merged in recursively. The optional `.target` property may be a <%! direct_reference %> or the path to a sub-object within the session. If `.target` is not specified, then the `.data` object will be merged into the root of the session context. If the `.override` property is true, then values will overwrite existing variables.
+
+`defaults` and `set` are aliases for `merge` that set the `.override` flag accordingly. The difference between `defaults` and `set` is that with `defaults`, the `.override` property will be set ot false, so values will only get assigned if the variable does not already have a value. `defaults` is useful to set default values in your script that can be overridden by passing in a specific values on the command-line or from a data-file. `set` will overwrite the values regardless of whether or not they are already set. 
+
+```YAML
+- defaults:
+   var1: value1
+   var2: value2
+```
+will be normalized to
+```YAML
+- merge:
+    data:
+      var1: value1
+      var2: value2
+    override: false
+```
+
+```YAML
+- set:
+   user:
+     name: John Smith
+     address: 
+       street: 123 Anywhere Rd.
+       city: Somewhere
+       state: GA
+       zipcode: 30313
+```
+will be normalized to
+```YAML
+- merge:
+   data: 
+    user:
+     name: John Smith
+     address: 
+       street: 123 Anywhere Rd.
+       city: Somewhere
+       state: GA
+       zipcode: 30313
+   override: true
+```
+`merge` can also be used to merge into a sub-tree of the context.
+```YAML
+- merge:
+   target: <%! subobject %> # or "subobject"
+   source: 
+    var1: value1
+    var2: value2
+   override: true # specifies whether to override or leave existing values
+``` 
 
 ### moment
 The `moment` action supports parsing, formatting, adding (or subtracting) intervals from dates.
