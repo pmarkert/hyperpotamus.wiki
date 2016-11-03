@@ -137,7 +137,29 @@ will be normalized into
 ```
 
 ### defaults
-See [`merge`](#merge)
+Alias for [`merge`](#merge) with `override: false`
+
+The most common use case for `defaults` is to set default values in your script that can be overridden by passing in different values on the command-line or from a data file.
+
+```YAML
+- defaults:
+   user: John
+   category: books
+- print: <% username %> likes <% category %>
+```
+Running this with normally will print:
+`John likes books`
+but if the `--qs category=cars` cli option is passed in, it will print:
+`John likes cars`
+
+As `defaults` is an alias for `merge`, the above would be normalized to the following:
+```YAML
+- merge:
+   data:
+     user: John
+     category: books
+   override: false
+```
 
 ### delay
 Causes the script to sleep for the specified number of milliseconds. The value should be a number or a numeric string value. As with all actions, the value will be interpolated, so dynamic values may be used. 
@@ -378,104 +400,28 @@ Calculates the md5 checksum of the right-hand side value. Can also be combined w
 ### merge
 **Aliases: `set`, `defaults`**
 
-Assigns values to one or more session context variables, optionally overriding existing values.
+`merge` will merge (assign) the values of the `.source` object into the specified `.target` object preserving or overwriting existing values according to the `.override` property. Nested objects and arrays will be merged recursively. If no value or reference is specified for the `.target` property, then the root-level session scope is targeted. `.override` defaults to false.
 
-The `merge` action merges the properties of the `.data` object into the session context. Nested values and properties will be merged in recursively. The optional `.target` property may be a <%! direct_reference %> or the path to a sub-object within the session. If `.target` is not specified, then the `.data` object will be merged into the root of the session context. If the `.override` property is true, then values will overwrite existing variables.
-
-`defaults` and `set` are aliases for `merge` that set the `.override` flag accordingly. The difference between `defaults` and `set` is that with `defaults`, the `.override` property will be set ot false, so values will only get assigned if the variable does not already have a value. `defaults` is useful to set default values in your script that can be overridden by passing in a specific values on the command-line or from a data-file. `set` will overwrite the values regardless of whether or not they are already set. 
-
-```YAML
-- defaults:
-   var1: value1
-   var2: value2
-```
-will be normalized to
 ```YAML
 - merge:
-    data:
-      var1: value1
-      var2: value2
-    override: false
+    source:
+      id: 12345
+      user: jsmith
+      pizza:
+        toppings: [ cheese, pepperoni ]
+        crust: deepdish
+    override: true
+    target: user.order
 ```
+In this example, the properties under `.source` would be assigned to the user.order object in the session, overwriting any existing values that overlap.
 
-```YAML
-- set:
-   user:
-     name: John Smith
-     address: 
-       street: 123 Anywhere Rd.
-       city: Somewhere
-       state: GA
-       zipcode: 30313
-```
-will be normalized to
-```YAML
-- merge:
-   data: 
-    user:
-     name: John Smith
-     address: 
-       street: 123 Anywhere Rd.
-       city: Somewhere
-       state: GA
-       zipcode: 30313
-   override: true
-```
-`merge` can also be used to merge into a sub-tree of the context.
-```YAML
-- merge:
-   target: <%! subobject %> # or "subobject"
-   source: 
-    var1: value1
-    var2: value2
-   override: true # specifies whether to override or leave existing values
-``` 
+**NOTE:** There is currently a limitation that the target object must already exist in the session, even as an empty object.
 
-### moment
-The `moment` action supports parsing, formatting, adding (or subtracting) intervals from dates.
+The simplest (and most common) use-cases for `merge` are through the use of the [`set`](#set) and [`defaults`](#defaults) aliases to assign session variables at the top-level session scope. 
 
-Set a variable to the current date.
+The `defaults` and `set` aliases set the `.override` flag accordingly and always target the root session scope. 
 
-```
-  moment:
-    # Single key to set
-    now: key
-
-    # Single key to set w/utc
-    utc_now: key
-
-    # Array of keys to set
-    now: [ key1, key2 ] # or utc_now:
-```
-
-Formatting and parsing a date - Use the same syntax as the `:` Date format specifier.
-
-```
-  moment:
-    # String
-    parse: # or utc_parse
-      key: '2015-10-01'
-
-    # String w/specific format
-    parse: # or utc_parse
-      key:
-        value: '2015-10-01'
-        format: 'YYYY-MM-DD'
-
-    # Number (unix timestamp seconds)
-    parse:
-      key: 1444748531
-```
-
-Adding an interval. (Use negative numbers to subtract)
-```
-  moment:
-    add:
-      key:
-        date: # key, or defaults to now
-        interval: days # or "D"
-        count: 3
-```
+The optional `.target` property may be an <%! object_reference %> or the path to an object within the session context. 
 
 ### noop
 This action doesn't do anything. Seriously. :) Occasionally that becomes useful. Sometimes it is useful just as a placeholder, sometimes it is useful when combining with other logical operators. An action of literal `true` is equivalent to a `noop`.
@@ -486,18 +432,49 @@ This action doesn't do anything. Seriously. :) Occasionally that becomes useful.
 - noop: "anything" # or anything that is not "falsy" in javascript
 ```
 
-
 ### not
-Used to negate the validity of a nested action
+Used to reverse the success/failure of a nested action(s). 
 
-    { not : { status : 500 } }
+```YAML
+- not:
+    status: 500
+```
 
 ### or
-Can be used to allow success and progress if any of the nested actions are successful.
+Succeeds if any of the nested actions are successful. Short-circuit evaluation is tracked, so as the nested actions are processed in sequence, as soon as any action succeeds, the rest of the actions will not be processed.
 
-    { or : [ { status : 302 }, { status : 200 } ] };
+```YAML
+- or: 
+  - status: 302
+  - text: redirect
+```
 
 ### prompt
+**safe: false**
+Prompts the user for input values to be added to the session. Blocks the script waiting for user-input.
+```YAML
+- prompt:
+    username: "Please enter your username"
+    password:
+      message: "Enter your password"
+      hidden: true
+```
+Unless `required: true` is specified, the user will not be prompted for a value if the target context session variable is already set. This can be useful for writing interactive scripts where users are prompted for any needed values, but if the user already knows the variables, they can be passed in. There are quite a few options for the prompt configuration. 
+
+```YAML
+  {
+    description: 'Enter your password',     // Prompt displayed to the user. If not supplied name will be used.
+    type: 'string',                 // Specify the type of input to expect.
+    pattern: /^\w+$/,                  // Regular expression that input must be valid against.
+    message: 'Password must be letters', // Warning message to display if validation fails.
+    hidden: true,                        // If true, characters entered will either not be output to console or will be outputed using the `replace` string.
+    replace: '*',                        // If `hidden` is set it will replace each hidden character with the specified string.
+    default: 'lamepassword',             // Default value to use if no value is entered.
+    required: true                        // If true, value entered must be non-empty.
+    before: function(value) { return 'v' + value; } // Runs before node-prompt callbacks. It modifies user's input
+  }
+```
+For more information, see the documentation for the [prompt module](https://github.com/flatiron/prompt) 
 
 ### regex
 See [named-regex](https://github.com/cho45/named-regexp.js) for an example. The regex action will either validate that a response matches a given pattern or, if the pattern contains named groups, will also capture values into the sessions with keys named after the groups. 
