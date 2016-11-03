@@ -415,13 +415,6 @@ will be normalized into
    operator: "<="
 ```
 
-### md5 
-
-Calculates the md5 checksum of the right-hand side value. Can also be combined with the `body` action to checksum an entire response body.
-```
-- md5: <% document_id %>_<% document_name %>
-```
-
 ```
 - body: captured_body
 - md5: <% captured_body %>
@@ -535,36 +528,73 @@ Unless `required: true` is specified, the user will not be prompted for a value 
 For more information, see the documentation for the [prompt module](https://github.com/flatiron/prompt) 
 
 ### regex
-See [named-regex](https://github.com/cho45/named-regexp.js) for an example. The regex action will either validate that a response matches a given pattern or, if the pattern contains named groups, will also capture values into the sessions with keys named after the groups. 
+See [named-regex](https://github.com/cho45/named-regexp.js) for an example. The regex action will either validate that an HTTP response matches a given pattern or, if the pattern contains named groups, will also capture values into the session with keys named after the groups. If the /g (global) regex option is specified, the results will be captured as an array.
 
-    { regex : "/Welcome, (:<name>\w+)\." }
+```YAML
+- regex: "/Welcome, (:<name>\w+)\./i"
+```
 
 NOTE: As a shortcut, a RegExp object can also be passed directly instead of an object. If the action is a literal string that starts and ends with "/" characters, it will also be interpreted as a regex.
-
-(TODO - discuss array/multi capture, "string-regex" and true-regex syntaxes. Might be a bug in multi-match captures for regex right now).
-
-### replace
+```YAML
+- regex: !!js/regexp /Welcome, (:<name>\w+)\./
+```
 
 ### save
-Causes the downloaded contents for the response to be saved to the file. NOTE: There is currently an unfinished "bug" such that the file path must include at least one level of folder in the path.
+Causes the downloaded contents for the HTTP response body to be saved to the specified file. 
 
-    { save : "/output/<% name %>_<%: x %>.pdf" } Save to output/name_timestamp.pdf
+```YAML
+- save: "/output/filename.pdf" 
+```
 
 ### set
-Sets the value of a session key to another value. Each key will be assigned the specified value (after interpolation). TODO - This might also be used to manually set the current array index, but I don't think the "." syntax is working yet for these operations.
+Alias for [`merge`](#merge) with `override: true`
 
-   { set : { key1 : "<%= other_key %>", created_date : "<%: YYYY-MM-ddTHH:mm:ss %>" } }
+Set values in the context session.
+
+```YAML
+- set:
+   user: John
+   category: books
+- print: <% username %> likes <% category %>
+```
+As `set` is an alias for `merge`, the above would be normalized to the following:
+```YAML
+- merge:
+   data:
+     user: John
+     category: books
+   override: false
+```
+
+Because `set` is an alias for `merge`, one perhaps unexpected behavior for new users is that if the `.source` has a sub-object and the `.target` has a sub-object with the same name, any existing, but non-overlapping values on the target sub-object will remain. i.e. The entire sub-object is not replaced, but is merged with values from the `.source`
 
 ### status
-Verifies that the HTTP status code matches the expected value. If no response actions are specified for a step, the default validation rule is:
+Verifies that the HTTP status code matches the expected value or one of the values in an array.
 
-    { status : 200 }
+```YAML
+- status : 200
+```
+
+or
+
+```YAML
+- status: [ 200, 204 ]
+```
 
 ### tally
 
 ### text
-Ensures that the specified text (after interpolation) shows up in the response.
+Ensures that the specified text shows up in the HTTP response.
 
-    { text : "Hello, <% name %>" }
+```YAML
+- text: "Hello, <% name %>"
+```
 
 ### xpath
+Executes an XPath expression against the HTTP response (if the returned format was valid XML) and stores the results in the session key. The key for any properties is the session key where the results will be saved. The right-hand side should be an XPath expression that will be evaluated against the response document. If the right-hand-side is wrapped in an array, all matches will be returned as an array, otherwise, only the first match is returned as a scalar.
+
+```YAML
+- xpath:
+   username: "/user/@name"
+   order_ids: [ "/user/orders/@id" ]
+```
