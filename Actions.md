@@ -112,23 +112,7 @@ Compares each element in an array to the following element using the specified o
 ```
 If no operator is specified, the default operator is "=".
 
-As `equals`, `less_than`, `greater_than`, `less_than_or_equal_to`, `greater_than_or_equal_to`, and `not_equals` are all aliases for `compare`, during normalization, these are re-written as a `compare` action with the appropriate `.operator` value assigned.
-
-Examples:
-
-```
-- equals: [ item1, item2, item3 ]
-```
-will be normalized into
-```
-- compare: 
-   array: [ item1, item2, item3 ]
-   operator: ">="
-```
-
-```
-- greater_than_or_equal_to: [ 3, 2, 1 ]
-```
+Example:
 
 ### defaults
 Alias for [`merge`](#merge) with `override: false`
@@ -175,6 +159,16 @@ Alias for [`print`](#print)
 ### equal
 ### equals
 Alias for [`compare`](#compare) with `operator: =`
+
+```
+- equals: [ item1, item2, item3 ]
+```
+will be normalized into
+```
+- compare: 
+   array: [ item1, item2, item3 ]
+   operator: ">="
+```
 
 ### fail
 The fail action causes an error to be thrown with a specific message. This is most useful when combined with if/on_success/on_failure or other conditional branching statements.
@@ -258,11 +252,32 @@ but it is also used as part of `iterate`, `on_success`, `on_failure` options. An
   on_failure:
    goto: END
 ```
+
 ### greater_than
 Alias for [`compare`](#compare) with `operator: >`
 
+```
+- greater_than: [ 3, 2, 1 ]
+```
+will be normalized into
+```
+- compare: 
+   array: [ 3, 2, 1 ]
+   operator: ">"
+```
+
 ### greater_than_or_equal_to
 Alias for [`compare`](#compare) with `operator: >=`
+
+```
+- greater_than_or_equal_to: [ 3, 2, 2, 1 ]
+```
+will be normalized into
+```
+- compare: 
+   array: [ 3, 2, 2, 1 ]
+   operator: ">="
+```
 
 ### headers
 The headers action allows you to validate or capture content in HTTP response headers.
@@ -376,8 +391,28 @@ By default, if the value does not exist in the JSON, an error is thrown. The key
 ### less_than
 Alias for [`compare`](#compare) with `operator: <`
 
+```
+- less_than: [ 1, 2, 3 ]
+```
+will be normalized into
+```
+- compare: 
+   array: [ 1, 2, 3 ]
+   operator: "<"
+```
+
 ### less_than_or_equal_to
 Alias for [`compare`](#compare) with `operator: <=`
+
+```
+- less_than_or_equal_to: [ 1, 2, 2, 3 ]
+```
+will be normalized into
+```
+- compare: 
+   array: [ 1, 2, 2, 3 ]
+   operator: "<="
+```
 
 ### md5 
 
@@ -437,6 +472,16 @@ Used to reverse the success/failure of a nested action(s).
 ### not_equal
 ### not_equals
 Alias for [`compare`](#compare) with `operator: !=`
+
+```
+- not_equals: [ true, false ]
+```
+will be normalized into
+```
+- compare: 
+   array: [ true, false ]
+   operator: "!="
+```
 
 ### or
 Succeeds if any of the nested actions are successful. Short-circuit evaluation is tracked, so as the nested actions are processed in sequence, as soon as any action succeeds, the rest of the actions will not be processed.
