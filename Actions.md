@@ -48,7 +48,57 @@ Sometimes you need to debug hyperpotamus scripts. You can run hyperpotamus with 
 # Types of actions
 Actions usually fall into one of the following categories:
 
-## Response validation
+## Session variable manipulation
+Actions can be used to calculate, modify, or set variables within the [session](sessions).
+
+* [set](action-reference#set)
+* [defaults](action-reference#defaults)
+* [merge](action-reference#merge)
+* [response_defaults](action-reference#response_defaults)
+* [push](action-reference#push)
+* [pop](action-reference#pop)
+* [shift](action-reference#shift)
+* [unshift](action-reference#unshift)
+* [prompt](action-reference#prompt)
+* [replace](action-reference#replace)
+
+## Script control
+Actions can be used to control the flow of the script processor. Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
+
+* [if/then/else](action-reference#ifthenelse)
+* [iterate](action-reference#iterate)
+* [fail](action-reference#fail)
+* [noop](action-reference#noop)
+* [goto](action-reference#goto)
+* [delay](action-reference#delay)
+
+## Logical and conditional
+Actions can be used for logical and conditional tests within a script.
+
+* [and](action-reference#and)
+* [or](action-reference#or)
+* [not](action-reference#not)
+* [in](action-reference#in)
+* [compare](action-reference#compare) (and aliases):
+    * [equals](action-reference#equals)
+    * [greater_than](action-reference#greater_than)
+    * [greater_than_or_equal_to](action-reference#greater_than_or_equal_to)
+    * [less_than](action-reference#less_than)
+    * [less_than_or_equal_to](action-reference#less_than_or_equal_to)
+    * [not_equals](action-reference#not_equals))
+
+## Reporting and output
+Actions can deliver output to logfiles, the console (stdout), or data files.
+
+* [print](action-reference#print)
+* [log](action-reference#log)
+* [csv](action-reference#csv)
+* [save](action-reference#save)
+
+## Sending requests
+The `request` action sends an HTTP request.
+
+## Validating responses
 Response actions can check that certain expectations about an HTTP response were met. This might be the HTTP status code, the presence or a specific value of an HTTP header, or checking the content within the body of the response. Examples of response validation actions include:
 
 * [status](action-reference#status)
@@ -68,54 +118,6 @@ Response actions can be used to capture data from the response. Captured data is
 * [jquery](action-reference#jquery) (capture mode)
 * [xpath](action-reference#xpath) (capture mode)
 * [headers](action-reference#headers) (capture mode)
-
-
-## Session variable manipulation
-Response actions can be used to calculate, modify, or set variables within the [session](sessions).
-
-* [set](action-reference#set)
-* [defaults](action-reference#defaults)
-* [merge](action-reference#merge)
-* [response_defaults](action-reference#response_defaults)
-* [push](action-reference#push)
-* [pop](action-reference#pop)
-* [shift](action-reference#shift)
-* [unshift](action-reference#unshift)
-* [prompt](action-reference#prompt)
-* [replace](action-reference#replace)
-
-## Logical and conditional
-Actions can be used for logical and conditional tests
-
-* [and](action-reference#and)
-* [or](action-reference#or)
-* [not](action-reference#not)
-* [in](action-reference#in)
-* [compare](action-reference#compare) (and aliases):
-    * [equals](action-reference#equals)
-    * [greater_than](action-reference#greater_than)
-    * [greater_than_or_equal_to](action-reference#greater_than_or_equal_to)
-    * [less_than](action-reference#less_than)
-    * [less_than_or_equal_to](action-reference#less_than_or_equal_to)
-    * [not_equals](action-reference#not_equals))
-
-## Script control
-Actions can be used to control the flow of the script processor. Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
-
-* [if/then/else](action-reference#ifthenelse)
-* [iterate](action-reference#iterate)
-* [fail](action-reference#fail)
-* [noop](action-reference#noop)
-* [goto](action-reference#goto)
-* [delay](action-reference#delay)
-
-## Reporting and output
-Actions can deliver output to logfiles, the console (stdout), or data files.
-
-* [print](action-reference#print)
-* [log](action-reference#log)
-* [csv](action-reference#csv)
-* [save](action-reference#save)
 
 # Writing your own action plugins
 Because the top-level property names are used to identify which action should do the processing, all of the data needed to configure an action should be nested underneath the named action's property to avoid accidentally matching with another plugin.
