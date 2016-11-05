@@ -97,6 +97,7 @@ Actions can deliver output to logfiles, the console (stdout), or data files.
 
 ## Sending requests
 The `request` action sends an HTTP request.
+* [request](action-reference#request)
 
 ## Validating responses
 Response actions can check that certain expectations about an HTTP response were met. This might be the HTTP status code, the presence or a specific value of an HTTP header, or checking the content within the body of the response. Examples of response validation actions include:
