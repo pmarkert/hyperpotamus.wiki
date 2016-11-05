@@ -1,5 +1,5 @@
 # About Actions
-Actions are the processing commands that get executed by hyperpotamus. Actions can be used to make an HTTP request, validate an HTTP response, capture data, print or output data, manipulate session variables, or control script execution.
+Actions are the processing commands that get executed by hyperpotamus. Actions can be used to make an HTTP request, validate an HTTP response, capture data, print or output data, manipulate session variables, or control script execution. It is also pretty easy to write your own action plugins. For more information, see [Writing action plugins](writing-action-plugins).
 
 Actions are executed in the order that they appear for a given step. If the action fails, then processing is halted and an error is raised. If an action succeeds, then processing continues on with the next action. If there are no more actions for the current step then the step is complete and processing moves to the next step in the script. 
 
@@ -100,7 +100,7 @@ The `request` action sends an HTTP request.
 * [request](action-reference#request)
 
 ## Validating responses
-Response actions can check that certain expectations about an HTTP response were met. This might be the HTTP status code, the presence or a specific value of an HTTP header, or checking the content within the body of the response. Examples of response validation actions include:
+The `response` property of the `request` action allows other actions to be performed on the response that was received. Actions can check that certain expectations about an HTTP response were met such as the HTTP status code, the presence or a specific value of an HTTP header, or checking the content within the body of the response. Examples of response validation actions include:
 
 * [status](action-reference#status)
 * [text](action-reference#text)
@@ -111,14 +111,11 @@ Response actions can check that certain expectations about an HTTP response were
 * [headers](action-reference#headers) (validation mode)
 
 ## Data capture
-Response actions can be used to capture data from the response. Captured data is added to the current [session](sessions) for use in later requests and actions. Captured data might come from the HTTP headers or from the content body of the response.
+Actions can also be used to capture data from the responses. Captured data is added to the current [session](sessions) for use in later requests and actions. Captured data might come from the HTTP headers or from the content body of the response.
 
 * [body](action-reference#body)
+* [headers](action-reference#headers) (capture mode)
 * [regex](action-reference#regex) (capture mode)
 * [json](action-reference#json) (capture mode)
 * [jquery](action-reference#jquery) (capture mode)
 * [xpath](action-reference#xpath) (capture mode)
-* [headers](action-reference#headers) (capture mode)
-
-# Writing your own action plugins
-Because the top-level property names are used to identify which action should do the processing, all of the data needed to configure an action should be nested underneath the named action's property to avoid accidentally matching with another plugin.
