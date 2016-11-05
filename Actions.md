@@ -11,66 +11,67 @@ The typical jobs of response actions fall into the following categories:
 Response actions can check that certain expectations about an HTTP response were met. This might be the HTTP status code, the presence or a specific value of an HTTP header, or checking the content within the body of the response. Examples of response validation actions include:
 
 * [status](action-reference#status)
-* [text](#text)
-* [regex](#regex) (validation mode)
-* [json](#json) (validation mode)
-* [jquery](#jquery) (validation mode)
-* [xpath](xpath) (validation mode)
-* [headers](headers) (validation mode)
+* [text](action-reference#text)
+* [regex](action-reference#regex) (validation mode)
+* [json](action-reference#json) (validation mode)
+* [jquery](action-reference#jquery) (validation mode)
+* [xpath](action-reference#xpath) (validation mode)
+* [headers](action-reference#headers) (validation mode)
 
 ## Data capture
 Response actions can be used to capture data from the response. Captured data is added to the current [session](sessions) for use in later requests and actions. Captured data might come from the HTTP headers or from the content body of the response.
 
-* [body](#body)
-* [regex](#regex) (capture mode)
-* [json](#json) (capture mode)
-* [jquery](#jquery) (capture mode)
-* [xpath](#xpath) (capture mode)
-* [headers](#headers) (capture mode)
+* [body](action-reference#body)
+* [regex](action-reference#regex) (capture mode)
+* [json](action-reference#json) (capture mode)
+* [jquery](action-reference#jquery) (capture mode)
+* [xpath](action-reference#xpath) (capture mode)
+* [headers](action-reference#headers) (capture mode)
 
 
 ## Session variable manipulation
 Response actions can be used to calculate, modify, or set variables within the [session](sessions).
 
-* [set](#set)
-* [defaults](#defaults)
-* [response_defaults](#response_defaults)
-* [push](#push)
-* [pop](#pop)
-* [shift](#shift)
-* [unshift](#unshift)
-* [prompt](#prompt)
-* [replace](#replace)
+* [set](action-reference#set)
+* [defaults](action-reference#defaults)
+* [merge](action-reference#merge)
+* [response_defaults](action-reference#response_defaults)
+* [push](action-reference#push)
+* [pop](action-reference#pop)
+* [shift](action-reference#shift)
+* [unshift](action-reference#unshift)
+* [prompt](action-reference#prompt)
+* [replace](action-reference#replace)
 
 ## Logical and conditional
 Actions can be used for logical and conditional tests
 
-* [and](#and)
-* [or](#or)
-* [not](#not)
-* [in](#in)
-* [compare](#compare) (and aliases):
-    * [equals](#equals)
-    * [greater_than](#greater_than)
-    * [greater_than_or_equal_to](#greater_than_or_equal_to)
-    * [less_than](#less_than)
-    * [less_than_or_equal_to](#less_than_or_equal_to)
-    * [not_equals](#not_equals))
+* [and](action-reference#and)
+* [or](action-reference#or)
+* [not](action-reference#not)
+* [in](action-reference#in)
+* [compare](action-reference#compare) (and aliases):
+    * [equals](action-reference#equals)
+    * [greater_than](action-reference#greater_than)
+    * [greater_than_or_equal_to](action-reference#greater_than_or_equal_to)
+    * [less_than](action-reference#less_than)
+    * [less_than_or_equal_to](action-reference#less_than_or_equal_to)
+    * [not_equals](action-reference#not_equals))
 
 ## Script control
 Actions can be used to control the flow of the script processor. Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
 
-* [if/then/else](#ifthenelse)
-* [iterate](#iterate)
-* [fail](#fail)
-* [noop](#noop)
-* [goto](#goto)
-* [delay](#delay)
+* [if/then/else](action-reference#ifthenelse)
+* [iterate](action-reference#iterate)
+* [fail](action-reference#fail)
+* [noop](action-reference#noop)
+* [goto](action-reference#goto)
+* [delay](action-reference#delay)
 
 ## Reporting and output
 Actions can deliver output to logfiles, the console (stdout), or data files.
 
-* [print](#print)
-* [log](#log)
-* [csv](#csv)
-* [save](#save)
+* [print](action-reference#print)
+* [log](action-reference#log)
+* [csv](action-reference#csv)
+* [save](action-reference#save)
