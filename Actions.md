@@ -1,5 +1,5 @@
 # About Actions
-Actions are the processing commands that get executed by hyperpotamus. Actions can be used to make an HTTP request, validate an HTTP response, capture data, print or output data, manipulate session variables, or control script execution. It is also pretty easy to write your own action plugins. For more information, see [Writing action plugins](writing-action-plugins).
+Actions are the processing commands that get executed by hyperpotamus. Actions can be used to make an HTTP request, validate an HTTP response, capture data, print or output data, manipulate session variables, or control script execution. It is also pretty easy to write your own action plugins. For more information, see [writing action plugins](writing-action-plugins).
 
 Actions are executed in the order that they appear for a given step. If the action fails, then processing is halted and an error is raised. If an action succeeds, then processing continues on with the next action. If there are no more actions for the current step then the step is complete and processing moves to the next step in the script. 
 
