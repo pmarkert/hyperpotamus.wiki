@@ -46,7 +46,7 @@ NOTE: As a special case, if the value of the `on_success` or `on_failure` proper
 Sometimes you need to debug hyperpotamus scripts. You can run hyperpotamus with the node.js debugger and step through the code, however, there can be a *lot* of steps to get to the right spot to troubleshoot your specific action. As a convenience, if the `debugger` property of any action is set to true, then a breakpoint will be hit just before that action is processed. For more information about debugging hyperpotamus scripts with the `hdb` command-line utility, see (Debugging)[debugging].
 
 # Types of actions
-The typical jobs of response actions fall into the following categories:
+Actions usually fall into one of the following categories:
 
 ## Response validation
 Response actions can check that certain expectations about an HTTP response were met. This might be the HTTP status code, the presence or a specific value of an HTTP header, or checking the content within the body of the response. Examples of response validation actions include:
