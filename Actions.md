@@ -43,7 +43,7 @@ NOTE: As a special case, if the value of the `on_success` or `on_failure` proper
 ```
 
 ## `debugger: true`
-Sometimes you need to debug hyperpotamus scripts. You can run hyperpotamus with the node.js debugger and step through the code, however, there can be a *lot* of steps to get to the right spot to troubleshoot your specific action. As a convenience, if the `debugger` property of any action is set to true, then a breakpoint will be hit just before that action is processed. For more information about debugging hyperpotamus scripts with the `hdb` command-line utility, see (Debugging)[debugging].
+Sometimes you need to debug hyperpotamus scripts. You can run hyperpotamus with the node.js debugger and step through the code, however, there can be a *lot* of steps to get to the right spot to troubleshoot your specific action. As a convenience, if the `debugger` property of any action is set to true, then a breakpoint will be hit just before that action is processed. For more information about debugging hyperpotamus scripts with the `hdb` command-line utility, see [Debugging](debugging).
 
 # Types of actions
 Actions usually fall into one of the following categories:
