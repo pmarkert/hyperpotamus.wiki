@@ -40,4 +40,29 @@ When a Markup.js macro is processed, the final result is normally converted to a
 ## Additional pipes
 Hyperpotamus also adds some additional pipes to Markup.js.
 
-* 
+* csv_safe:
+* string:
+* substring:
+* join_pipe:
+* random:
+* divided_by:
+* now:
+* date_format:
+* utc_format:
+* date_parse:
+* utc_parse:
+* date_add:
+* date_subtract:
+* boolean:
+* not:
+* current:
+* json:
+* hash:
+* checksum:
+* md5:
+* sha1:
+* urlencode:
+* urldecode:
+* base64encode:
+* base64decode:
+* resolve_url:
