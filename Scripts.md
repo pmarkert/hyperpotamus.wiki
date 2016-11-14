@@ -85,6 +85,14 @@ If the value of `on_success` or `on_failure` is a string, then it is assumed to 
    - print: Confirmed: true does not equal false.
 ```
 
+### `debugger`
+The debugger property on an action can be set to `true` to trigger a breakpoint for debugging hyperpotamus scripts. This will cause the processor to break/pause before executing the action so that you can step into the plugin operations and inspect the logic. For information about debugging hyperpotamus scripts, see [debugging with hdb](debugging).
+
+```YAML
+- print: This will be debuggable
+  debugger: true
+```
+
 See the wiki-page about for more information about the specific [actions](actions) that are included with hyperpotamus.
 
 # Script Normalization
