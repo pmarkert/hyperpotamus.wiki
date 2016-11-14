@@ -1,9 +1,54 @@
 # Script Structure
-A hyperpotamus script contains one or more steps. Steps are blocks of actions to be processed. Steps are processed in order from the top to bottom as the appear in the script, however, [actions](../actions) or other cli options can cause the processor to start at a specific step, skip ahead to another step, loop back to a previous step, repeat the current step, or jump to the end of the script.
 
-Steps have the following properties:
-* **`.name`**: The optional name of the step. The name can be used to identify the step as the target of a jump action. The name is also useful for documenting the purpose of the step. The name of your step is also output in error messages and so can allow you to more easily which step is failing in error messages.
-* **`.actions`**: one or more actions (if the value is an array) that will be processed.
+## top-level script element
+
+```YAML
+ steps:
+   - name: step_name
+     actions:
+       - {action1}
+       - {action2}
+   - name: Step Two
+     actions:
+       - {action3}
+       - {action4}
+ normalized: true
+```
+
+A hyperpotamus script is a YAML (or JSON) text-file that instructs the processor how to do your bidding. The top-level object in a script has the following properties: 
+
+### `.steps` property
+The `steps` property is an array of one or more steps to be processed by hyperpotamus. Steps are processed from the top to bottom in the order they appear in the array, however, [actions](actions) can cause the processor to skip ahead to another step, loop back to a previous step, repeat the current step, or jump to the end of the script. There are also command-line options that can be used to tell hyperpotamus to start processing a script at a specific step.
+
+**Shortcut:** During normalization, if the value of the `steps` property is not an array, it will be converted into an array containing the single step value.
+
+### `.normalized` property
+The optional `normalized` property is a boolean value on the script-element that is used to indicate whether or not a script has been pre-normalized or not. Typically this property should be omitted and hyperpotamus will normalize the script before processing (see [normalization](normalization)). Internally, when hyperpotamus normalizes a script, it adds `normalized=true` as a marker property to the top-level script element to prevent further analysis/processing over-head. If a script is executed multiple times (for example in a loop or across a .csv file), this improves the execution performance. 
+
+While you can explicitly set this value on scripts before running them, it is discouraged for a few reasons: 
+
+1. Some of the validation checks against the structure of your script will be bypassed. 
+2. Hyperpotamus and extension plugins do not guarantee backwards compatibility for their normalization outputs. (i.e. as long as the input script elements accepted by a plugin remain backwards compatible, plugins are free to modify how they update the post-normalization output without breaking compatibility.)
+3. The small performance gain that you may get by pre-normalizing your scripts is rarely worth the extra effort you may spend debugging mis-matched elements or properties.
+
+Nevertheless, you can see the normalized form of any script by adding the `--normalize` option when running the command-line interface. Because YAML can be somewhat confusing from an indentation and syntax perspective at first, it can be helpful to see the normalized form of a script. Using the `--normalize` option shows both the YAML and JSON versions of the script and can give an indication of how hyperpotamus and any extension plugins understands/interprets a script. 
+
+It is important to note that JSON, which is a sub-set of YAML, is not able to represent some of the richer structures and data-types that YAML is able to convey. When displaying the normalized script containing values that cannot be serialized to JSON, the formatter will do it's best, but values may simply be missing from the displayed output.
+
+## step elements
+Steps represent a block of actions to be processed. Steps have the following properties:
+
+### `.name` property
+*[optional]* The name of the step. Step names serve a few purposes:
+
+1. The name can be used to identify the step as the target of a jump operation. Jump operations include `goto` actions, `on_success` and `on_failure` properties for any action element, and the `next` property of an `iterate` action. Custom extensions and javascript functions can also trigger jump operations.
+2. The name is useful for documenting the purpose/meaning of the step. 
+3. The name of a step is also output in any error messages so it can be easier to identify which step is failing when steps are named.
+
+### `.actions` property
+An array of one or more action elements to be processed. 
+
+**Shortcut:** If the value of a step's `actions` property is not an array, it will be converted to an array containing the single action element value.
 
 # Script Normalization
 Hyperpotamus runs all input scripts through a process called [normalization](normalization). Normalization conforms scripts to the standard syntax, expanding shortcuts, renaming elements according to any aliases, adding default values for optional properties, and converting singular elements into an arrays as appropriate. 
@@ -29,22 +74,6 @@ steps:
       - {action2}
 normalized: true
 ```
-
-A fully normalized script includes a single top-level object with a `.steps` array and a `.normalized` property having a value of `true`. 
-
-To see the normalized form of any script, simply add the --normalize option to the cli. Because YAML can be confusing from an indentation perspective, it can get confusing what properties belong to which objects. Using the --normalize option to show both the YAML and JSON versions of the script can give you an indication of how hyperpotamus understood your script and can help point out issues with your script formatting.
-
-(**Pro-tip**): As mentioned, the normalization process adds a top-level `normalized: true` property to the script wrapper. This property indicates to hyperpotamus that the normalization process has already been completed on the script. This prevents hyperpotamus from needing to spend further time processing and checking the script to analyze and conform the script to the normalized structure. The `normalized: true` flag is used by hyperpotamus to prevent re-normalization if the script is going to be executed multiple times (such as in a loop or across a .csv file). If you are 100% certain about the structure of your script (or if you have used --normalize to see the fully normalized version), you can add the `normalized: true` property into a script to save a small amount of processing time. The small performance gain is not worth the time you may spend debugging strange behavior if you made a mistake in the manual normalization of the script. :)
-
-# Steps
-The main purpose of a step is to represent a block or group of actions that can be named, repeated, referenced, skipped, or targeted as a group.
-
-## `.name`
-The optional `.name` property can be used to target a step for jump operations. Jump operations include `goto` actions, `on_success` and `on_failure` properties for action elements, `iterate` actions, the `--init` and `--start` cli options and other custom plugins. 
-
-Although comments can easily be embedded in YAML scripts (but not in JSON), giving your steps a name may make it easier for readers to understand the purpose of the step in your script. Certain error reporting may also reference the name of the step in the error message, making it easier to diagnose the cause of the failure.
-
-NOTE: While step names are not technically required to be unique, if you intend to use the step-name as the target of a jump operation, only the first step matching the name will be used. Having multiple steps with the same name should be avoided.
 
 ## `.actions`
 
