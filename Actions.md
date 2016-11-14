@@ -24,7 +24,7 @@ When the processor encounters an action, it uses the top-level property name(s) 
 In general, all of the data for an action is nested underneath the named action's property. There are a few notable exceptions to this rule for the sake of keeping simplified syntax [if(then/else)](action-reference#ifthenelse), [request(response)](action-reference#requestresponse), [function(imports)](action-reference#function), [iterate(next)](action-reference#iterate). 
 
 ## Value interpolation
-Any of the properties of an action may contain dynamic macro values that will be interpolated before the action is processed. This allows for very powerful manipulation of the action configuration. In the examples above, the <% answer %> and <% question %> macros are examples of interpolated values. The processor will replace those macros with the proper session data before the action is executed.
+Any of the properties of an action may contain dynamic macro values that will be interpolated before the action is processed. This allows for very powerful manipulation of the action configuration. In the examples above, the <% answer %> and <% question %> macros are examples of interpolated values. The processor will replace those macros with the proper session data before the action is executed. For more information, see [Interpolation](interpolation).
 
 # Special properties
 There are currently 3 special properties that can be added to any action. `on_success`, `on_failure`, and `debugger`.
