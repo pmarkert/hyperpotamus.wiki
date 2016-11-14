@@ -45,6 +45,8 @@ Steps represent a block of actions to be processed. Steps have the following pro
 2. The name is useful for documenting the purpose/meaning of the step. 
 3. The name of a step is also output in any error messages so it can be easier to identify which step is failing when steps are named.
 
+NOTE: While step names are currently not required to be unique, if you intend to use the step-name as the target of a jump operation, only the first step matching the name will be used. In the future, uniqueness for step names may be enforced. For now, having multiple steps with the same name should be avoided.
+
 ### `.actions` property
 An array of one or more action elements to be processed. 
 
