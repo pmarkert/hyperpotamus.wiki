@@ -65,8 +65,7 @@ All actions, including the built-in hyperpotamus actions, are implemented via pr
 
 Each action supports a few standard properties. The rest of the properties for an action are dependent upon the specific plugin that processes the action. See the documentation for [actions](actions).
 
-### `.on_success`
-### `.on_failure`
+### `.on_success`/`.on_failure`
 *[optional]* These properties modify the control flow in a script in the event of the success or failure of an action. The value of the property can be a simple string value, an action, or an array of actions.
 
 If the value of `on_success` or `on_failure` is a string, then it is assumed to specify the name of the next step to be executed. This will be normalized into a `goto` action by the processor. If the value is an action/array of actions, then those actions will be processed in the event of a corresponding success/failure of the containing action. If an action fails and an `on_failure` property is present, the normal error handling and reporting will be disabled and the specified actions will be executed instead. This is the primary mechanism for handling errors in hyperpotamus scripts.
