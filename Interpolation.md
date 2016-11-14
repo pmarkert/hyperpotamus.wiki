@@ -1,5 +1,14 @@
-# Format string interpolation
-One interesting feature of hyperpotamus is the string formatting/interpolation engine. The goal is to allow a syntax for string replacements of name/value pairs from the session. Key control directives can be added to modify the output (for example encoding/decoding values). Many of the options in a hyperpotamus script use interpolation to allow for dynamic processing and control.
+# About interpolation
+One of the most important features of hyperpotamus is interpolation. Interpolation provides for a simple syntax to process the replacement of name/value pairs from the [session](session). The session represents the data that has been provided to or collected throughout the processing of a script. Interpolation is the primary mechanism to interact with that data. Interpolation can be used in the right-hand side (value) of almost any element underneath a hyperpotamus action element.
+
+As a simple example, let's say that we have a session containing the following data:
+```YAML
+username: pmarkert
+project: hyperpotamus
+```
+
+
+Key control directives can be added to modify the output (for example encoding/decoding values). Many of the options in a hyperpotamus script use interpolation to allow for dynamic processing and control.
 
 ## Format
 **NOTE:** I am currently considering some modifications to this interpolation syntax to allow for more powerful constructs and a pluggable architecture. For now, however, here are the current options:
