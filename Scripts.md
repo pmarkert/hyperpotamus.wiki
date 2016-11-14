@@ -1,6 +1,6 @@
 # Script Structure
 
-## top-level script element
+## Top-level script element
 
 ```YAML
  steps:
@@ -35,7 +35,7 @@ Nevertheless, you can see the normalized form of any script by adding the `--nor
 
 It is important to note that JSON, which is a sub-set of YAML, is not able to represent some of the richer structures and data-types that YAML is able to convey. When displaying the normalized script containing values that cannot be serialized to JSON, the formatter will do it's best, but values may simply be missing from the displayed output.
 
-## step elements
+## Step elements
 Steps represent a block of actions to be processed. Steps have the following properties:
 
 ### `.name` property
@@ -48,9 +48,44 @@ Steps represent a block of actions to be processed. Steps have the following pro
 NOTE: While step names are currently not required to be unique, if you intend to use the step-name as the target of a jump operation, only the first step matching the name will be used. In the future, uniqueness for step names may be enforced. For now, having multiple steps with the same name should be avoided.
 
 ### `.actions` property
-An array of one or more action elements to be processed. 
+An array of one or more action elements to be processed.
 
 **Shortcut:** If the value of a step's `actions` property is not an array, it will be converted to an array containing the single action element value.
+
+## Action elements
+Actions represent the individual operations that hyperpotamus should perform. Actions typically serve one or more of the following purposes:
+
+* Sending an HTTP request
+* Validating/Capturing data from an HTTP response
+* Script flow control
+* Modifying session variables
+* Printing output/saving files
+
+All actions, including the built-in hyperpotamus actions, are implemented via processing plugins (a.k.a. action plugins).
+
+Each action supports a few standard properties. The rest of the properties for an action are dependent upon the specific plugin that processes the action. See the documentation for [actions](actions).
+
+### `.on_success`
+### `.on_failure`
+*[optional]* These properties modify the control flow in a script in the event of the success or failure of an action. The value of the property can be a simple string value, an action, or an array of actions.
+
+If the value of `on_success` or `on_failure` is a string, then it is assumed to specify the name of the next step to be executed. This will be normalized into a `goto` action by the processor. If the value is an action/array of actions, then those actions will be processed in the event of a corresponding success/failure of the containing action. If an action fails and an `on_failure` property is present, the normal error handling and reporting will be disabled and the specified actions will be executed instead. This is the primary mechanism for handling errors in hyperpotamus scripts.
+
+```YAML
+- actions:
+   # This action will fail and jump to the 'report' step below
+   - equals: [ true, false ]
+     on_failure: report
+
+- actions: 
+   print: This step will be skipped
+
+- name: report
+  actions:
+   - print: Confirmed: true does not equal false.
+```
+
+See the wiki-page about for more information about the specific [actions](actions) that are included with hyperpotamus.
 
 # Script Normalization
 Hyperpotamus runs all input scripts through a process called [normalization](normalization). Normalization conforms scripts to the standard syntax, expanding shortcuts, renaming elements according to any aliases, adding default values for optional properties, and converting singular elements into an arrays as appropriate. 
@@ -77,37 +112,3 @@ steps:
 normalized: true
 ```
 
-## `.actions`
-
-Actions represent operations that hyperpotamus will perform. Actions typically serve one or more of the following purposes:
-* Sending an HTTP request
-* Validating/Capturing data from an HTTP response
-* Script Control
-* Modifying session variables
-* Printing output/saving files
-
-Each action supports two standard properties: `on_success` and `on_failure`. These properties either specify the name of the next step to be executed, or another set of actions to be executed. If the `on_success` or `on_failure` properties exist, they will override the default continue/abort flow of the script. If an action succeeds, does not explicitly indicate a jump operation and there is no `on_success` property, processing continues with the following action. If the action fails and there is no `on_failure` property, then an error is raised and reported. 
-
-```YAML
-- actions:
-   # This action will fail and jump to the 'report' step below
-   - equals: [ true, false ]
-     on_failure: report
-
-- actions: 
-   print: This step will be skipped
-
-- name: report
-  actions:
-   - print: Apparently, true does not equal false
-```
-
-NOTE: if the `on_success` or `on_failure` is a simple string value, it will be normalized into a goto action to the named step. `on_success: next_item` will be normalized to `on_success: { goto: next_item }`.
-
-## Jump keywords
-There are a few special keywords that can be used when executing a jump/goto command: 
-* END - stops processing any further actions.
-* NEXT - skips any remaining actions in the current step and jumps to the next step.
-* SELF - repeats the current step, starting back over at the first action.
-
-See the wiki-page about for more information about the specific [actions](actions) that are included with hyperpotamus.
