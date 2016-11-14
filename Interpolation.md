@@ -16,6 +16,9 @@ and we want to use those values in a script:
 
 The string inside of the macro delimiters is the key/value of an item in the session to be output. The engine also supports nested structures and arrays as well, so if the session data includes complex objects or arrays, the syntax works as expected, for example: `<% user.address.state %>` or `<% colors.1.hexcode %>`. 
 
+## Double-interpolation
+Hyperpotamus supports the double-interpolation syntax of Markup.js with the back-tick character.
+
 # Pipes
 Pipes are a powerful mechanism that can be used to modify the value that a macro outputs. Common uses for pipes include:
 
