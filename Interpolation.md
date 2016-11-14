@@ -28,7 +28,7 @@ Pipes can also be used to parse/format dates, perform arithmetic with numbers, a
 # Markup.js
 The interpolation engine uses a customized (but there is a [pull-request](https://github.com/adammark/Markup.js/pull/57) pending :) version of [Markup.js](https://github.com/adammark/Markup.js). You can read about the processing capabilities of Markup.js on the [markup.js project home](https://github.com/adammark/Markup.js) page. Below are some of the differences in hyperpotamus.
 
-## `<% delimiters %>`
+## <% delimiters %>
 Markup.js uses `{{ delimiters }}` to identify macros. hyperpotamus instead uses `<% delimiters %>`. This is important because the standard `{{ }}` syntax is often mis-interpreted in YAML files. 
 
 ## Literal values
