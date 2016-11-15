@@ -4,6 +4,7 @@
 * [Scripts](Scripts)
 * [Sessions](Sessions)
 * [Actions](Actions)
+    * [Requests](Requests)
     * [Action Reference](Action-Reference)
 * [Interpolation](Interpolation)
     * [Pipes Reference](Pipes)
