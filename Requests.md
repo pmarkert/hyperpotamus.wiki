@@ -66,7 +66,8 @@ By default, hyperpotamus uses the user-agent string:
 ```
 Hyperpotamus/[VERSION] (+http://github.com/pmarkert/hyperpotamus)
 ```
-This value can be overridden, but please be responsible, that's all I'm going to say about it.
+
+This makes it easy for web-servers to identify and see that a request is coming from hyperpotamus. Most of the time, this is not a problem, but in some cases, you may need to override the default user-agent.
 
 ## Response actions
 The action(s) under the response property will be executed once the response is received. Many hyperpotamus actions are specifically designed to analyze the response. These response-specific actions include:
