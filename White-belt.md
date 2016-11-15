@@ -21,5 +21,6 @@ Resources:
 * [Scripts](Scripts)
 * [Requests](Requests)
 * [Action-Reference#status](Action-Reference#status)
+* [Action-Reference#text](Action-Reference#text)
 * [Action-Reference#print](Action-Reference#print)
 * [Interpolation#About-Interpolation](Interpolation#about-interpolation)
