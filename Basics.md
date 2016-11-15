@@ -1,11 +1,16 @@
 # Installating
-To install hyperpotamus, you should already have [node.js](https://nodejs.org) and npm installed. This can usually be achieved with a package manager like MacPorts or Homebrew.
+To install hyperpotamus, you should already have [node.js](https://nodejs.org) and npm installed.
 
 Once you have npm installed, execute:
 ```
-# npm install -g hyperpotamus
+npm install -g hyperpotamus
 ```
-This will install hyperpotamus and the cli (command-line interface) in your path. Once you have hyperpotamus installed, you should be able to check the current version by executing the cli with the `--version option` like so:
+NOTE: If you are on a Mac or Linux machine, you may have to use 
+```
+sudo npm install -g hyperpotamus
+```
+
+This will install hyperpotamus and the command-line interface (cli) into your path. Once you have hyperpotamus installed, you should be able to check the current version by executing the cli with the `--version` option:
 ```
 hyperpotamus --version
 ```
@@ -13,12 +18,12 @@ hyperpotamus --version
 # Updating
 To update to the latest version of hyperpotamus, execute:
 ```
-# npm update -g hyperpotamus
+npm update -g hyperpotamus
 ```
 
 # Uninstalling
 ```
-# npm uninstall -h hyperpotamus
+npm uninstall -h hyperpotamus
 ```
 
 # Executing Scripts
