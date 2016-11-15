@@ -1,7 +1,6 @@
 - Understand script structure
     - Steps
-        - Requests
-        - Actions/Response
+    - Actions
     - Overview of shortcuts and normalization
 - Basic request properties
     - .url
@@ -21,3 +20,7 @@
     - --qs
     - set action
     - defaults action
+
+Resources:
+* [Scripts](Scripts)
+* [Sessions](Sessions)
