@@ -74,15 +74,15 @@ Any action(s) under the response property will be executed once the response is 
 
 The primary response-specific actions include:
 
-* status
-* text
-* regex
-* jquery
-* xpath
-* body
-* headers
-* save
-* json (* also has support for accessing an arbitrary target)
+* [status](Response-actions#status)
+* [text](Response-actions#text)
+* [regex](Response-actions#regex)
+* [json](Response-actions#json) (* also has support for accessing an arbitrary target)
+* [jquery](Response-actions#jquery)
+* [xpath](Response-actions#xpath)
+* [body](Response-actions#body)
+* [headers](Response-actions#headers)
+* [save](Response-actions#save)
 
 For more information about these actions, see the corresponding documentation.
 
