@@ -3,7 +3,7 @@ To achieve the white-belt certification, you should be able to:
 - Determine the currently installed version of hyperpotamus
 - Write a basic script and make the script self-executable
 - Use the command-line interface to view available information about options
-- Find the hyperpotamus documentation wiki (here) and be able to locate content
+- Find the hyperpotamus [documentation wiki](wiki/Home) and be able to locate content
 - Understand the basic structure of a hyperpotamus script (including some shortcut forms)
 - Understand what actions are and be able to use the `print` action to output a message
 - Understand the `request` action
