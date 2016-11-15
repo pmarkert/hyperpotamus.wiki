@@ -68,7 +68,7 @@ Here is a quick-list of some features:
 ## Documentation Index
 Here are links to the relevant sections of the documentation
 * [Scripts](wiki/scripts)
-* [actions](wiki/actions)
+* [Actions](wiki/actions)
 * [Interpolation](wiki/interpolation)
 * [Sessions](wiki/sessions)
 * [Command-line Interface](wiki/command line interface)
