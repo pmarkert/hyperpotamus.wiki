@@ -463,12 +463,12 @@ NOTE: As a shortcut, a RegExp object can also be passed directly instead of an o
 ```
 
 ### save
-**NOTE!:** If you are expecting to download/save binary files, please see this [tip](Tips#downloading-binary-files).
+**!! NOTE:** If you are expecting to download/save binary files, please see this [tip](Tips#downloading-binary-files).
 
-Causes the downloaded contents for the HTTP response body to be saved to the specified file. 
+Causes the downloaded contents for the HTTP response body to be saved to the specified file. Any parent paths will automatically be created. Currently there are no safety checks on the filenames, so it his STRONGLY ENCOURAGED to perform some type of encoding on the filenames to prevent special characters. This also does not prevent users from putting in bad paths such as ".." so be careful which inputs you trust for this.
 
 ```YAML
-- save: "/output/filename.pdf" 
+- save: "output/<% customer_name | urlencode %>.pdf" 
 ```
 
 ### set
