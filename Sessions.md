@@ -10,4 +10,6 @@ By default, hyperpotamus sessions start out empty, but there are three ways to p
 * Using the `--csv data.csv` command-line option to read data in from a CSV file. The header row of the CSV contains the field-names. Each row of the CSV file will be loaded into a new session object (merged with any session data from the `--data` or `--qs` options) and then executed as an iteration of the script. i.e. if you have a CSV file with 10 rows (plus a header), your script will be executed 10 times (once for each row).
 
 # Capturing/modifying session data mid-script
-It is also very common to add/modify session data as a script is executed. There are numerous [actions](actions) that modify session data. The most specific 
+Session data may contain simple values (such as strings, numbers, booleans, or dates), as well as arrays and objects. It is also quite common to add/modify session data as a script is executed. There are numerous [actions that modify session data](Actions#session-variable-manipulation).
+
+In general, any data captured/modified in the session is immediately available to be used in the script.
