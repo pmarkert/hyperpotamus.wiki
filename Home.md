@@ -68,13 +68,13 @@ Here is a quick-list of some features:
 ## Documentation Index
 Here are links to the relevant sections of the documentation
 * [Scripts](wiki/scripts)
-* [Actions](wiki/actions)
-** [Action Reference](wiki/action-reference)
-* [Interpolation](wiki/interpolation)
-** [Pipes Reference](wiki/pipes)
 * [Sessions](wiki/sessions)
-* [Command-line Interface](wiki/command line interface)
+* [Actions](wiki/actions)
+    * [Action Reference](wiki/action-reference)
+* [Interpolation](wiki/interpolation)
+    * [Pipes Reference](wiki/pipes)
 * [Normalization](wiki/normalization)
+* [Command-line Interface](wiki/command line interface)
 * [Event Callbacks](wiki/callbacks)
 
 ## Quickstart
