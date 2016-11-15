@@ -34,9 +34,9 @@ The string inside of the macro delimiters is the key/path of an item in the sess
 The Markup.js engine also supports "backtick expressions". Backtick expressions allow the use of expressions to be evaluated within expressions, usually as arguments to pipes. There are lots of ways that this can be used in hyperpotamus scripts, but one of the most common cases is to keep a mapping. Let's say you have a session that includes the following values:
 ```YAML
  colors: 
-   - red: "#FF0000"
-   - green: "#00FF00"
-   - blue: "#0000FF"
+   red: "#FF0000"
+   green: "#00FF00"
+   blue: "#0000FF"
 ```
 
 If you have a script that needs to use one of the mapped values:
