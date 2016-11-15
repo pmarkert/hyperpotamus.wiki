@@ -8,7 +8,7 @@ and will throw an error if the response does not return with a 200 status code (
 http://www.somesite.com/simple_script
 ```
 
-This is an example of submitting a POST request with a user-supplied username/password to a login form
+This is an example of submitting a POST to a login form using the supplied username/password.
 ```YAML
 - request:
     url: http://www.somesite.com/login
