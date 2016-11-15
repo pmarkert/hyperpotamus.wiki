@@ -1,5 +1,5 @@
 # Index
-* [Overview](Overview)/ [Quickstart](Overview#Quickstart)
+* [Overview](Overview)/[Quickstart](Overview#Quickstart)
 * [Basics](Basics)
 * [Scripts](Scripts)
 * [Sessions](Sessions)
