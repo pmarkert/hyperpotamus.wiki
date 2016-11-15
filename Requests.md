@@ -103,4 +103,4 @@ To override the default actions, for example, to check to make sure the text "Er
       text: Error
 ```
 
-The `response_defaults` can be updated throughout the course of a script's execution and will be applied after any response is received from a `request` action action, if (and only if) there is no `.response` property on the request that specifies a different set of actions.
+The `response_defaults` can be updated throughout the course of processing a script and the new values will take effect for any further requests executed.
