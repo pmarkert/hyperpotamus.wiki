@@ -469,6 +469,8 @@ Causes the downloaded contents for the HTTP response body to be saved to the spe
 - save: "/output/filename.pdf" 
 ```
 
+**NOTE:** If you are expecting to download/save binary files, please see this [tip](Tips#downloading-binary-files).
+
 ### set
 Alias for [`merge`](#merge) with `override: true`
 
