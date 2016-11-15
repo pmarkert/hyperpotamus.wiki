@@ -1,5 +1,5 @@
 # About interpolation
-One of the most important features of hyperpotamus is interpolation. Interpolation provides for a simple syntax to process the replacement of name/value pairs from the [session](session). The session represents the data that has been provided to or collected throughout the processing of a script. Interpolation is the primary mechanism to interact with that data. Interpolation can be used in the right-hand side (value) of almost any element underneath a hyperpotamus action element.
+One of the most important features of hyperpotamus is interpolation. Interpolation provides a simple syntax to process the replacement of name/value pairs from the [session](session). The session represents any data that has been provided to or collected throughout the processing of a script. Interpolation is the primary mechanism to interact with that data. Interpolation can be used in the right-hand side (value) of almost any element/property underneath an [action element](actions).
 
 As a simple example, let's say that we have a session containing the following data:
 ```YAML
