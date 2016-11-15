@@ -1,6 +1,4 @@
-# Hyperpotamus Documentation
-
-## Documentation Index
+# Hyperpotamus Documentation Index
 Here are links to the relevant sections of the documentation
 * [Overview](wiki/overview) - Overview, Quickstart
 * [Basics](wiki/basics) - Installation, Updating, Uninstalling.
@@ -15,3 +13,4 @@ Here are links to the relevant sections of the documentation
 * [Writing Action Plugins](wiki/writing-action-plugins)
 * [Debugging](wiki/debugging) - Debugging hyperpotamus scripts and plugins
 * [Event Callbacks](wiki/callbacks)
+* [Dojo](wiki/dojo) - Become a Hyperpotamus ninja
