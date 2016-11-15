@@ -74,7 +74,8 @@ Here are links to the relevant sections of the documentation
 * [Interpolation](wiki/interpolation)
     * [Pipes Reference](wiki/pipes)
 * [Normalization](wiki/normalization)
-* [Command-line Interface](wiki/command line interface)
+* [Command-line Interface](wiki/command-line-interface)
+* [Writing Action Plugins](wiki/writing-action-plugins)
 * [Event Callbacks](wiki/callbacks)
 
 ## Quickstart
