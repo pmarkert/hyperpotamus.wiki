@@ -6,7 +6,7 @@ To achieve the white-belt certification, you should be able to:
 - Find the hyperpotamus [documentation wiki](Home) and be able to locate content
 - Understand and be able to write a basic script
 - Understand what actions are and be able to use the `print` action to output a message
-- Understand the `request` action
+- Understand what the `request` action is
     - Be able to send simple requests
     - Understand response actions are
         - Use the `status` response action to validate an HTTP response code
@@ -20,7 +20,6 @@ Resources:
 * [Hyperpotamus Basics](Basics)
 * [Quickstart/Overview](Home)
 * [Action-Reference#print](Action-Reference#print)
-* [Requests](Requests)
 * [Action-Reference#status](Action-Reference#status)
 * [Action-Reference#text](Action-Reference#text)
 * [Interpolation#About-Interpolation](Interpolation#about-interpolation)
