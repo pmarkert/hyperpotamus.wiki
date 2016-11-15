@@ -1,5 +1,5 @@
 ## Additional pipes
-Hyperpotamus also adds some additional pipes to Markup.js.
+Hyperpotamus also adds some additional pipes to the ones already provided by [Markup.js](https://github.com/adammark/Markup.js).
 
 **optional**: If the property/path does not exist, instead of throwing an error, returns the replacement value. `<% missing_key | optional,N/A %>`
 
