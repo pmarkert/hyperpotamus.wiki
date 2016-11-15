@@ -462,6 +462,21 @@ NOTE: As a shortcut, a RegExp object can also be passed directly instead of an o
 - regex: !!js/regexp /Welcome, (:<name>\w+)\./
 ```
 
+### request
+The request action sends an HTTP/HTTPS request and executes any actions in the `.response` property once a response is received. For full details, see the [Requests](Requests) page. 
+
+The syntax for the request action is:
+
+```YAML
+- request: {request_options} 
+  response:
+    - {response_action1}
+    ...
+    - {response_actionN}
+```
+
+The {request_options} can be a simple string (which will be interpreted as the URL), or it can be the full set of options as supported by the [request module](https://github.com/request/request).
+
 ### save
 **!! NOTE:** If you are expecting to download/save binary files, please see this [tip](Tips#downloading-binary-files).
 
