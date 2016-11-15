@@ -39,21 +39,6 @@ Any `request` properties will be interpolated by hyperpotamus to replace any `<%
 
 The `request` action uses the most excellent [request module](https://github.com/request/request). For full documentation on the parameters and values that can set on the request, see the [module documentation](https://github.com/request/request).
 
-## Response actions
-The action(s) under the response property will be executed once the response is received. Many hyperpotamus actions are specifically designed to analyze the response. These response-specific actions include:
-
-* status
-* text
-* regex
-* json
-* jquery
-* xpath
-* body
-* headers
-* save
-
-For more information about these actions, see the corresponding documentation.
-
 ## Setting default request properties
 If the session context contains an object with the key "request_defaults", then any properties on that `request_defaults` object will be merged into the request object before it is processed. This can be very useful to setup default settings such as adding a custom user-agent, an authentication header, or other options. The request_defaults can be updated at any point in the script and will take effect for all subsequent requests.
 
@@ -82,6 +67,21 @@ By default, hyperpotamus uses the user-agent string:
 Hyperpotamus/[VERSION] (+http://github.com/pmarkert/hyperpotamus)
 ```
 This value can be overridden, but please be responsible, that's all I'm going to say about it.
+
+## Response actions
+The action(s) under the response property will be executed once the response is received. Many hyperpotamus actions are specifically designed to analyze the response. These response-specific actions include:
+
+* status
+* text
+* regex
+* json
+* jquery
+* xpath
+* body
+* headers
+* save
+
+For more information about these actions, see the corresponding documentation.
 
 ## Default Response Actions
 By default, if a `request` does not have a corresponding `response` property, then the default response actions will be applied. Typically this is just a check to see if the status code of the response (after following any redirects) was 200 OK. The default actions can be modified using the `default_actions` action like so:
