@@ -1,16 +1,13 @@
-# Sessions
-When a hyperpotamus script is processed, a "session" object is tracked for the duration of the script execution. The session object is essentially a set of name/value pairs. These name-value pairs can be used by the [interpolation](interpolation) engine to modify request parameters, response actions, or show up in the reported script output.
+When a hyperpotamus script is processed, a "session" object is tracked for the duration of the script execution. The session object is the storage of data as name/value pairs that the script interacts with. These name-value pairs can be used via the [interpolation](interpolation) engine to modify request parameters, actions, or reported script output.
 
-A hyperpotamus session can start out empty, or may be pre-populated with data about the specific transaction to be executed. Examples might include a username and password for an account to be used. Currently, session values are simple keys and the values may either be strings or arrays of strings. Non-string values can be used, but they will be coerced to strings when interpolated by a format string.
+# Pre-loading session data
+By default, hyperpotamus sessions start out empty, but there are three ways to populate the session with data before a script is executed.
 
-As response actions are processed, newly captured values are stored into the session for use by later activity.
+* Using the `--data filename.yml` command-line option to load in JSON/YAML data. The data in the file will be merged into the root of the session object. Multiple files can be added in this way, but files are processed in the order they appear on the command-line.
 
-When starting a hyperpotamus script, the session can optionally be passed in. If the session is omitted, a blank-session is created by default. In the "done" [callback](callback), the final session state is returned as one of the parameters. 
+* Using the `--qs "key1=value1&key2=value2"` command-line option to load name/value pairs directly from the command-line. The keys/values should be query-string/url encoded. Multiple parameters should be separated by a `&`.
 
-## Example
-    var session = { username : "phillip", password : "secret" };
-    hyperpotamus.process(script, session, function(error, final_session) {
-      console.log("Final session value for balance is $" + final_session.balance);
-    });
+* Using the `--csv data.csv` command-line option to read data in from a CSV file. The header row of the CSV contains the field-names. Each row of the CSV file will be loaded into a new session object (merged with any session data from the `--data` or `--qs` options) and then executed as an iteration of the script. i.e. if you have a CSV file with 10 rows (plus a header), your script will be executed 10 times (once for each row).
 
-NOTE: The actual session object passed into hyperpotamus will be modified, so if you still have a reference to the original session, you do not need to rely on the final_session callback value.
+# Capturing/modifying session data mid-script
+It is also very common to add/modify session data as a script is executed. There are numerous [actions](actions) that modify session data. The most specific 
