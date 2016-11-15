@@ -20,4 +20,6 @@ Resources:
 * [Hyperpotamus Basics](Basics)
 * [Scripts](Scripts)
 * [Requests](Requests)
+* [Action-Reference#status](Action-Reference#status)
+* [Action-Reference#print](Action-Reference#print)
 * [Interpolation#About-Interpolation](Interpolation#about-interpolation)
