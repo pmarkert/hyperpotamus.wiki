@@ -69,7 +69,9 @@ Here is a quick-list of some features:
 Here are links to the relevant sections of the documentation
 * [Scripts](wiki/scripts)
 * [Actions](wiki/actions)
+** [Action Reference](wiki/action-reference)
 * [Interpolation](wiki/interpolation)
+** [Pipes Reference](wiki/pipes)
 * [Sessions](wiki/sessions)
 * [Command-line Interface](wiki/command line interface)
 * [Normalization](wiki/normalization)
