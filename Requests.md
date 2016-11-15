@@ -104,3 +104,6 @@ To override the default actions, for example, to check to make sure the text "Er
 ```
 
 The `response_defaults` can be updated throughout the course of processing a script and the new values will take effect for any further requests executed.
+
+## Receiving binary files
+When downloading binary files, there is a specific requirement documented [here](https://github.com/request/request#requestoptions-callback) that if you expect to receive binary data from a response, you should specify `encoding: null` on the request object to ensure that the response is not treated as the default 'UTF-8'.
