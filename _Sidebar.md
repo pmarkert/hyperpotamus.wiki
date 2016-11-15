@@ -13,4 +13,5 @@
 * [Writing Action Plugins](Writing-Action-Plugins)
 * [Debugging](Debugging)
 * [Event Callbacks](Callbacks)
+* [Tips](Tips)
 * [Dojo](Dojo)
