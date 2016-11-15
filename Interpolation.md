@@ -44,7 +44,11 @@ Pipes are a powerful mechanism that can be used to transform/modify the value th
 Pipes can be used to parse/format dates, perform arithmetic with numbers, access the "current" element in an array, or many other manipulations. For detailed information, see the [pipes](pipes) reference.
 
 ## Double-interpolation
-The Markup.js engine also supports "backtick expressions". Backtick expressions allow expressions to be evaluated within expressions. This is useful for passing session context values as pipe parameters or for using value-maps from the source-data.  but one of the most common cases is to keep a mapping. Let's say you have a session that includes the following values:
+Backtick expressions allow interpolation expressions to be evaluated within interpolation expressions. This is useful for passing session context values as pipe parameters or for using session context values as part of the path for a "value-map" in the session data. 
+
+Backtick expressions within an interpolation macro are processed first, as if they were a separate interpolation macro. The backtick expression is then replaced with the results of that interpolation and used in the evaluation of the containing macro. 
+
+Let's look at an example that uses backtick expressions to perform a value-mapping. We have one object in the session "colors" which represents a mapping between color names and hex code. The expression at the end then uses that mapping to retrieve the hex-code by using the name mapping.
 
 ```YAML
 - set:
@@ -53,17 +57,19 @@ The Markup.js engine also supports "backtick expressions". Backtick expressions 
       red: "#FF0000"
       green: "#00FF00"
       blue: "#0000FF"
+
 - print: The hexcode for <% color %> is <% colors.`color` %>
 ```
 
 # Markup.js
-The interpolation engine uses a customized (but there is a [pull-request](https://github.com/adammark/Markup.js/pull/57) pending :) version of [Markup.js](https://github.com/adammark/Markup.js). You can read about the processing capabilities of Markup.js on the [markup.js project home](https://github.com/adammark/Markup.js) page. Below are some of the differences in hyperpotamus.
+The hyperpotamus interpolation engine uses a customized version of [Markup.js](https://github.com/adammark/Markup.js) (but there is a [pull-request](https://github.com/adammark/Markup.js/pull/57) pending :). You can read about the processing capabilities of Markup.js on the [markup.js project home](https://github.com/adammark/Markup.js). 
 
+Here are some of the differences in the standard markup-us and the hyperpotamus version:
 ## <% delimiters %>
-Markup.js uses `{{ delimiters }}` to identify macros. hyperpotamus instead uses `<% delimiters %>`. This is important because the standard `{{ }}` syntax is often mis-interpreted in YAML files. 
+Markup.js uses `{{ delimiters }}` to identify macros. hyperpotamus instead uses `<% delimiters %>`. This is important because the standard `{{ }}` syntax is often mis-interpreted in YAML files.
 
 ## Literal values
-Hyperpotamus allows for the initial property-path value to be replaced with a literal string value by enclosing it in either single (') or double quotes ("). Literals `<% "literal" | upcase %>` are useful for processing values with pipes.
+Hyperpotamus allows for the initial property-path value to be replaced with a literal string value by enclosing it in single (') or double quotes ("). Literals `<% "literal value" | capcase %>` are useful for processing values with pipes.
 
 ## Object references
-When a Markup.js macro is processed, the final result is normally converted to a string. Hyperpotamus adds the ability to disable that "string-ification" to return the final result as the unmodified, typed object. To indicate that an object reference is required, add a "!" after the opening delimiter such as: `<%! user.address %>`.  
+When a Markup.js macro is processed, the final result is converted to a string. Hyperpotamus adds the ability to disable that "string-ification" and to return the final result as the unmodified object value. To indicate an object reference, add a "!" after the opening delimiter such as: `<%! user.address %>`.
