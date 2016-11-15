@@ -76,6 +76,7 @@ Here are links to the relevant sections of the documentation
 * [Normalization](wiki/normalization)
 * [Command-line Interface](wiki/command-line-interface)
 * [Writing Action Plugins](wiki/writing-action-plugins)
+* [Debugging Scripts](wiki/debugging)
 * [Event Callbacks](wiki/callbacks)
 
 ## Quickstart
