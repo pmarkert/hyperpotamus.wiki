@@ -23,4 +23,4 @@
 
 Resources:
 * [Scripts](Scripts)
-* [Sessions](Sessions)
+* [Sessions](Sessions#pre-loading-session-data)
