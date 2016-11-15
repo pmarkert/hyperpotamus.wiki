@@ -1,5 +1,5 @@
 # Index
-* [Overview](/wiki)/[Quickstart](/wiki#quickstart)
+* [Overview](Home)/[Quickstart](Home#quickstart)
 * [Basics](Basics)/[Installing](Basics#installing)/[Updating](Basics#updating)
 * [Scripts](Scripts)
 * [Sessions](Sessions)
