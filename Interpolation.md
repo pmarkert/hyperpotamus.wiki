@@ -3,21 +3,48 @@ One of the most important features of hyperpotamus is interpolation. Interpolati
 
 As a simple example, let's say that we have a session containing the following data:
 ```YAML
-username: pmarkert
 project: hyperpotamus
+user:
+  username: pmarkert
+  favorite_colors: 
+    - name: red
+      hexcode: "#FF0000"
+    - name: green
+      hexcode: "#00FF00"
+    - name: blue
+      hexcode: "#0000FF"
+  address:
+    street: 123 Main St.
+    street2: Apt #104
+    city: Anywhere
+    state: ST
+    zipcode: 12345
 ```
 
-and we want to use those values in a script:
+and we want to use those values in an action:
 
 ```YAML
   - request: 
-      url: http://github.com/<% username %>/<% project %>
+      url: http://github.com/<% user.username %>/<% project %>
 ```
 
-The string inside of the macro delimiters is the key/value of an item in the session to be output. The engine also supports nested structures and arrays as well, so if the session data includes complex objects or arrays, the syntax works as expected, for example: `<% user.address.state %>` or `<% colors.1.hexcode %>`. 
+The string inside of the macro delimiters is the key/path of an item in the session to be output. The interpolation engine also supports nested structures and arrays, so if the session data includes complex objects or arrays, the syntax works as one might expect, for example: `<% user.address.state %>` or `<% user.favorite_colors.1.hexcode %>`. 
 
 ## Double-interpolation
-Hyperpotamus supports the double-interpolation syntax of Markup.js with the back-tick character.
+The Markup.js engine also supports "backtick expressions". Backtick expressions allow the use of expressions to be evaluated within expressions, usually as arguments to pipes. There are lots of ways that this can be used in hyperpotamus scripts, but one of the most common cases is to keep a mapping. Let's say you have a session that includes the following values:
+```YAML
+ colors: 
+   - red: "#FF0000"
+   - green: "#00FF00"
+   - blue: "#0000FF"
+```
+
+If you have a script that needs to use one of the mapped values:
+```YAML
+- set:
+    color: red
+- print: The hexcode for <% color %> is <% colors.`color` %>
+```
 
 # Pipes
 Pipes are a powerful mechanism that can be used to modify the value that a macro outputs. Common uses for pipes include:
