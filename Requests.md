@@ -37,7 +37,7 @@ Any `request` properties will be interpolated by hyperpotamus to replace any `<%
      author: <% author %>
 ```
 
-The `request` action uses the most excellent [request module](https://github.com/request/request). For full documentation on the parameters and values that can set on the request, see the [module documentation](https://github.com/request/request).
+The `request` action uses the [request module](https://github.com/request/request). For full documentation on the parameters and values that can set on the request, see the [module documentation](https://github.com/request/request).
 
 ## Setting default request properties
 If the session context contains an object with the key "request_defaults", then any properties on that `request_defaults` object will be merged into the request object before it is processed. This can be very useful to setup default settings such as adding a custom user-agent, an authentication header, or other options common to each request you want to make. The request_defaults can be updated at any point in the script and will take effect for all subsequent requests.
