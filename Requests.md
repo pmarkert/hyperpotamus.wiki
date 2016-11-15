@@ -87,13 +87,15 @@ The primary response-specific actions include:
 For more information about these actions, see the corresponding documentation.
 
 ## Default Response Actions
-By default, if a `request` does not have a corresponding `response` property, then the default response actions will be applied. Typically this is just a check to see if the status code of the response (after following any redirects) was 200 OK. The default actions can be modified using the `response_defaults` action like so:
+By default, if a `request` does not have a corresponding `response` property, then the default response actions will be applied. Typically this is just a check to see if the status code of the response (after following any redirects) was 200 OK. The default actions can be modified using the `response_defaults` action.
 
+The default value for response_defaults is equivalent to:
 ```YAML
 - response_defaults:
    - status: 200
 ```
-For example, to override the default actions to check to make sure the text "Error" does not appear in the response:
+
+To override the default actions, for example, to check to make sure the text "Error" does not appear in the response:
 
 ```YAML
 - response_defaults:
@@ -101,4 +103,4 @@ For example, to override the default actions to check to make sure the text "Err
       text: Error
 ```
 
-The `default_actions` can be updated throughout the course of a script and will take effect for any requests after the action is processed, if there is no `response` property on the request.
+The `response_defaults` can be updated throughout the course of a script's execution and will be applied after any response is received from a `request` action action, if (and only if) there is no `.response` property on the request that specifies a different set of actions.
