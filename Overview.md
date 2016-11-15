@@ -1,5 +1,3 @@
-
-## Overview
 Hyperpotamus allows users to write simple, human-readable scripts using YAML or JSON to automate the processing of HTTP requests and then validate or capture data from responses. Hyperpotamus allows for dynamic variables to be used to parameterize request parameters. These dynamic values can be passed in on the command-line, read from a .csv data-file, and/or captured from the responses of previous requests. Hyperpotamus includes excellent support for parsing JSON/HTML/XML responses, however it can work with any text-based format. The extensible plugin framework and the embedded javascript engine allow developers to easily extend the processing capabilities beyond what is included out-of-the-box.
 
 The script syntax for hyperpotamus is written in YAML/JSON and aims to be very short and readable. Even though hyperpotamus handles very simple scripts, it also supports very powerful multi-step processes.
