@@ -18,10 +18,10 @@ This is an example of submitting a POST request with a user-supplied username/pa
       password: <% password %>
 ```
 
-How about a multi-step script talking to a JSON api? This one retrieves a list of orders for a customer from an imaginary API and then loops through each order, printing out some details.
+Let's take a peek at a more complex example. This script has multiple steps and talks to a JSON api. This one retrieves a list of orders for a customer from an imaginary API and then loops through each order, printing out some details.
 ```YAML
 - request:
-    url: http://www.somesite.com/api/customers/<% customer_id | urlencode%>
+    url: http://www.somesite.com/api/customers/<% customer_id | urlencode %>
     json: true
   response:
     - json:
