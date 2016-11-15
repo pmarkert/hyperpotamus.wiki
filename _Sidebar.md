@@ -1,6 +1,6 @@
 # Index
 * [Overview](Overview)/[Quickstart](Overview#quickstart)
-* [Basics](Basics)/[Installing](Basics#installing)
+* [Basics](Basics)/[Installing](Basics#installing)/[Updating](Basics#updating)
 * [Scripts](Scripts)
 * [Sessions](Sessions)
 * [Actions](Actions)
