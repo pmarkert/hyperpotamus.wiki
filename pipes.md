@@ -1,5 +1,6 @@
-## Additional pipes
-Hyperpotamus also adds some additional pipes to the ones already provided by [Markup.js](https://github.com/adammark/Markup.js).
+Pipes are used as part of the [interpolation](interpolation) process by hyperpotamus.
+
+In addition to the pipes already provided by [Markup.js](https://github.com/adammark/Markup.js), hyperpotamus also supports the following:
 
 **optional**: If the property/path does not exist, instead of throwing an error, returns the replacement value. `<% missing_key | optional,N/A %>`
 
