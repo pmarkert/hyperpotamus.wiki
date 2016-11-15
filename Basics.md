@@ -1,4 +1,4 @@
-# Installation
+# Installating
 To install hyperpotamus, you should already have [node.js](https://nodejs.org) and npm installed. This can usually be achieved with a package manager like MacPorts or Homebrew.
 
 Once you have npm installed, execute:
