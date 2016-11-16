@@ -1,14 +1,16 @@
+# Overview
 Hyperpotamus allows users to write simple, human-readable scripts using YAML or JSON to automate the processing of HTTP requests and then validate or capture data from responses. Hyperpotamus allows for dynamic variables to be used to parameterize request parameters. These dynamic values can be passed in on the command-line, read from a .csv data-file, and/or captured from the responses of previous requests. Hyperpotamus includes excellent support for parsing JSON/HTML/XML responses, however it can work with any text-based format. The extensible plugin framework and the embedded javascript engine allow developers to easily extend the processing capabilities beyond what is included out-of-the-box.
 
 The script syntax for hyperpotamus is written in YAML/JSON and aims to be very short and readable. Even though hyperpotamus handles very simple scripts, it also supports very powerful multi-step processes.
 
-The simplest script possible is just a single URL. Hyperpotamus will make a request to the specified URL
-and will throw an error if the response does not return with a 200 status code (after following any redirects).
+The simplest possible script is just a single URL. Hyperpotamus will make a request to the specified URL
+and will raise an error if the response does not return with a 200 status code (after following any redirects).
+
 ```YAML
 http://www.somesite.com/simple_script
 ```
 
-This is an example of submitting a POST to a login form using the supplied username/password.
+Here is an example of making a POST request to a login form using the supplied username/password.
 ```YAML
 - request:
     url: http://www.somesite.com/login
@@ -18,26 +20,26 @@ This is an example of submitting a POST to a login form using the supplied usern
       password: <% password %>
 ```
 
-Let's take a peek at a more complex example. This script has multiple steps and talks to a JSON api. This one retrieves a list of orders for a customer from an imaginary API and then loops through each order, printing out some details.
-```YAML
-- request:
-    url: http://www.somesite.com/api/customers/<% customer_id | urlencode %>
-    json: true
-  response:
-    - json:
-        customer_name: "$.customer.name"
-        order_ids: [ "$.orders.*.id" ]
-    - print: The customer's name is <% customer_name %>
+Let's take a peek at a more complex example. This prompts the user for the partial name of a musical artist and then queries the Spotify JSON API for matches. For each matching artist on the first page of results, the script downloads and saves the first linked image into a sub-folder called "images", naming the image with the name of the artist.
 
-# We captured an array of order_ids, so let's print out the status/delivery-date for each one    
+```YAML
+- prompt:
+    artist: Please enter all or part of an artist's name
+
 - request:
-    url: http://www.somesite.com/api/orders/<% order_ids | current | urlencode %>
+    url: https://api.spotify.com/v1/search?q=<% artist | urlencode %>&type=artist
   response:
-    - json:
-        order_status: "$.status"
-        delivery_date: "$.delivery_date"
-    - print: Order #<% order_id | current %>, status=<% order_status %>, delivery_date=<% delivery_date %>
-    - iterate: order_ids
+    - status: 200
+    - json: # Capture arrays of the names and first image url
+        names: [ "$.artists.items.*.name" ]
+        images: [ "$.artists.items.*.images.*.url" ]
+
+- request:
+    url: <% images | current %>
+    encoding: null # Important for downloading binary data
+  response:
+   - save: 'images/<% names | current %>.jpeg'
+   - iterate: [ names, images ] # move to the next 
 ```
 
 Have you ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Not too hard. Have you ever tried creating multi-step scripts that dynamically replace parameter values? Or parsing data from the response of one request to use as input to another request? Sure it can be done, but it typically leads to very ugly and hard to maintain shell scripts. Hyperpotamus aims to make for a much easier and elegant replacement. 
