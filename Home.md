@@ -30,9 +30,9 @@ Let's take a peek at a more complex example. This prompts the user for the parti
     url: https://api.spotify.com/v1/search?q=<% artist | urlencode %>&type=artist
   response:
     - status: 200
-    - json: # Capture arrays of the names and first image url
-        names: [ "$.artists.items.*.name" ]
-        images: [ "$.artists.items.*.images.*.url" ]
+    - json: # Capture arrays of the names and first image url. Some artists don't have any images, so filter.
+        names: [ "$.artists.items[?(@.images[0])].name" ]
+        images: [ "$.artists.items[?(@.images[0])].images[0].url" ]
 
 - request:
     url: <% images | current %>
