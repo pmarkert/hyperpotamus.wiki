@@ -84,36 +84,7 @@ Actions represent the individual operations that hyperpotamus should perform. Ac
 
 All actions, including the built-in hyperpotamus actions, are implemented via processing plugins.
 
-The properties supported/required for each individual action are highly dependent upon the specific action and the plugin that processes the action, however, each action supports a few standard properties. The property names on an action element (excluding the standard properties mentioned below) are used to determine which plugin will process an action. See the documentation for [actions](actions).
-
-### `.on_success`/`.on_failure`
-*[optional]* These properties modify the control flow in a script in the event of the success or failure of an action. The value of the property can be a simple string value, an action, or an array of actions.
-
-If the value of `on_success` or `on_failure` is a string, then it is assumed to specify the name of the next step to be executed. This will be normalized into a `goto` action by the processor. If the value is an action/array of actions, then those actions will be processed in the event of a corresponding success/failure of the containing action. If an action fails and an `on_failure` property is present, the normal error handling and reporting will be disabled and the specified actions will be executed instead. This is the primary mechanism for handling errors in hyperpotamus scripts.
-
-```YAML
-- actions:
-   # This action will fail and jump to the 'report' step below
-   - equals: [ true, false ]
-     on_failure: report
-
-- actions: 
-   print: This step will be skipped
-
-- name: report
-  actions:
-   - print: Confirmed: true does not equal false.
-```
-
-### `debugger`
-The debugger property on an action can be set to `true` to trigger a breakpoint for debugging hyperpotamus scripts. This will cause the processor to break/pause before executing the action so that you can step into the plugin operations and inspect the logic. For information about debugging hyperpotamus scripts, see [debugging with hdb](debugging).
-
-```YAML
-- print: This will be debuggable
-  debugger: true
-```
-
-See the wiki-page about for more information about the specific [actions](actions) that are included with hyperpotamus.
+Actions are a large enough topic that they are covered on a separate page. Please see [actions](actions).
 
 # Script Normalization
 Hyperpotamus runs all input scripts through a process called [normalization](normalization). Normalization conforms scripts to the standard syntax, expanding shortcuts, renaming elements according to any aliases, adding default values for optional properties, and converting singular elements into an arrays as appropriate. 
