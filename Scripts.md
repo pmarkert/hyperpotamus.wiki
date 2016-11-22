@@ -33,12 +33,12 @@ The optional `normalized` property is a boolean value on the script-element that
 While you can explicitly set this value on scripts before running them, it is discouraged for a few reasons: 
 
 1. Some of the validation checks against the structure of your script will be bypassed. 
-2. Hyperpotamus and extension plugins do not guarantee backwards compatibility for their normalization outputs. (i.e. as long as the input script elements accepted by a plugin remain backwards compatible, plugins are free to modify how they update the post-normalization output without breaking compatibility.)
-3. The small performance gain that you may get by pre-normalizing your scripts is rarely worth the extra effort you may spend debugging mis-matched elements or properties.
+2. Hyperpotamus and extension plugins do not guarantee backwards compatibility for their post-normalized outputs. (i.e. as long as the input script elements accepted by a plugin remain backward compatible, plugins are free to modify how they write the post-normalized output without breaking compatibility.)
+3. The small performance gain that you may get by pre-normalizing scripts is rarely worth the extra effort you will spend debugging mis-matched elements or properties.
 
-Nevertheless, you can see the normalized form of any script by adding the `--normalize` option when running the command-line interface. Because YAML can be somewhat confusing from an indentation and syntax perspective at first, it can be helpful to see the normalized form of a script. Using the `--normalize` option shows both the YAML and JSON versions of the script and can give an indication of how hyperpotamus and any extension plugins understands/interprets a script. 
+Nevertheless, you can see the normalized form of any script by using the `--normalize` option when running the command-line interface. YAML can be a bit confusing from an indentation and syntax perspective at first, so it can be helpful to see the normalized form of a script. This may give you some indications about how hyperpotamus understood or interpreted your input. Using the `--normalize` option shows both the YAML and JSON versions of the script. 
 
-It is important to note that JSON, which is a sub-set of YAML, is not able to represent some of the richer structures and data-types that YAML is able to convey. When displaying the normalized script containing values that cannot be serialized to JSON, the formatter will do it's best, but values may simply be missing from the displayed output.
+It is important to note that JSON, which is a sub-set of YAML, is not able to represent some of the richer structures and data-types that YAML is able to convey (such as RegExp, functions, linked-references, and include files). When displaying a normalized script that contains values that cannot be serialized to JSON, the formatter will do it's best, but values may simply be missing from the displayed output. This means that JSON output is not guaranteed to be "round-trippable", if non-representable elements are present.
 
 ## Step elements
 Steps represent a block of actions to be processed. Steps have the following properties:
