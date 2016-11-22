@@ -3,7 +3,7 @@ Actions are the processing commands that get executed by hyperpotamus. Actions c
 
 For a given step, actions are executed in the order that they appear under the `.actions` property. If an action fails, then processing is halted and an error is raised. Conversely, when an action succeeds, processing continues with the following action until the last action in a step is completed. When there are no more actions for the current step then the step is complete and processing moves to the next step in the script.
 
-Each action element uses a named property to identify which plugin handles the action. The name of this top-level property maps to the name of the plugin that will process the action. 
+Each action element uses a named property to identify which plugin handles the action. The name of this top-level property maps to the name of the plugin that will process the action. See the section [[Identifying Actions][identifying-actions]] 
 
 For example, the following script uses the `set`, `compare`, and the `print` actions. `equals` is an alias for the `compare` action:
 
