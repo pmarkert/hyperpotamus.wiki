@@ -7,20 +7,25 @@
    - name: step_name
      actions:
        - {action1}
-       - {action2}
-   - name: Step Two
+       # ...
+       - {actionN}
+   # ...
+   - name: Step_N
      actions:
-       - {action3}
-       - {action4}
+       - {action1}
+       #...
+       - {actionN}
  normalized: true
 ```
 
-A hyperpotamus script is a YAML (or JSON) text-file that instructs the processor how to do your bidding. The top-level object in a script has the following properties: 
+A hyperpotamus script instructs the processor how to do your bidding and is typically loaded from a YAML or JSON text-file. The top-level object in a script has the following properties: 
 
 ### `.steps` property
 The `steps` property is an array of one or more steps to be processed by hyperpotamus. Steps are processed from the top to bottom in the order they appear in the array, however, [actions](actions) can cause the processor to skip ahead to another step, loop back to a previous step, repeat the current step, or jump to the end of the script. There are also command-line options that can be used to tell hyperpotamus to start processing a script at a specific step.
 
-**Shortcut:** During normalization, if the value of the `steps` property is not an array, it will be converted into an array containing the single step value.
+**Shortcut:** The top-level script object can be omitted entirely in which case, [normalization](normalization) will auto-wrap the entire document as the value of the `.steps` property of a script element. The presence/absence of a `.steps` property is the determining factor.
+
+**Shortcut:** If the value of the `.steps` property is not an array, [normalization](normalization) will convert the value into an array containing a single step. This shortcut can be combined with the one above such that a script can be written as a single step object at the top-level.
 
 ### `.normalized` property
 The optional `normalized` property is a boolean value on the script-element that is used to indicate whether or not a script has been pre-normalized or not. Typically this property should be omitted and hyperpotamus will normalize the script before processing (see [normalization](normalization)). Internally, when hyperpotamus normalizes a script, it adds `normalized: true` as a marker property to the top-level script element to prevent further analysis/processing over-head. If a script is executed multiple times (for example in a loop or across a .csv file), this improves the execution performance. 
