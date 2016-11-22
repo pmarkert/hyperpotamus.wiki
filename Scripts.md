@@ -79,11 +79,12 @@ Actions represent the individual operations that hyperpotamus should perform. Ac
 * Validating/Capturing data from an HTTP response
 * Script flow control
 * Modifying session variables
+* Prompting the user for input values
 * Printing output/saving files
 
-All actions, including the built-in hyperpotamus actions, are implemented via processing plugins (a.k.a. action plugins).
+All actions, including the built-in hyperpotamus actions, are implemented via processing plugins.
 
-Each action supports a few standard properties. The rest of the properties for an action are dependent upon the specific plugin that processes the action. See the documentation for [actions](actions).
+The properties supported/required for each individual action are highly dependent upon the specific action and the plugin that processes the action, however, each action supports a few standard properties. The property names on an action element (excluding the standard properties mentioned below) are used to determine which plugin will process an action. See the documentation for [actions](actions).
 
 ### `.on_success`/`.on_failure`
 *[optional]* These properties modify the control flow in a script in the event of the success or failure of an action. The value of the property can be a simple string value, an action, or an array of actions.
