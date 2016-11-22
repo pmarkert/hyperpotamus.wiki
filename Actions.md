@@ -1,9 +1,11 @@
 # About Actions
-Actions are the processing commands that get executed by hyperpotamus. Actions can be used to make an HTTP request, validate an HTTP response, capture data, print or output data, manipulate session variables, or control script execution. It is also pretty easy to write your own action plugins. For more information, see [writing action plugins](writing-action-plugins).
+Actions are the processing commands that get executed by hyperpotamus. Actions can be used to make an HTTP request, validate an HTTP response, capture data, print or output data, manipulate session variables, or control script execution. It is also pretty easy to write action plugins using javascript. For more information, see [writing action plugins](writing-action-plugins).
 
-Actions are executed in the order that they appear for a given step. If the action fails, then processing is halted and an error is raised. If an action succeeds, then processing continues on with the next action. If there are no more actions for the current step then the step is complete and processing moves to the next step in the script. 
+For a given step, actions are executed in the order that they appear under the `.actions` property. If an action fails, then processing is halted and an error is raised. If an action succeeds, then processing continues with the following action until the last action in a step is completed. When there are no more actions for the current step then the step is complete and processing moves to the next step in the script.
 
-Each action element in a script requires a top-level property to identify which plugin handles the action. The name of this top-level property maps to the name of the action that will process the action. 
+Each action element in a script uses a named property to identify which plugin handles the action. The name of this top-level property maps to the name of the action that will process the action. 
+
+For example, the following script uses the `set`, `equals` (which is an alias for `compare`), and the `print` actions:
 
 ```YAML
 - actions:
@@ -19,15 +21,35 @@ Each action element in a script requires a top-level property to identify which 
    - print: "Q. <% question %>. The answer is <% answer %>!"
 ```
 
-When the processor encounters an action, it uses the top-level property name(s) to find the correct plugin to process the action. If no matching plugins are found or if more than one plugin is found, then an error is raised and processing stops. This check helps prevent unexpected behavior due to the improper nesting of properties in a script.
-
-In general, all of the data for an action is nested underneath the named action's property. There are a few notable exceptions to this rule for the sake of keeping simplified syntax [if(then/else)](action-reference#ifthenelse), [request(response)](action-reference#requestresponse), [function(imports)](action-reference#function), [iterate(next)](action-reference#iterate). 
-
 ## Value interpolation
 Any of the properties of an action may contain dynamic macro values that will be interpolated before the action is processed. This allows for very powerful manipulation of the action configuration. In the examples above, the <% answer %> and <% question %> macros are examples of interpolated values. The processor will replace those macros with the proper session data before the action is executed. For more information, see [interpolation](interpolation).
 
-# Special properties
-There are currently 3 special properties that can be added to any action. `on_success`, `on_failure`, and `debugger`.
+The properties supported/required for each individual action are highly dependent upon the specific action and the plugin that processes the action, however, each action supports a few standard properties. The property names on an action element (excluding the standard properties mentioned below) are used to determine which plugin will process an action. See the documentation for [actions](actions).
+
+### `.on_success`/`.on_failure`
+*[optional]* These properties modify the control flow in a script in the event of the success or failure of an action. The value of the property can be a simple string value, an action, or an array of actions.
+
+If the value of `on_success` or `on_failure` is a string, then it is assumed to specify the name of the next step to be executed. This will be normalized into a `goto` action by the processor. If the value is an action/array of actions, then those actions will be processed in the event of a corresponding success/failure of the containing action. If an action fails and an `on_failure` property is present, the normal error handling and reporting will be disabled and the specified actions will be executed instead. This is the primary mechanism for handling errors in hyperpotamus scripts.
+
+```YAML
+- actions:
+   # This action will fail and jump to the 'report' step below
+   - equals: [ true, false ]
+     on_failure: report
+
+- actions: 
+   print: This step will be skipped
+
+- name: report
+  actions:
+   - print: Confirmed: true does not equal false.
+```
+
+## Identifying actions
+When the processor encounters an action, it uses the names of any properties to identify which plugin processes the action. If no matching plugins are found or if more than one plugin is found, then an error is raised and processing stops. This check helps prevent unexpected behavior due to the improper nesting of properties in a script.
+
+# Standard properties
+There are currently 3 standard properties that can be added to any action. `on_success`, `on_failure`, and `debugger`.
 
 ## `on_success` and `on_failure`
 These properties can be set on any action to modify the processing flow. Each of these properties can specify an action or an array of actions to be processed if the parent action was successful or not. If the `on_failure` property is used and the action fails, the normal error handling is suspended and the `on_error` actions are processed instead. 
@@ -44,6 +66,14 @@ NOTE: As a special case, if the value of the `on_success` or `on_failure` proper
 
 ## `debugger: true`
 Sometimes you need to debug hyperpotamus scripts. You can run hyperpotamus with the node.js debugger and step through the code, however, there can be a *lot* of steps to get to the right spot to troubleshoot your specific action. As a convenience, if the `debugger` property of any action is set to true, then a breakpoint will be hit just before that action is processed. For more information about debugging hyperpotamus scripts with the `hdb` command-line utility, see [Debugging](debugging).
+
+### `debugger`
+The debugger property on an action can be set to `true` to trigger a breakpoint for debugging hyperpotamus scripts. This will cause the processor to break/pause before executing the action so that you can step into the plugin operations and inspect the logic. For information about debugging hyperpotamus scripts, see [debugging with hdb](debugging).
+
+```YAML
+- print: This will be debuggable
+  debugger: true
+```
 
 # Types of actions
 Actions usually fall into one of the following categories:
