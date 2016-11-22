@@ -232,7 +232,7 @@ To make sure the header value matches some exact text
      text: Matching text
 ```
 
-### if/then/else
+### if
 The `if` action allows for a specific action to be executed and if the action succeeds, the `then` actions will be executed. If the action fails, the optional `else` actions will be executed. 
 
 The `if` action to be tested can be a simple action which test for success or failure or it can be a boolean combination of other actions using `and`, `or`, or `not`. 
