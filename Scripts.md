@@ -23,7 +23,7 @@ A hyperpotamus script instructs the processor how to do your bidding and is typi
 ### `.steps` property
 The `steps` property is an array of one or more steps to be processed by hyperpotamus. Steps are processed from the top to bottom in the order they appear in the array, however, [actions](actions) can cause the processor to skip ahead to another step, loop back to a previous step, repeat the current step, or jump to the end of the script. There are also command-line options that can be used to tell hyperpotamus to start processing a script at a specific step.
 
-***Shortcut:*** The top-level script object can be omitted entirely in which case, [normalization](normalization) will auto-wrap the entire document as the value of the `.steps` property of a script element. The presence/absence of a `.steps` property is the determining factor.
+***Shortcut:*** The top-level script object can be omitted entirely in which case, [normalization](normalization) will auto-wrap the entire document as the value of the `.steps` property of an inferred script element. The presence/absence of a `.steps` property is the determining factor.
 
 ***Shortcut:*** If the value of the `.steps` property is not an array, [normalization](normalization) will convert the value into an array containing a single step. This shortcut can be combined with the one above such that a script can be written as a single step object at the top-level.
 
