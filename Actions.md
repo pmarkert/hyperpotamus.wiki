@@ -76,8 +76,8 @@ When the processor encounters an action element, it uses the names of the first-
 
 As a general practice, all of the data to configure an action should be nested underneath a single property that matches the plugin's name. There are a few notable exceptions to this "all data under the action property" rule for the sake of keeping simplified syntax, but any first-level properties that a plugin works with have the potential to cause naming conflicts with future plugins. Here are some of the actions that have additional first-level properties (in parenthesis).
 
-* [if(then/else)](action-reference#ifthenelse)
-* [request(response)](action-reference#requestresponse)
+* [if(then/else)](action-reference#if)
+* [request(response)](action-reference#request)
 * [function(imports)](action-reference#function)
 * [iterate(next)](action-reference#iterate)
 * [json(target)](action-reference#json)
@@ -102,7 +102,7 @@ Actions can be used to calculate, modify, or set variables within the [session](
 ### Script control
 Actions can be used to control the flow of the script processor. Examples of control actions include setting a session variable to a specified value, iterating one or more requests across an array, saving the contents of a file, emitting some text for output/capture, or other miscellaneous actions.
 
-* [if/then/else](action-reference#ifthenelse)
+* [if/then/else](action-reference#if)
 * [iterate](action-reference#iterate)
 * [fail](action-reference#fail)
 * [noop](action-reference#noop)
