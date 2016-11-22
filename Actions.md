@@ -1,11 +1,11 @@
 # About Actions
 Actions are the processing commands that get executed by hyperpotamus. Actions can be used to make an HTTP request, validate an HTTP response, capture data, print or output data, manipulate session variables, or control script execution. It is also pretty easy to write action plugins using javascript. For more information, see [writing action plugins](writing-action-plugins).
 
-For a given step, actions are executed in the order that they appear under the `.actions` property. If an action fails, then processing is halted and an error is raised. If an action succeeds, then processing continues with the following action until the last action in a step is completed. When there are no more actions for the current step then the step is complete and processing moves to the next step in the script.
+For a given step, actions are executed in the order that they appear under the `.actions` property. If an action fails, then processing is halted and an error is raised. Conversely, when an action succeeds, processing continues with the following action until the last action in a step is completed. When there are no more actions for the current step then the step is complete and processing moves to the next step in the script.
 
-Each action element in a script uses a named property to identify which plugin handles the action. The name of this top-level property maps to the name of the action that will process the action. 
+Each action element uses a named property to identify which plugin handles the action. The name of this top-level property maps to the name of the plugin that will process the action. 
 
-For example, the following script uses the `set`, `equals` (which is an alias for `compare`), and the `print` actions:
+For example, the following script uses the `set`, `compare`, and the `print` actions. `equals` is an alias for the `compare` action:
 
 ```YAML
 - actions:
@@ -14,17 +14,31 @@ For example, the following script uses the `set`, `equals` (which is an alias fo
        question: "Is this easy?"
        answer: "yes"
 
-   # using the "equals" action, which accepts an array of values
+   # using the "equals" alias for the "compare" action, which accepts an array of values
    - equals: [ "yes", "<% answer %>" ]
 
    # using the "print" action, which accepts a single value
    - print: "Q. <% question %>. The answer is <% answer %>!"
 ```
 
-## Value interpolation
-Any of the properties of an action may contain dynamic macro values that will be interpolated before the action is processed. This allows for very powerful manipulation of the action configuration. In the examples above, the <% answer %> and <% question %> macros are examples of interpolated values. The processor will replace those macros with the proper session data before the action is executed. For more information, see [interpolation](interpolation).
+The specific properties/values supported for each individual action are completely dependent upon the specific plugin that processes the action. Some actions use a single property value which may be a string, a number, or an array of values. Other actions make use of nested objects with multiple properties. To understand the format of a particular action, read the documentation about that action under the [action reference](action-reference).
 
-The properties supported/required for each individual action are highly dependent upon the specific action and the plugin that processes the action, however, each action supports a few standard properties. The property names on an action element (excluding the standard properties mentioned below) are used to determine which plugin will process an action. See the documentation for [actions](actions).
+## Property value interpolation
+Any of the values for properties of an action may contain dynamic `<% macro %>` values that will be interpolated by the hyperpotamus engine. This allows some very powerful techniques to be used with the action configuration. 
+
+In the example above, the [interpolation](interpolation) engine will replace the `<% answer %>` and `<% question %>` macros with the proper session data values before the action is processed. The last two actions will be processed with the following the configurations: 
+
+```YAML
+   # using the "equals" alias for the "compare" action, which accepts an array of values
+   - equals: [ "yes", "yes" ]
+
+   # using the "print" action, which accepts a single value
+   - print: "Q. Is this easy?. The answer is yes!"
+``` 
+
+Macro interpolation is not limited to replacing simple values, but supports some very powerful transformations known as [pipes](pipes) to further modify the value that is used. The result of macro expressions is a string(text) value. [Object references](interpolation#object-references) `<%! ... %>` can be used to provide raw/typed access to session data, such as numbers, dates, arrays, and objects in value expressions.
+
+For more information, see [interpolation](interpolation).
 
 ### `.on_success`/`.on_failure`
 *[optional]* These properties modify the control flow in a script in the event of the success or failure of an action. The value of the property can be a simple string value, an action, or an array of actions.
