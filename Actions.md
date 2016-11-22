@@ -41,46 +41,33 @@ The result of macro expressions is a string (textual) value. Macro interpolation
 For more information, see [interpolation](interpolation) and [pipes](pipes).
 
 ## Standard action properties
-### .on_success/.on_failure
-*[optional]* These properties modify the control flow in a script in the event of the success or failure of an action. The value of the property can be a simple string value, an action, or an array of actions.
+Even though each action has properties that are specific to the processing plugin, there are some standard properties that can be utilized on any action.
 
-If the value of `on_success` or `on_failure` is a string, then it is assumed to specify the name of the next step to be executed. This will be normalized into a `goto` action by the processor. If the value is an action/array of actions, then those actions will be processed in the event of a corresponding success/failure of the containing action. If an action fails and an `on_failure` property is present, the normal error handling and reporting will be disabled and the specified actions will be executed instead. This is the primary mechanism for handling errors in hyperpotamus scripts.
+### .on_failure/.on_success
+These properties can be set on any action to modify the processing flow. Each of these properties can specify an action or an array of actions to be processed if the parent action was successful or not. If the `on_failure` property is specified and the action fails, the normal error handling is suspended and the `on_error` actions are processed instead. 
+
+The value can either be a simple string, an action, or an array of actions. If the value of an `on_success` or `on_failure` property is a string, then it is assumed to specify a jump/goto target and will be normalized into a `goto` action.
 
 ```YAML
 - actions:
    # This action will fail and jump to the 'report' step below
    - equals: [ true, false ]
-     on_failure: report
+     on_failure: 
+       goto: report
 
 - actions: 
    print: This step will be skipped
 
 - name: report
   actions:
-   - print: Confirmed: true does not equal false.
-```
-
-### `on_success` and `on_failure`
-These properties can be set on any action to modify the processing flow. Each of these properties can specify an action or an array of actions to be processed if the parent action was successful or not. If the `on_failure` property is used and the action fails, the normal error handling is suspended and the `on_error` actions are processed instead. 
-
-NOTE: As a special case, if the value of the `on_success` or `on_failure` property is a string, then it will be normalized into a `goto` action and the processor will jump to the named step or special target (END, NEXT, SELF).
-
-```YAML
-- action_name:
-    # ...
-  on_success:
-    - print: it worked, now let's keep going
-  on_failure: END # If it fails, let's just silently quit
+   - print: Confirmed - true does not equal false.
 ```
 
 ### `debugger: true`
-Sometimes you need to debug hyperpotamus scripts. You can run hyperpotamus with the node.js debugger and step through the code, however, there can be a *lot* of steps to get to the right spot to troubleshoot your specific action. As a convenience, if the `debugger` property of any action is set to true, then a breakpoint will be hit just before that action is processed. For more information about debugging hyperpotamus scripts with the `hdb` command-line utility, see [Debugging](debugging).
-
-### `debugger`
-The debugger property on an action can be set to `true` to trigger a breakpoint for debugging hyperpotamus scripts. This will cause the processor to break/pause before executing the action so that you can step into the plugin operations and inspect the logic. For information about debugging hyperpotamus scripts, see [debugging with hdb](debugging).
+Sometimes you may need to debug your hyperpotamus script to figure out why something is not working as you expect. In those cases, you can run `hdb` (the hyperpotamus debugger command-line), which will run hyperpotamus attached to the node.js debugger allowing you step through the code. There are a *lot* of steps to get to the right spot to troubleshoot a specific action. As a convenience, if the `debugger` property of any action is set to true, then a breakpoint will be hit just before that action is processed. For more information about debugging hyperpotamus scripts with the `hdb` command-line utility, see [Debugging](debugging).
 
 ```YAML
-- print: This will be debuggable
+- print: This action will be debuggable
   debugger: true
 ```
 
