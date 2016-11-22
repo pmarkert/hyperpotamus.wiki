@@ -72,7 +72,15 @@ Sometimes you may need to debug your hyperpotamus script to figure out why somet
 ```
 
 ## Identifying actions
-When the processor encounters an action, it uses the names of any properties to identify which plugin processes the action. If no matching plugins are found or if more than one plugin is found, then an error is raised and processing stops. This check helps prevent unexpected behavior due to the improper nesting of properties in a script.
+When the processor encounters an action element, it uses the names of the first-level properties on the action (minus the standard properties) to identify which plugin should process the action. Any first-level property names are matched against the names of all loaded plugins. If no matching plugins are found or if more than one plugin is found, then an error is raised and processing stops. 
+
+As a general practice, all of the data to configure an action should be nested underneath a single property that matches the plugin's name. There are a few notable exceptions to this "all data under the action property" rule for the sake of keeping simplified syntax, but any first-level properties that a plugin works with have the potential to cause naming conflicts with future plugins. Here are some of the actions that have additional first-level properties (in parenthesis).
+
+* [if(then/else)](action-reference#ifthenelse)
+* [request(response)](action-reference#requestresponse)
+* [function(imports)](action-reference#function)
+* [iterate(next)](action-reference#iterate)
+* [json(target)](action-reference#json)
 
 ## Types of actions
 Actions usually fall into one of the following categories:
