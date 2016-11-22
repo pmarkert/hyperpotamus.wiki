@@ -43,7 +43,7 @@ For more information, see [interpolation](interpolation) and [pipes](pipes).
 ## Standard action properties
 Even though each action has properties that are specific to the processing plugin, there are some standard properties that can be utilized on any action.
 
-### .on_failure/.on_success
+### on_failure/on_success
 These properties can be set on any action to modify the processing flow. Each of these properties can specify an action or an array of actions to be processed if the parent action was successful or not. If the `on_failure` property is specified and the action fails, the normal error handling is suspended and the `on_error` actions are processed instead. 
 
 The value can either be a simple string, an action, or an array of actions. If the value of an `on_success` or `on_failure` property is a string, then it is assumed to specify a jump/goto target and will be normalized into a `goto` action.
