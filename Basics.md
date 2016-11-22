@@ -51,3 +51,8 @@ If you are running on MacOS or any *nix variant, you can make your scripts self-
 When you run a script, you may not see any output, depending upon what the script does. To see information about what hyperpotamus is doing behind the scenes, you can add a `--verbose` flag to the command-line. Adding multiple `--verbose` flags (up to 3) will increase the amount of detail that shows up. `-v`, `-vv`, or `-vvv` are shortcuts to increase the logging level.
 
 Logging can be helpful when debugging your scripts and when trying to figure out what value a particular variable holds or why a specific action was processed.
+
+# Getting Help
+For help with command-line options for hyperpotamus, run the command with the `--help` flag. Hyperpotamus will show you a menu with descriptions about available commands.
+
+For overall help and training, this wiki is the best place to look. There are tutorials and guides as well as reference materials to document specific [actions](actions), [pipes](pipes), and [interpolation](interpolation).
