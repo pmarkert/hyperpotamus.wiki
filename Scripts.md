@@ -47,8 +47,9 @@ Steps represent a block of actions to be processed. Steps have the following pro
 *[optional]* The name of the step. Step names serve a few purposes:
 
 1. The name can be used to identify the step as the target of a jump operation. Jump operations include `goto` actions, `on_success` and `on_failure` properties for any action element, and the `next` property of an `iterate` action. Custom extensions and javascript functions can also trigger jump operations.
-2. The name is useful for documenting the purpose/meaning of the step. 
-3. The name of a step is also output in any error messages so it can be easier to identify which step is failing when steps are named.
+2. The name can be used as the target for the command-line `--init` or `--start` options.
+3. The name is useful for documenting the purpose/meaning of the step. 
+4. The name of a step is also output in any error messages so it can be easier to identify which step is failing when steps are named.
 
 NOTE: While step names are currently not required to be unique, if you intend to use the step-name as the target of a jump operation, only the first step matching the name will be used. In the future, uniqueness for step names may be enforced. For now, having multiple steps with the same name should be avoided.
 
