@@ -63,7 +63,7 @@ The value can either be a simple string, an action, or an array of actions. If t
    - print: Confirmed - true does not equal false.
 ```
 
-### `debugger: true`
+### debugger: true
 Sometimes you may need to debug your hyperpotamus script to figure out why something is not working as you expect. In those cases, you can run `hdb` (the hyperpotamus debugger command-line), which will run hyperpotamus attached to the node.js debugger allowing you step through the code. There are a *lot* of steps to get to the right spot to troubleshoot a specific action. As a convenience, if the `debugger` property of any action is set to true, then a breakpoint will be hit just before that action is processed. For more information about debugging hyperpotamus scripts with the `hdb` command-line utility, see [Debugging](debugging).
 
 ```YAML
