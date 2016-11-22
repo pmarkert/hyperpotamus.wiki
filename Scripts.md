@@ -62,7 +62,7 @@ An array of one or more action elements to be processed.
 
 ```YAML
 # Minimalist script example
-- {action1}
+{action1}
 ```
 will be normalized to
 ```YAML
