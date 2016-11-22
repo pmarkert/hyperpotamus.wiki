@@ -56,7 +56,9 @@ NOTE: While step names are currently not required to be unique, if you intend to
 ### `.actions` property
 An array of one or more action elements to be processed.
 
-**Shortcut:** If the value of a step's `actions` property is not an array, it will be converted to an array containing the single action element value.
+***Shortcut:*** The step element can be omitted entirely in which case, [normalization](normalization) will auto-wrap the content as the value of the `.actions` property of an inferred step element. The presence/absence of an `.actions` property is the determining factor.
+
+***Shortcut:*** If the value of the `.actions` property is not an array, [normalization](normalization) will convert the value into an array containing a single action. This shortcut can be combined with the one above such that a step can be written as a single action object (or an array of action objects). Combining this with the shortcuts for the top-level script objects, an entire script can be written as a top-level action (or array of actions).
 
 ## Action elements
 Actions represent the individual operations that hyperpotamus should perform. Actions typically serve one or more of the following purposes:
