@@ -63,16 +63,12 @@ An array of one or more action elements to be processed.
 ```YAML
 # Minimalist script example
 - {action1}
-# ...
-- {actionN}
 ```
 will be normalized to
 ```YAML
 - steps:
    - actions:
       - {action1}
-      # ...
-      - {actionN}
 normalized: true
 ```
 
