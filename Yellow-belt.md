@@ -20,12 +20,10 @@ To achieve the yellow-belt certification, you should be able to:
     - Submit a form POST request, including dynamic `<% macros %>`.
     - Submit a JSON POST request, including dynamic `<% macros %>`.
 - Understand and explain response validation
-    - Be able to use the `status` action
-    - Be able to use the `text` action
-    - Be able to use the `regex` action
-    - Be able to use the `headers` to do
-        - text validation
-        - regex validation
+    - Be able to use the `regex` action to match response text
+    - Be able to use the `headers` action to do
+        - text validation against a header value
+        - regex validation/capture against a header value
     - Be able to use the `save` action
         - to save text files to disk
         - to save binary files to disk
@@ -36,6 +34,9 @@ To achieve the yellow-belt certification, you should be able to:
 * [Actions](Actions)
 * [Requests](Requests)
 * [Sessions](Sessions#pre-loading-session-data)
+* [Action-Reference#regex](action-reference#regex)
+* [Action-Reference#headers](action-reference#headers)
+* [Action-Reference#save](action-reference#save)
 
 ## Next:
 [Orange-belt](Orange-belt)
