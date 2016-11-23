@@ -1,28 +1,39 @@
-- Understand script structure
-    - Steps
-    - Actions
-    - Overview of shortcuts and normalization
-- Basic request properties
-    - .url
-    - .method
-    - form requests
-    - json requests
-- Response validation
-    - status validation
-    - text validation
-    - regex validation
-    - headers
+To achieve the yellow-belt certification, you should be able to:
+
+- Understand the overall structure of hyperpotamus scripts
+    - Describe the structure of a script
+    - Describe the purpose and structure of a step
+    - Describe the purpose of an action
+    - List the three standard/common properties of an action
+    - Understand the purpose of the normalization process
+    - Describe and be able to use script structure shortcuts
+- Understand and use basic session variables
+    - Be able to use `<% macros %>` in action properties
+    - Understand the `--qs` command-line option for passing in session data
+    - Use the `set` action
+        - to set a session value to a concatenated value using a `<% macro %>`
+        - to create an object/array in the session
+    - Use the `defaults` action to allow overridable properties
+- Go deeper with the `request` action by understanding basic request properties
+    - Be able to set a dynamic url using `<% macros %>`
+    - Set the request method/verb
+    - Submit a form POST request, including dynamic `<% macros %>`.
+    - Submit a JSON POST request, including dynamic `<% macros %>`.
+- Understand and explain response validation
+    - Be able to use the `status` action
+    - Be able to use the `text` action
+    - Be able to use the `regex` action
+    - Be able to use the `headers` to do
         - text validation
         - regex validation
-    - save action
-- Understand and use basic session variables
-    - <% %> usage macro syntax
-    - --qs
-    - set action
-    - defaults action
+    - Be able to use the `save` action
+        - to save text files to disk
+        - to save binary files to disk
 
 ## Resources:
 * [Scripts](Scripts)
+* [Normalization](Normalization)
+* [Actions](Actions)
 * [Requests](Requests)
 * [Sessions](Sessions#pre-loading-session-data)
 
