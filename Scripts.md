@@ -1,6 +1,7 @@
 # Script Structure
-A hyperpotamus script instructs the processor how to do your bidding and is typically loaded from a YAML or JSON text-file. A properly normalized script looks like this:
+A hyperpotamus script instructs the processor how to do your bidding and is typically loaded from a YAML or JSON file. While scripts have a specific format and structure, hyperpotamus allows a lot of shortcuts and simplifications so that you can spend less time worrying about the syntax and more time getting stuff done.
 
+A fully expanded and normalized script has the following structure:
 ```YAML
  steps:
    - name: step_name
