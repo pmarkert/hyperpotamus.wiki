@@ -16,7 +16,7 @@ To achieve the white-belt certification, you should be able to:
 - Utilize different logging levels to tune the amount of visible output
 - Perform a graceful and forced stop
 
-Resources:
+### Resources:
 * [Hyperpotamus Basics](Basics)
 * [Quickstart/Overview](Home)
 * [Action-Reference#print](Action-Reference#print)
@@ -24,3 +24,6 @@ Resources:
 * [Action-Reference#status](Action-Reference#status)
 * [Action-Reference#text](Action-Reference#text)
 * [Interpolation#About-Interpolation](Interpolation#about-interpolation)
+
+### Next:
+[Yellow-belt](Yellow-belt)
