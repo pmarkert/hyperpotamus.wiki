@@ -1,6 +1,5 @@
 # Script Structure
-
-## Top-level script element
+A hyperpotamus script instructs the processor how to do your bidding and is typically loaded from a YAML or JSON text-file. A properly normalized script looks like this:
 
 ```YAML
  steps:
@@ -18,7 +17,7 @@
  normalized: true
 ```
 
-A hyperpotamus script instructs the processor how to do your bidding and is typically loaded from a YAML or JSON text-file. The top-level object in a script has the following properties: 
+The script object has the following properties: 
 
 ### `.steps` property
 The `steps` property is an array of one or more steps to be processed by hyperpotamus. Steps are processed from the top to bottom in the order they appear in the array, however, [actions](actions) can cause the processor to skip ahead to another step, loop back to a previous step, repeat the current step, or jump to the end of the script. There are also command-line options that can be used to tell hyperpotamus to start processing a script at a specific step.
