@@ -28,3 +28,6 @@
 
 ## Next:
 [Orange-belt](Orange-belt)
+
+## Previous:
+[White-belt](White-belt)
