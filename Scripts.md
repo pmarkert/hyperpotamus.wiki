@@ -21,7 +21,7 @@ A fully expanded and normalized script has the following structure:
 As shown here, a script is composed of a single object that has the following properties: 
 
 ### .steps property
-The `steps` property is an array of one or more steps to be processed by hyperpotamus. Steps are processed from the top to bottom in the order they appear in the array, however, [actions](actions) can cause the processor to skip ahead to another step, loop back to a previous step, repeat the current step, or jump to the end of the script. There are also command-line options that can be used to tell hyperpotamus to start processing a script at a specific step.
+The `steps` property is an array of one or more steps to be processed by hyperpotamus. Steps are processed from the top to bottom in the order they appear in the array, however, [actions](actions) can use [jump results](jump-results) to cause the processor to skip ahead to another step, loop back to a previous step, repeat the current step, or to stop processing the script. There are also command-line options that can be used to tell hyperpotamus to start processing a script at a specific step.
 
 ***Shortcut:*** The top-level script object can be omitted entirely in which case, [normalization](normalization) will auto-wrap the entire document as the value of the `.steps` property of an inferred script element. The presence/absence of a `.steps` property is the determining factor.
 
