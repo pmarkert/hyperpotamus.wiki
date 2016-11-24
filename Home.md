@@ -56,7 +56,7 @@ Here is a quick-list of some features:
 * easy response processing for HTML using JQuery
 * easy response processing for XML using XPath
 * regex/text matching (or capture) from responses
-* powerful macro transformation pipeline to format data <% value | urlencode %> or <% value | upcase %>
+* powerful macro transformation pipeline to format data `<% value | substring,3 | upcase | urlencode %>`
 * support for date/time parsing, formatting, and manipulation
 * powerful request control (user-agent impersonation, custom headers, cookie handling, proxy handling and authentication)
 * randomization for values
