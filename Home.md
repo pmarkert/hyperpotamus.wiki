@@ -48,7 +48,7 @@ Have you ever needed to describe the parameters or options for an HTTP request (
 
 Here is a quick-list of some features:
 * JSON/YAML format for scripts is easy to read and edit.
-* <% macro %> syntax for replacing variables in the current session.
+* `<% macro %>` syntax for replacing values.
 * if/then/else and boolean logical (and/or/not) operations
 * data driven input for bulk operations (run a script for each row of a .csv file)
 * array processing, looping and iteration
@@ -58,11 +58,13 @@ Here is a quick-list of some features:
 * regex/text matching (or capture) from responses
 * powerful macro transformation pipeline to format data `<% value | substring,3 | upcase | urlencode %>`
 * support for date/time parsing, formatting, and manipulation
-* powerful request control (user-agent impersonation, custom headers, cookie handling, proxy handling and authentication)
-* randomization for values
-* custom javascript functions for advanced control
+* powerful HTTP request control (user-agent impersonation, custom headers, cookie handling, proxy handling and authentication)
+* randomization for numerical values or array elements
+* custom javascript functions and plugins for advanced control
 * base64 encoding/decoding, sha1, md5 hashing
-* save response data to files
+* save binary/text response data to files
+* loading in additional mapping files and lookup data
+* supports file/directory inclusion to modularize common scripts portions
 * tons more...
 
 ## Quickstart
