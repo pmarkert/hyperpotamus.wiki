@@ -12,12 +12,12 @@ http://www.somesite.com/simple_script
 
 Here is an example of making a POST request to a hypothetical login form using the supplied username/password.
 ```YAML
-- request:
-    url: http://httpbin.org/post
-    method: POST
-    form:
-      username: <% username %>
-      password: <% password %>
+request:
+  url: http://httpbin.org/post
+  method: POST
+  form:
+    username: <% username %>
+    password: <% password %>
 ```
 
 Ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Have you ever tried creating multi-step scripts that dynamically replace parameter values? Or parsing data from the response of one request to use as the input to another request? It can be done, but it typically results in ugly, hard to maintain shell scripts. Hyperpotamus aims to provide a simpler and more elegant solution.
