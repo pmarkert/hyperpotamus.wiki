@@ -24,13 +24,15 @@ Ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Hav
 
 Compare the above script with the curl equivalent:
 ```
-curl 'http://httpbin.org/post' -X POST -H 'Content-Type: application/x-www-form-urlencoded'\
+curl 'http://httpbin.org/post' \
+-X POST \
+-H 'Content-Type: application/x-www-form-urlencoded' \
 -d 'username=$USERNAME&password=$PASSWORD'
 ```
 
-Have you ever needed to describe the parameters or options supported by an HTTP endpoint? Perhaps you were documenting an API or giving an example of a request that produced a problem. Many times people will include sample requests using curl command-lines. Since hyperpotamus uses an easily-readable format for describing requests with parameters, it can be excellent for documentation.
+Have you ever needed to describe the parameters or options supported by an HTTP endpoint? Perhaps you were documenting an API or giving an example of a request that produced a problem. Many times people will include sample requests using curl command-lines. Since hyperpotamus uses an easily-readable format for describing requests with parameters, hyperpotamus scripts can be excellent examples for documentation.
 
-Here is a quick-list of some features:
+Here is a quick-list of some hyperpotamus features:
 * JSON/YAML format for scripts is easy to read and edit.
 * `<% macro %>` syntax for replacing values.
 * if/then/else and boolean logical (and/or/not) operations
