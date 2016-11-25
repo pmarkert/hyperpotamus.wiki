@@ -22,6 +22,8 @@ Here is an example of making a POST request to a login form using the supplied u
 
 Let's take a peek at a more complex, but fun example. This prompts the user for the name (or part of a name) of a musical artist and then queries the Spotify JSON API for matches. For each matching artist on the first page of results, the script downloads and saves the first linked image into a sub-folder called "images", naming the image after the name of the artist. The most complex part of this script is the JSONPath expressions which include a filter to remove any items that do not have any images.
 
+### Spotify Music Image example
+
 ```YAML
 - prompt:
     artist: Please enter all or part of an artist's name
