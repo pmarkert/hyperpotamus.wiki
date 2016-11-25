@@ -10,43 +10,25 @@ and will raise an error if the response does not return with a 200 status code (
 http://www.somesite.com/simple_script
 ```
 
-Here is an example of making a POST request to a login form using the supplied username/password.
+Here is an example of making a POST request to a hypothetical login form using the supplied username/password.
 ```YAML
 - request:
-    url: http://www.somesite.com/login
+    url: http://httpbin.org/post
     method: POST
     form:
       username: <% username %>
       password: <% password %>
 ```
 
-Let's take a peek at a more complex, but fun example. This prompts the user for the name (or part of a name) of a musical artist and then queries the Spotify JSON API for matches. For each matching artist on the first page of results, the script downloads and saves the first linked image into a sub-folder called "images", naming the image after the name of the artist. The most complex part of this script is the JSONPath expressions which include a filter to remove any items that do not have any images.
+Ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Have you ever tried creating multi-step scripts that dynamically replace parameter values? Or parsing data from the response of one request to use as the input to another request? It can be done, but it typically results in ugly, hard to maintain shell scripts. Hyperpotamus aims to provide a simpler and more elegant solution.
 
-### Spotify Music Image example
-
-```YAML
-- prompt:
-    artist: Please enter all or part of an artist's name
-
-- request:
-    url: https://api.spotify.com/v1/search?q=<% artist | urlencode %>&type=artist
-  response:
-    - status: 200
-    - json: # Capture arrays of the names and first image url. Some artists don't have any images, so filter.
-        names: [ "$.artists.items[?(@.images[0])].name" ]
-        images: [ "$.artists.items[?(@.images[0])].images[0].url" ]
-
-- request:
-    url: <% images | current %>
-    encoding: null # Important for downloading binary data
-  response:
-   - save: 'images/<% names | current %>.jpeg'
-   - iterate: [ names, images ] # move to the next 
+Compare the above script with the curl equivalent:
+```
+# Using curl
+curl 'http://httpbin.org/post' -X POST -H 'Content-Type: application/x-www-form-urlencoded' -d 'username=$USERNAME&password=$PASSWORD'
 ```
 
-Have you ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Not too hard. Have you ever tried creating multi-step scripts that dynamically replace parameter values? Or parsing data from the response of one request to use as input to another request? Sure it can be done, but it typically leads to very ugly and hard to maintain shell scripts. Hyperpotamus aims to make for a much easier and elegant replacement. 
-
-Have you ever needed to describe the parameters or options for an HTTP request (perhaps you were documenting an API)? Many times people will include sample requests or curl command-lines. Since hyperpotamus uses an easily-readable format for describing requests with parameters, it can be excellent for documentation.
+Have you ever needed to describe the parameters or options supported by an HTTP endpoint? Perhaps you were documenting an API or giving an example of a request that produced a problem. Many times people will include sample requests using curl command-lines. Since hyperpotamus uses an easily-readable format for describing requests with parameters, it can be excellent for documentation.
 
 Here is a quick-list of some features:
 * JSON/YAML format for scripts is easy to read and edit.
@@ -68,6 +50,30 @@ Here is a quick-list of some features:
 * loading in additional mapping files and lookup data
 * supports file/directory inclusion to modularize common scripts portions
 * tons more...
+
+### Spotify Music Image example
+Let's take a peek at a more complex, but fun example. This prompts the user for the name (or part of a name) of a musical artist and then queries the Spotify JSON API for matches. For each matching artist on the first page of results, the script downloads and saves the first linked image into a sub-folder called "images", naming the image after the name of the artist. The most complex part of this script is the JSONPath expressions which include a filter to remove any items that do not have any images.
+
+
+```YAML
+- prompt:
+    artist: Please enter all or part of an artist's name
+
+- request:
+    url: https://api.spotify.com/v1/search?q=<% artist | urlencode %>&type=artist
+  response:
+    - status: 200
+    - json: # Capture arrays of the names and first image url. Some artists don't have any images, so filter.
+        names: [ "$.artists.items[?(@.images[0])].name" ]
+        images: [ "$.artists.items[?(@.images[0])].images[0].url" ]
+
+- request:
+    url: <% images | current %>
+    encoding: null # Important for downloading binary data
+  response:
+   - save: 'images/<% names | current %>.jpeg'
+   - iterate: [ names, images ] # move to the next 
+```
 
 ## Quickstart
 Let's create an example that will scrape the "word of the day" from the Merriam Webster dictionary site.
