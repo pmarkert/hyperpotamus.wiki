@@ -24,7 +24,6 @@ Ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Hav
 
 Compare the above script with the curl equivalent:
 ```
-# Using curl
 curl 'http://httpbin.org/post' -X POST -H 'Content-Type: application/x-www-form-urlencoded' -d 'username=$USERNAME&password=$PASSWORD'
 ```
 
