@@ -27,12 +27,24 @@ npm uninstall -h hyperpotamus
 ```
 
 # Writing scripts
-Hyperpotamus scripts are written with a simple text editor and are expressed in JSON or preferrably YAML format. For more information about the structure/contents of a script, see [scripts](scripts).
+Hyperpotamus scripts are written with a simple text editor and are expressed in JSON or preferrably YAML format. 
+
+Let's write a basic script to print out "Hello world." Open any text editor and save either of the following contents to a file:
+**hello_world.yaml**
+```YAML
+print: Hello world.
+```
+or alternatively
+**hello_world.json**
+```json
+{ "print": "Hello world." }
+```
+For more information about the structure/contents of a script, see [scripts](scripts).
 
 # Executing a scripts
 To execute a script, simple run hyperpotamus and pass it the name of your script file.
 ```
-hyperpotamus my_script.yml
+hyperpotamus hello_world.yaml
 ```
 
 TIP: To make scripts self-executing, see [Tips: Making a script self executable](tips#making-a-script-self-executable)
