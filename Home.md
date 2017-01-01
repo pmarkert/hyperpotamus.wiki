@@ -23,7 +23,7 @@ request:
 Ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Have you ever tried creating multi-step scripts that dynamically replace parameter values? Or parsing data from the response of one request to use as the input to another request? It can be done, but it typically results in ugly, hard to maintain shell scripts. Hyperpotamus aims to provide a simpler and more elegant solution.
 
 Compare the above script with the curl equivalent:
-```
+```bash
 curl 'http://httpbin.org/post' \
 -X POST \
 -H 'Content-Type: application/x-www-form-urlencoded' \
