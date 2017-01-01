@@ -33,7 +33,15 @@ To execute a script, simple run hyperpotamus and pass it the name of your script
 hyperpotamus my_script.yml
 ```
 
-There are a lot of command-line options that you can pass into the hyperpotamus cli. Run hyperpotamus with no arguments to display the help information.
+## Help with Command-line Options
+There are a lot of command-line options that you can use to control hyperpotamus. To display the help information, run:
+```
+hyperpotamus
+```
+or 
+```
+hyperpotamus --help
+```
 
 ## Making a script self-executable
 If you are running on MacOS or any *nix variant, you can make your scripts self-executable with the following steps:
