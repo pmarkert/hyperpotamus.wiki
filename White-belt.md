@@ -1,6 +1,7 @@
 ![Hyperpotamus white-belt](https://github.com/pmarkert/hyperpotamus/blob/master/docs/images/hyperpotamus_white.png)
 
 To achieve the white-belt certification, you should be able to:
+
 1. Install and execute the hyperpotamus command-line utility
 2. Determine the currently installed version of hyperpotamus
 3. Upgrade to a new version of hyperpotamus
