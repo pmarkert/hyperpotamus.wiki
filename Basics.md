@@ -26,12 +26,14 @@ npm update -g hyperpotamus
 npm uninstall -h hyperpotamus
 ```
 
-# Executing Scripts
+# Executing a scripts
 
 To execute a script, simple run hyperpotamus and pass it the name of your script file.
 ```
 hyperpotamus my_script.yml
 ```
+
+TIP: To make scripts self-executing, see [Tips: Making a script self executable](tips#making-a-script-self-executable)
 
 # Logging
 When you run a script, you may not see anything output (depending upon what the script does). To see more information about what hyperpotamus is doing behind the scenes, you can add a `--verbose` ( `-v`) flag to the command-line. Adding multiple `--verbose` flags (up to 3) will increase the amount of detail that shows up. `-v`, `-vv`, or `-vvv` are shortcuts to increase the logging level.
