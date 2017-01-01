@@ -36,11 +36,11 @@ hyperpotamus my_script.yml
 ## Help with Command-line Options
 There are a lot of command-line options that you can use to control hyperpotamus. To display the help information, run:
 ```
-hyperpotamus
-```
-or 
-```
 hyperpotamus --help
+```
+or more concisely
+```
+hyperpotamus
 ```
 
 ## Making a script self-executable
