@@ -36,10 +36,10 @@ To achieve the yellow-belt certification, you should be able to:
 * [Actions](Actions)
 * [Requests](Requests)
 * [Sessions](Sessions#pre-loading-session-data)
-* [Action-Reference: regex](action-reference#regex)
-* [Action-Reference: headers](action-reference#headers)
-* [Action-Reference: save](action-reference#save)
-* [Tips: downloading-binary-files](tips#downloading-binary-files)
+* [Action-Reference: regex action](action-reference#regex)
+* [Action-Reference: headers action](action-reference#headers)
+* [Action-Reference: save action](action-reference#save)
+* [Tips: Downloading binary files](tips#downloading-binary-files)
 
 ## Next:
 [Orange-belt](Orange-belt)
