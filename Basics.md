@@ -26,8 +26,10 @@ npm update -g hyperpotamus
 npm uninstall -h hyperpotamus
 ```
 
-# Executing a scripts
+# Writing scripts
+Hyperpotamus scripts are written with a simple text editor and are expressed in JSON or preferrably YAML format. For more information about the structure/contents of a script, see [scripts](scripts).
 
+# Executing a scripts
 To execute a script, simple run hyperpotamus and pass it the name of your script file.
 ```
 hyperpotamus my_script.yml
