@@ -1,3 +1,5 @@
+![Hyperpotamus yellow-belt](https://github.com/pmarkert/hyperpotamus/blob/master/docs/images/hyperpotamus_yellow.png)
+
 To achieve the yellow-belt certification, you should be able to:
 
 - Understand the overall structure of hyperpotamus scripts
