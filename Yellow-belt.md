@@ -40,6 +40,7 @@ To achieve the yellow-belt certification, you should be able to:
 * [Action-Reference#headers](action-reference#headers)
 * [Action-Reference#save](action-reference#save)
 * [Tips#downloading-binary-files](tips#downloading-binary-files)
+
 ## Next:
 [Orange-belt](Orange-belt)
 
