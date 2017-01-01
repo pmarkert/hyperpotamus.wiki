@@ -55,7 +55,11 @@ When you run a script, you may not see anything output (depending upon what the 
 Logging can also be very helpful when debugging your scripts and trying to figure out what value a particular variable holds or why a specific action was processed.
 
 # Stopping a script
-When running a script, you can press `Ctrl-C` to request hyperpotamus to stop processing any future script executions. If you are running a script multiple times, for example with `--loop` or `--csv`, then hyperpotamus will finish the current iteration of the script, but no new iterations will be started. Hyperpotamus will display a message telling you that it will attempt a graceful shutdown. If you do not want to wait for the script to complete and want to interrupt processing immediately, press `Ctrl-C` a second time.   
+When running a script, you can press `Ctrl-C` to request hyperpotamus to stop processing any future script executions. 
+
+If you are running a script multiple times, for example with `--loop` or `--csv`, then hyperpotamus will finish the current iteration of the script, but no new iterations will be started. Hyperpotamus will display a message telling you that it will attempt a graceful shutdown. 
+
+If you do not want to wait for the script to complete and want to interrupt processing immediately, **_press `Ctrl-C` a second time._**
 
 # Getting Help
 There are a lot of command-line options that you can use to control hyperpotamus. To display the help information, run:
