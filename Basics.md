@@ -38,10 +38,7 @@ There are a lot of command-line options that you can use to control hyperpotamus
 ```
 hyperpotamus --help
 ```
-or more concisely
-```
-hyperpotamus
-```
+or more concisely, you can run `hyperpotamus` with no options or parameters to get the same help.
 
 ## Making a script self-executable
 If you are running on MacOS or any *nix variant, you can make your scripts self-executable with the following steps:
