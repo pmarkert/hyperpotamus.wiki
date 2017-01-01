@@ -5,9 +5,9 @@ To achieve the white-belt certification, you should be able to:
 1. Install and execute the hyperpotamus command-line utility
 2. Determine the currently installed version of hyperpotamus
 3. Upgrade to a new version of hyperpotamus
-4. Write a simple script and make the script self-executable
-5. Use the command-line interface to view available options and help information
-6. Find the hyperpotamus [documentation wiki](Home) and be able to locate content
+4. Use the command-line interface to view available options and help information
+5. Find the hyperpotamus [documentation wiki](Home) and be able to locate content
+6. Write and execute a simple script
 7. Understand what "actions" are and be able to use the `print` action to output a message
 8. Use the `prompt` action to allow the user to enter a value.
 9. Understand and use basic parameter replacement `<% macros %>`
