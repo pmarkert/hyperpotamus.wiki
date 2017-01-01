@@ -9,12 +9,12 @@ To achieve the white-belt certification, you should be able to:
 5. Use the command-line interface to view available options and help information
 6. Find the hyperpotamus [documentation wiki](Home) and be able to locate content
 7. Understand what "actions" are and be able to use the `print` action to output a message
-8. Understand what the `request` action does
+8. Use the `prompt` action to allow the user to enter a value.
+9. Understand and use basic parameter replacement `<% macros %>`
+10. Understand what the `request` action does
     1. Be able to send a simple GET request
     2. Use the `status` action to validate an HTTP response code
     3. Use the `text` action to check the content of a response
-9. Understand and use basic parameter replacement `<% macros %>`
-10. Pass variables/values in from the command-line
 11. Utilize different logging levels to tune the amount of visible output
 12. Perform a graceful/forced stop
 
@@ -22,6 +22,7 @@ To achieve the white-belt certification, you should be able to:
 * [Hyperpotamus Basics](Basics)
 * [Quickstart/Overview](Home)
 * [Action-Reference#print](Action-Reference#print)
+* [Action-Reference#print](Action-Reference#prompt)
 * [Action-Reference#request](Action-Reference#request)
 * [Action-Reference#status](Action-Reference#status)
 * [Action-Reference#text](Action-Reference#text)
