@@ -41,7 +41,7 @@ hyperpotamus --help
 or more concisely, you can run `hyperpotamus` with no options or parameters to get the same help.
 
 ## Making a script self-executable
-If you are running on MacOS or any *nix variant, you can make your scripts self-executable with the following steps:
+This is not necessarily a hyperpotamus feature, but it is still a nice convenience if you are running on MacOS or any other *nix variant. You can use your shell functionality to make your scripts self-executable with the following steps:
 
 1. Add a [shebang](https://en.wikipedia.org/wiki/Shebang_(Unix)) directive on the first line of your script 
 ` #!/usr/bin/env hyperpotamus`
@@ -51,6 +51,8 @@ If you are running on MacOS or any *nix variant, you can make your scripts self-
 
 3. Now you can run your script with 
 `./my_script.yml [additional options]`
+
+You can also add some additional options to the `#!` line if there are specific options that should always be used with that particular script.
 
 # Logging
 When you run a script, you may not see any output, depending upon what the script does. To see information about what hyperpotamus is doing behind the scenes, you can add a `--verbose` flag to the command-line. Adding multiple `--verbose` flags (up to 3) will increase the amount of detail that shows up. `-v`, `-vv`, or `-vvv` are shortcuts to increase the logging level.
