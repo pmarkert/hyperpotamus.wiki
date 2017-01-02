@@ -54,9 +54,9 @@ The values for these dynamic variables can be:
 4. Read as columns from a .csv data-file
 5. Loaded from one or more YAML/JSON files
 
-Hyperpotamus includes support for parsing JSON/HTML/XML HTTP responses, however it can work with any text-based format. The extensible plugin framework and the embedded javascript engine allow developers to easily extend the processing capabilities beyond what is included out-of-the-box.
+Hyperpotamus includes specific support for parsing JSON/HTML/XML HTTP responses, however it can work with any text-based format. The extensible plugin framework and the embedded javascript engine allow developers to easily extend the processing capabilities beyond what is included out-of-the-box. 
 
-The script syntax for hyperpotamus is written in YAML (or JSON). Even though hyperpotamus scripts aim to be very short and readable, powerful multi-step processes are also supported.
+Even though hyperpotamus scripts aim to be very short and readable, powerful multi-step processes are also supported.
 
 # Example
 As an example, let's say that we want to make a request to a web-page. To do this, we can use the `request` action. Hyperpotamus will make a request to the specified URL and by default will raise an error if the response does not return with a 200 status code (after following any redirects). 
