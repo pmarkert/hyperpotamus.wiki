@@ -1,3 +1,5 @@
+![Hyperpotamus logo](https://github.com/pmarkert/hyperpotamus/blob/master/docs/images/hyperpotamus_logo.png)
+
 # Quickstart
 If you don't already have hyperpotamus installed, you can install it according to [this guide](basics). If you are in a rush:
 ```
