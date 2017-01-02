@@ -1,5 +1,5 @@
 # Overview
-Hyperpotamus allows users to write simple, human-readable scripts using YAML or JSON to automate the processing of sending HTTP requests or other types of actions. Hyperpotamus allows dynamic variables to be used to parameterize actions and can validate or capture data from action responses to use in subsequent actions. 
+Hyperpotamus allows users to write simple, human-readable scripts using YAML or JSON to automate the processing of computer tasks. Hyperpotamus is commonly used to parse and print out data, execute other programs or send HTTP requests. Hyperpotamus allows dynamic variables to be used to parameterize actions and can validate or capture data from action responses to use in subsequent actions. 
 
 The values for these dynamic variables can be:
 1. Set or overridden directly in the script
@@ -10,23 +10,27 @@ The values for these dynamic variables can be:
 
 Hyperpotamus includes support for parsing JSON/HTML/XML HTTP responses, however it can work with any text-based format. The extensible plugin framework and the embedded javascript engine allow developers to easily extend the processing capabilities beyond what is included out-of-the-box.
 
-The script syntax for hyperpotamus is written in YAML (or JSON) and aims to be very short and readable. Even though hyperpotamus scripts can be very simple and short, powerful multi-step processes are also supported.
+The script syntax for hyperpotamus is written in YAML (or JSON). Even though hyperpotamus scripts aim to be very short and readable, powerful multi-step processes are also supported.
 
-The simplest possible script is just a single URL. Hyperpotamus will make a request to the specified URL
-and will raise an error if the response does not return with a 200 status code (after following any redirects).
+As an example, let's say that we want to make a request to a web-page. To do this, we can use the `request` action. Hyperpotamus will make a request to the specified URL and by default will raise an error if the response does not return with a 200 status code (after following any redirects). 
 
 ```YAML
-https://github.com/pmarkert/hyperpotamus
+request: https://github.com/pmarkert/hyperpotamus
 ```
 
-Here is an example of making a POST request to a hypothetical login form using the supplied username/password.
+There are many options that can be set to customize the request and response handling. Here is an example of making a POST request to a hypothetical login form using the supplied username/password.
 ```YAML
-request:
-  url: http://httpbin.org/post
-  method: POST
-  form:
-    username: <% username %>
-    password: <% password %>
+- prompt:
+    username: Username
+    password:
+      message: Password
+      hidden: true
+- request:
+    url: http://httpbin.org/post
+    method: POST
+    form:
+      username: <% username %>
+      password: <% password %>
 ```
 
 Ever used [curl](https://curl.haxx.se/) to automate sending an HTTP request? Have you ever tried creating multi-step scripts that dynamically replace parameter values? Or parsing data from the response of one request to use as the input to another request? It can be done, but it typically results in ugly, hard to maintain shell scripts. Hyperpotamus aims to provide a simpler and more elegant solution.
