@@ -26,7 +26,6 @@ To achieve the white-belt certification, you should be able to:
 * [Action-Reference#request](Action-Reference#request)
 * [Action-Reference#status](Action-Reference#status)
 * [Action-Reference#text](Action-Reference#text)
-* [Interpolation#About-Interpolation](Interpolation#about-interpolation)
 
 ### Next:
 [Yellow-belt](Yellow-belt)
