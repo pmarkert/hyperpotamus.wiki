@@ -1,4 +1,4 @@
-# Installating
+# Installing
 To install hyperpotamus, you should already have [node.js](https://nodejs.org) and npm installed.
 
 Once you have npm installed, execute:
