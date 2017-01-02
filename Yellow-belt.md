@@ -2,11 +2,11 @@
 
 To achieve the yellow-belt certification, you should be able to:
 
-- Understand the overall structure of hyperpotamus scripts
-    - Describe the structure of a script
+- Understand the overall structure of a hyperpotamus script
+    - Describe the high-level structure of a script
     - Describe the purpose and structure of a step
-    - Describe the purpose of an action
-    - List the three standard/common properties of an action
+    - Describe the purpose and structure of an action
+    - List the standard/common properties of actions
     - Understand the purpose of the normalization process
     - Describe and be able to use script structure shortcuts
 - Understand and use basic session variables
@@ -34,6 +34,7 @@ To achieve the yellow-belt certification, you should be able to:
 * [Scripts](Scripts)
 * [Normalization](Normalization)
 * [Actions](Actions)
+* [Interpolation](Interpolation)
 * [Requests](Requests)
 * [Sessions](Sessions#pre-loading-session-data)
 * [Action-Reference: regex action](action-reference#regex)
