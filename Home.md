@@ -170,7 +170,7 @@ Let's take a peek at a more complex, but fun example. This prompts the user for 
 
 **NOTE:** For simplicity, this example eliminates some of the error handling and special cases that would be in a production-level script. Depending upon the search term entered, this script may fail if Spotify returns results that do not have images or if no results can be found. Hyperpotamus does support many techniques to work through these types of issues, which are covered in the documentation. 
 
-## Word of the day
+## Word of the day example
 Let's create another example that will scrape the "word of the day" from the Merriam Webster dictionary site.
 
 ```YAML
