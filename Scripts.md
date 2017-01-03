@@ -22,20 +22,10 @@ The `steps` property is an array of one or more steps to be processed by hyperpo
 ***Shortcut:*** As a very common shortcut, the top-level script object can be omitted entirely. In this case, the [normalization](normalization) process will assume that the entire document is a list of steps (or a single step as mentioned above) and will use that as the value of the `steps` property of an inferred script element. The presence/absence of the top-level `steps` property is the determining factor for whether the document should be auto-wrapped or not.
 
 ### `normalized` property
-The optional `normalized` property is a boolean value on the script-element that is used to indicate whether or not a script has already been normalized. Typically, this property should be omitted and hyperpotamus will normalize the script before processing (see [normalization](normalization)). When hyperpotamus normalizes a script, it adds `normalized: true` as a marker property to the top-level script element to prevent further analysis/processing over-head to re-normalize the script. If a script is executed multiple times (for example in a loop or across a .csv file), this improves the execution performance. 
-
-While you can explicitly set this property/value on your scripts before running them, it is discouraged for a few reasons: 
-
-1. Most of the validation checks against the structure of your script will be bypassed. 
-2. Hyperpotamus and extension plugins do not guarantee backwards compatibility for post-normalized outputs between versions. (i.e. as long as the input script elements accepted by a plugin is processed in a backwards compatible fashion, plugins are free to modify how they normalize or re-write the post-normalized output without breaking compatibility.
-3. The small performance gain that you may get by pre-normalizing scripts is rarely worth the extra effort you will spend debugging mis-matched elements or properties.
-
-Nevertheless, you can see the normalized form of any script by using the `--normalize` option when running the command-line interface. YAML can be a bit confusing from an indentation and syntax perspective at first, so it can be helpful to see the normalized form of a script. This may give you some indications about how hyperpotamus understood or interpreted your input. Using the `--normalize` option shows both the YAML and JSON versions of the script. 
-
-It is important to note that JSON, which is a sub-set of YAML, is not able to represent some of the richer structures and data-types that YAML is able to convey (such as RegExp, functions, linked-references, and include files). When displaying a normalized script that contains values that cannot be serialized to JSON, the formatter will do it's best, but values may simply be missing from the displayed output. This means that JSON output is not guaranteed to be "round-trippable", if non-representable elements are present.
+The optional `normalized` property is a boolean value on the script-element that is used to indicate whether or not a script has already been normalized. This property can be ignored when creating scripts, but for more information see the section below on [normalization](#normalization).
 
 ## Step elements
-Steps represent a block of actions to be processed. Steps have the following properties:
+A step represents a block of actions to be processed. Steps have the following properties:
 
 ### `name` property
 *[optional]* The name of the step. Step names serve a few purposes:
@@ -43,27 +33,42 @@ Steps represent a block of actions to be processed. Steps have the following pro
 1. The name can be used to identify the step as the target of a jump operation. Jump operations include `goto` actions, `on_success` and `on_failure` properties for any action element, and the `next` property of an `iterate` action. Custom extensions and javascript functions can also trigger jump operations.
 2. The name can be used as the target for the command-line `--init` or `--start` options.
 3. The name is useful for documenting the purpose/meaning of the step. 
-4. The name of a step is also output in any error messages so it can be easier to identify which step is failing when steps are named.
+4. The name of a step is also output in any error messages so it can be easier to identify which step is failing when the steps are named.
 
 NOTE: While step names are currently not required to be unique, if you intend to use the step-name as the target of a jump operation, only the first step matching the name will be used. In the future, uniqueness for step names may be enforced. For now, having multiple steps with the same name should be avoided.
 
 ### `actions` property
-An array of one or more action elements to be processed.
+An array of one or more action elements to be processed for the step.
 
-***Shortcut:*** The step element can be omitted entirely in which case, [normalization](normalization) will auto-wrap the content as the value of the `.actions` property of an inferred step element. The presence/absence of an `.actions` property is the determining factor.
+Just as the top-level script object can be elided and any contents will be auto-wrapped into the `steps` property, so also, each step element can be elided and the contents will be auto-wrapped into the `actions` property of an inferred step. Additionally, a single action will be cast to an array containing the single action.
 
-***Shortcut:*** If the value of the `.actions` property is not an array, [normalization](normalization) will convert the value into an array containing a single action. This shortcut can be combined with the one above such that a step can be written as a single action object (or an array of action objects). Combining this with the shortcuts for the top-level script object, an entire hyperpotamus script can be written as a top-level action (or array of actions).
+This means that the following scripts are all equivalent:
+
+**full structure**
 
 ```YAML
-# Minimalist script example
-{action1}
+steps:
+  - actions:
+      - {action_element}
 ```
-will be normalized to
+
+**inferred script element**
+
 ```YAML
-- steps:
-   - actions:
-      - {action1}
-normalized: true
+- actions:
+    - { action_element }
+```
+
+**inferred script and step elements**
+
+```YAML
+- { action_element }
+```
+
+**inferred script and step with a single action**
+
+```YAML
+{ action_element }
 ```
 
 ## Action elements
@@ -105,3 +110,14 @@ steps:
 normalized: true
 ```
 
+When a script has been through the normalization process, a `normalized: true` property is added to the top-level script element to indicate this. When writing scripts, this property should be omitted and hyperpotamus will automatically add it after normalization to prevent further analysis/processing over-head to re-normalize the script if a script is to be executed multiple times (for example in a loop or across a .csv file). This improves the execution performance. 
+
+While you can explicitly set this property/value on your scripts before running them, doing so is discouraged for a few reasons: 
+
+1. Most of the validation checks against the structure of your script will be bypassed. 
+2. Hyperpotamus and extension plugins do not guarantee backwards compatibility for post-normalized outputs between versions. (i.e. as long as the input script elements accepted by a plugin is processed in a backwards compatible fashion, plugins are free to modify how they normalize or re-write the post-normalized output without breaking compatibility.
+3. The small performance gain that you may get by pre-normalizing scripts is rarely worth the extra effort you will spend debugging mis-matched elements or properties.
+
+Nevertheless, you can see the normalized form of any script by using the `--normalize` option when running the command-line interface. YAML can be a bit confusing from an indentation and syntax perspective at first, so it can be helpful to see the normalized form of a script. This may give you some indications about how hyperpotamus understood or interpreted your input. Using the `--normalize` option shows both the YAML and JSON versions of the script. 
+
+It is important to note that JSON, which is a sub-set of YAML, is not able to represent some of the richer structures and data-types that YAML is able to convey (such as RegExp, functions, linked-references, and include files). When displaying a normalized script that contains values that cannot be serialized to JSON, the formatter will do it's best, but values may simply be missing from the displayed output. This means that JSON output is not guaranteed to be "round-trippable", if non-representable elements are present.
