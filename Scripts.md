@@ -1,6 +1,4 @@
-# Script Structure
-
-## Top-level script element
+# Top-level script element
 A hyperpotamus script instructs the processor how to do your bidding and is usually loaded from a YAML or JSON file. A script can also be dynamically constructed using Javascript code to build out the proper objects/properties, but reading scripts from a file is much more common. While scripts have a specific format and structure, hyperpotamus allows many shortcuts and simplifications so that you can spend less time worrying about the syntax and more time getting stuff done.
 
 The structure of a properly normalized script:
@@ -26,21 +24,21 @@ steps:
 
 As shown here, a script is composed of a single top-level object/element that has the following properties: 
 
-### `version` property
+### The `version` property
 The optional [semantic version specifier](https://github.com/npm/node-semver) for the version of hyperpotamus required to run the script. This can be used to ensure that a script is only processed by a specific version (or range of versions) of hyperpotamus with which it is considered compatible. If no version is specified, then any version of hyperpotamus may be used.
 
-### `normalized` property
+### The `normalized` property
 The optional `normalized` property is a boolean value on the script-element that is used to indicate whether or not a script has already been normalized. This property is used internally by hyperpotamus and should be omitted when creating scripts. For more information about normalization, see the section below on [normalization](#normalization).
 
-### `steps` property
+### The `steps` property
 The `steps` property can either be a single step object or an array of one or more steps to be processed by hyperpotamus. Steps are blocks of actions to be processed and are executed from top to bottom in the order that they appear in the `steps` array, however, [actions](actions) can use [jump results](jump-results) to cause the processor to skip ahead to another step, loop back to a previous step, repeat the current step, or to stop processing the script altogether. There are also command-line options that can be used to tell hyperpotamus to start processing a script at a specific step.
 
 ***Shortcut!:*** The top-level script element is actually optional. For example, if a script does not need to specify a `version` restriction, then the contents of the `steps` property can simply be put at the top level of the script. The script normalizer will detect if there is a `steps` property on the top level object and if not, will auto-wrap the script contents with an inferred script element, nesting the contents as the `steps`.
 
-## Step elements
+# Step elements
 A step represents a block of actions to be processed. Steps have the following properties:
 
-### `name` property
+### The `name` property
 *[optional]* The name of the step. Step names serve a few purposes:
 
 1. The name can be used to identify the step as the target of a jump operation. Jump operations include `goto` actions, `on_success` and `on_failure` properties for any action element, and the `next` property of an `iterate` action. Custom extensions and javascript functions can also trigger jump operations.
@@ -50,7 +48,7 @@ A step represents a block of actions to be processed. Steps have the following p
 
 NOTE: While step names are currently not required to be unique, if you intend to use the step-name as the target of a jump operation, only the first step matching the name will be used. In the future, uniqueness for step names may be enforced. For now, having multiple steps with the same name should be avoided.
 
-### `actions` property
+### The `actions` property
 An action object or an array of one or more action elements to be processed for the step.
 
 Just as the top-level script object can be omitted and the contents auto-wrapped into the `steps` property, so also, each step element can be elided and the contents will be auto-wrapped into the `actions` property of an inferred step. In the case where both the script and step elements are elided, an entire hyperpotamus script can be expressed as a single action object, or an array of action objects.
@@ -92,7 +90,7 @@ steps:
      - { action_element }
 ```
 
-## Action elements
+# Action elements
 Actions represent the individual operations that hyperpotamus should perform. Actions typically serve one or more of the following purposes:
 
 * Sending an HTTP request
