@@ -1,8 +1,15 @@
-# What is normaliztion?
-Hyperpotamus runs all scripts through a process called normalization. The normalization process expands any shortcuts in the script and wraps singular elements into arrays where appropriate. The goal of normalization is to conform scripts that are entered with shortcut syntax into a common format. 
+# What is normalization?
+Hyperpotamus runs all scripts through a process called normalization. The normalization process expands any shortcuts in the script and wraps singular elements into arrays where appropriate. The goal of normalization is to conform scripts that are entered with shortcut syntax into a common format.
 
-### The `normalized` marker property
-When a script is passed into the `hyperpotamus.process()` method, it is first sent through the normalization process. During this process, the structure of the script may be altered to fit the standard structure. Once the script has been normalized, a boolean property `normalized: true` is added to the top-level element to indicate that the script has already been normalized and that it does not need to be re-analyzed in the future. If you plan to execute a script many times, for example in a loop, you can get a slight performance benefit by explicitly calling `var normalized_script = hyperpotamus.normalize(script)` to pre-normalize the script and then passing that into the `.process()` method.
+During the normalization process, the hyperpotamus engine handles normalizing the script structure and any common elements/properties, however, individual action elements may also be subject to normalization. It is the responsibility of the installed plugins to perform this normalization on any action elements. Each plugin has the opportunity to analyze each action in a script and to normalize/update the structure. As an example, some types of scalar values can be converted into actions. In other cases, normalization may fill in default values or rewrite actions to a different form.
+
+As an example, here are some mappings between basic/scalar types and action elements.
+
+* integer -> `status` action
+* string -> `text` action
+* true -> `noop` action
+* false -> `fail` action
+* array -> `and` action
 
 NOTE: To see what the normalized version of your script looks like, run the hyperpotamus [command-line](command line interface) tool against your script with the `--normalize` flag. This will print out both the normalized YAML and JSON representations of your script. NOTE: Some data-types, such as functions, cannot be serialized to JSON.
 
