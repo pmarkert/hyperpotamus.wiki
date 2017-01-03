@@ -107,36 +107,8 @@ Actions are a large enough topic that they are covered on a separate page. Pleas
 # Script Normalization
 Hyperpotamus runs all input scripts through a process called [normalization](normalization). Normalization conforms scripts to the standard syntax, expanding shortcuts, renaming elements according to any aliases, adding default values for optional properties, and converting singular elements into an arrays as appropriate. 
 
-Any top-level objects that do not have an  `.actions` property are assumed to be actions and will be added to an auto-generated step during the normalization process. It is very common for hyperpotamus scripts to be written using a shortcut syntax that specifies actions and/or steps as a top-level array. 
+When a script has been through the normalization process, the `normalized` property of the top-level script element is set to `true` to indicate this. When writing scripts, this property should be omitted and hyperpotamus will automatically add it after normalization to prevent further analysis/processing overhead from renormalizing the script if it is to be executed multiple times (for example in a loop or across a .csv file).
 
-As an example, both
-```YAML
-- {action1}
-- {action2}
-```
-and
-```YAML
-- actions:
-   - {action1}
-   - {action2}
-```
-will be normalized into the following:
-```YAML
-steps:
-  - actions:
-      - {action1}
-      - {action2}
-normalized: true
-```
+You can see the normalized form of any script by using the `--normalize` option when running the command-line interface. This may give you some indications about how hyperpotamus understood or interpreted your input. Using the `--normalize` option shows both the YAML and JSON versions of the script. 
 
-When a script has been through the normalization process, a `normalized: true` property is added to the top-level script element to indicate this. When writing scripts, this property should be omitted and hyperpotamus will automatically add it after normalization to prevent further analysis/processing over-head to re-normalize the script if a script is to be executed multiple times (for example in a loop or across a .csv file). This improves the execution performance. 
-
-While you can explicitly set this property/value on your scripts before running them, doing so is discouraged for a few reasons: 
-
-1. Most of the validation checks against the structure of your script will be bypassed. 
-2. Hyperpotamus and extension plugins do not guarantee backwards compatibility for post-normalized outputs between versions. (i.e. as long as the input script elements accepted by a plugin is processed in a backwards compatible fashion, plugins are free to modify how they normalize or re-write the post-normalized output without breaking compatibility.
-3. The small performance gain that you may get by pre-normalizing scripts is rarely worth the extra effort you will spend debugging mis-matched elements or properties.
-
-Nevertheless, you can see the normalized form of any script by using the `--normalize` option when running the command-line interface. YAML can be a bit confusing from an indentation and syntax perspective at first, so it can be helpful to see the normalized form of a script. This may give you some indications about how hyperpotamus understood or interpreted your input. Using the `--normalize` option shows both the YAML and JSON versions of the script. 
-
-It is important to note that JSON, which is a sub-set of YAML, is not able to represent some of the richer structures and data-types that YAML is able to convey (such as RegExp, functions, linked-references, and include files). When displaying a normalized script that contains values that cannot be serialized to JSON, the formatter will do it's best, but values may simply be missing from the displayed output. This means that JSON output is not guaranteed to be "round-trippable", if non-representable elements are present.
+It is important to note that JSON, which is a sub-set of YAML, is not able to represent some of the richer structures and data-types that YAML is able to convey (such as regular expressions, functions, linked-references, and included files). When displaying a normalized script that contains values that cannot be serialized to JSON, the formatter will do it's best, but values may simply be missing from the displayed output. This means that JSON output is not guaranteed to be "round-trippable", if non-representable elements are present.
