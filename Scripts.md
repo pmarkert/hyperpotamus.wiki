@@ -58,30 +58,35 @@ Just as the top-level script object can be omitted and the contents auto-wrapped
 The following scripts are all equivalent:
 
 ```YAML
+# Single action
 { action_element }
 ```
 
 ```YAML
+# Array of actions
 - { action_element }
 ```
 
 ```YAML
+# Single step with a single action
+actions:
+  { action_element }
+```
+
+```YAML
+# Array of steps with a single action
 - actions:
     { action_element }
 ```
 
 ```YAML
+# Array of steps with an array of actions
 - actions:
     - { action_element }
 ```
 
 ```YAML
-steps:
-  actions:
-     { action_element }
-```
-
-```YAML
+# Top-level script with array of steps
 steps:
   - actions:
      - { action_element }
