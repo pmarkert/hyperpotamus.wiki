@@ -7,6 +7,7 @@ As an example, here are some mappings between basic/scalar types and action elem
 
 * integer -> `status` action
 * string -> `text` action
+* regex -> `regex` action
 * true -> `noop` action
 * false -> `fail` action
 * array -> `and` action
