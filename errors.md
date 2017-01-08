@@ -1,19 +1,29 @@
 This section contains information about specific error messages shown by hyperpotamus.
 
 # MissingKeyError
-## Description
-This error occurs when you have an interpolation macro that uses a non-existent session key. For example, let's say you have a session with the following data in it:
+This error occurs when you have an interpolation macro that uses a non-existent session key. 
 
+The following script will cause a MissingKeyError to be raised:
 ```YAML
-foo: bar
+- set:
+    foo: bar
+- print: <% baz %>
+```
+results in 
+```
+MissingKeyError: No matching key was found in the session
+ Key: baz
+ Tag: <% baz %>
 ```
 
-and you use the macro <% baz %>. A MissingKeyError will be raised. 
+This error is usually caused by a scripting mistake, but in cases where a value may intentionally not exist in your a script, you can use the `optional` pipe after the field name to replace the macro with a blank or default value.
 
-## Resolution
-1. You can make the `optional` pipe after the field name to replace the macro with a blank or default value.
 ```YAML
-- print: <% foo | optional %>
-- print: <% foo | optional,bat %>
+- print: Optional - <% foo | optional %>
+- print: Optional w/default - <% foo | optional,bat %>
 ```
-will print a blank line and then "bat".
+results in
+```
+Optional - 
+Optional w/default - bat
+```
