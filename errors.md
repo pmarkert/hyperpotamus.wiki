@@ -27,3 +27,16 @@ results in
 Optional - 
 Optional w/default - bat
 ```
+
+# MissingPipeError
+This error occurs when you have an interpolation macro that uses pipe functions, but the pipe-function name is either misspelled in the script, or the corresponding custom pipe-function plugin has not been loaded.
+
+```YAML
+- set:
+    foo: bar
+- print: <% foo | non_existant_pipe_function %>
+```
+results in:
+```
+PipeNotFoundError: Pipe function: 'non_existant_pipe_function' could not be found
+```
