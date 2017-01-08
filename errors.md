@@ -3,13 +3,13 @@ This section contains information about specific error messages shown by hyperpo
 # MissingKeyError
 This error occurs when you have an interpolation macro that uses a non-existent session key. 
 
-The following script will cause a MissingKeyError to be raised:
+For example, the following script will cause a MissingKeyError to be raised:
 ```YAML
 - set:
     foo: bar
 - print: <% baz %>
 ```
-results in 
+resulting in 
 ```
 MissingKeyError: No matching key was found in the session
  Key: baz
