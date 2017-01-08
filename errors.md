@@ -40,3 +40,5 @@ results in:
 ```
 PipeNotFoundError: Pipe function: 'non_existant_pipe_function' could not be found
 ```
+
+Check the [pipes](pipes) reference to see if the pipe is listed.
