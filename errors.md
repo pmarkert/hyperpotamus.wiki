@@ -1,0 +1,1 @@
+This section contains information about specific error messages shown by hyperpotamus.
