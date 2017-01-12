@@ -10,7 +10,7 @@ To achieve the white-belt certification, you should be able to:
 6. Write and execute a simple script
 7. Understand what "actions" are and be able to use the `print` action to output a message
 8. Use the `prompt` action to allow the user to enter a value.
-9. Understand and use basic parameter replacement `<% macros %>`
+9. Understand and use basic `<% macro %>` replacement
 10. Understand what the `request` action does
     1. Be able to send a simple GET request
     2. Use the `status` action to validate an HTTP response code
