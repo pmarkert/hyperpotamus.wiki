@@ -211,9 +211,10 @@ To match a regex (or capture named groups from a regex)
 - headers:
    header-name1: !!js/regexp /regex to match or (:<named_capture>capture)/igm
 # is equivalent to
-   header-name1: 
-     pattern: "regex to match or (:<named_capture>capture)"
-     options: igm # ignore-case, global-match, multi-line
+   header-name1:
+     regex:
+       pattern: "regex to match or (:<named_capture>capture)"
+       options: igm # ignore-case, global-match, multi-line
 ```
 
 To capture the full header value into a variable
