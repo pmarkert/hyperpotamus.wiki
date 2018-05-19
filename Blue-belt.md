@@ -1,3 +1,5 @@
+![Hyperpotamus blue-belt](https://github.com/pmarkert/hyperpotamus/blob/master/images/hyperpotamus_blue.png)
+
 - prompt action
 - Arithmetic pipes
     - plus, minus, times, divided_by, fix, round, mod, number
