@@ -1,3 +1,5 @@
+![Hyperpotamus yellow-belt](https://github.com/pmarkert/hyperpotamus/blob/master/images/hyperpotamus_orange.png)
+
 - Intermediate request properties
     - auth
     - cookies
