@@ -1,3 +1,5 @@
+![Hyperpotamus purple-belt](https://github.com/pmarkert/hyperpotamus/blob/master/images/hyperpotamus_purple.png)
+
 - Safe-mode
 - requires cli option
 - version script property
