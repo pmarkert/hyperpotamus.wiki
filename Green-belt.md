@@ -1,3 +1,5 @@
+![Hyperpotamus green-belt](https://github.com/pmarkert/hyperpotamus/blob/master/images/hyperpotamus_green.png)
+
 - boolean actions
     - and, or, not
 - Basic pipes
