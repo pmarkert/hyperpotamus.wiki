@@ -280,7 +280,7 @@ Iteration of an array is particularly useful when combined with the [array acces
     product_id: [ '123', '456' ]
 
 - request: 
-   url : http://www.somesite.com/product_description?product_id=<%@+ product_id %>
+   url : http://www.somesite.com/product_description?product_id=<% product_id | current | urlencode %>
   response: 
    iterate: "product_id"
 ```
